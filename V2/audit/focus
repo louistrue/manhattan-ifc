@@ -1,0 +1,5 @@
+set -e
+export PYTHONPATH=.:..:extension:audit
+python -c "from others import append;append('civic','gct')"
+python audit/verify.py gct bridges concourse
+node verify.mjs Landmark-Review/gct.ifc

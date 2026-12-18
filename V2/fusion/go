@@ -1,0 +1,10 @@
+set -e
+export PYTHONPATH=.:..:extension:audit:fusion
+python fusion/links.py access
+python -c "from base import d;d.execute('create index if not exists main.citylayer on geometry(layer)');d.commit()"
+cp fusion/access/evidence.jsonl Connected/Checks/
+bash fusion/full
+python fusion/check.py >fusion/check.log 2>&1 &
+pid=$!
+python fusion/views.py Dey-Street Vanderbilt Penn Transfers
+wait "$pid"

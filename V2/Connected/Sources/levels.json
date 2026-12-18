@@ -1,0 +1,100 @@
+{
+  "aspire": {
+    "count": 94,
+    "anchors": {"1": 0, "92": 386.5},
+    "top": 406.81,
+    "notes": "CVU counts 94 aboveground stories. Physical 94 is designated 104. Counting down the consecutive upper floors 104, 103, 102 gives physical 92 for the highest occupied observatory floor, at CVU's published 386.5 m. Public observatory labels are 100–102. Labels 91–93 and 103–104 are mechanical, and 94–99 are skipped. Top is the published structural roof slab at 1,334 ft 8 in. The steel parapet is at 416.97 m and the architectural mast is higher.",
+    "sources": ["https://www.iit.edu/news/ctbuh-affirms-one-world-trade-center-height", "https://www.skyscrapercenter.com/building/wd/98", "https://en.wikipedia.org/wiki/One_World_Trade_Center", "https://en.wikipedia.org/wiki/List_of_tenants_in_One_World_Trade_Center"]
+  },
+  "centralpark": {
+    "count": 98,
+    "anchors": {"1": 0},
+    "top": 472.44,
+    "notes": "Langan confirms 98 aboveground floors. The uppermost floor is labeled 136, and the triplex carries labels 129–131. Published highest habitable elevation is 1,417 ft (431.90 m). Its physical index is unverified. About 300 ft of building height is attributed to mechanical spaces. The seven-story Nordstrom podium has unusually tall floors. Top is the published 1,550 ft roof height.",
+    "sources": ["https://www.langan.com/wp-content/uploads/2024/08/Central-Park-Tower.pdf", "https://en.wikipedia.org/wiki/Central_Park_Tower", "https://sentechas.com/projects/central-park-tower/", "https://www.doka.com/us/references/north-america/central-park-tower"]
+  },
+  "chrysler": {
+    "count": 77,
+    "anchors": {"1": 0, "71": 238.7},
+    "top": 281.94,
+    "notes": "The owner and CVU report 77 floors. Former public observatory at floor 71 aligns with CVU's 783 ft observatory elevation. The upper crown above the former observatory contains service and mechanical spaces. The 925 ft roof value is a published but unconfirmed estimate. The 1,046 ft architectural height includes the stainless steel spire.",
+    "sources": ["https://chryslerbuilding.com/", "https://www.skyscrapercenter.com/new-york-city/chrysler-building/422/", "https://skyscraperpage.com/b83/new-york/chrysler-building", "https://en.wikipedia.org/wiki/Chrysler_Building"]
+  },
+  "cps220": {
+    "count": 69,
+    "anchors": {"1": 0, "67": 276},
+    "top": 289.56,
+    "notes": "The offering plan maps construction 8 to marketing 18 and construction 67 to PH77. The project architect reports 67 tower stories, and the offering plan identifies two additional major upper mechanical levels, construction 68–69, marketed as 78–79. This audit counts those two levels. The machine-room roofs are roof plans. CVU reports 65 under its convention and 276 m for the highest occupied floor, tied here to the separately documented top occupied construction floor 67. Top is the published 950 ft tower height used as the roof elevation. The separate Villa has 18 stories.",
+    "sources": ["https://www.slcearch.com/project/220-central-park-south/", "https://static.therealdeal.com/wp-content/uploads/2015/03/220-Central-Park-South1.pdf#page=62", "https://newyorkyimby.com/2016/05/construction-update-220-central-park-south-2.html", "https://www.skyscrapercenter.com/building/building/11182", "https://enclos.com/project/220-central-park-south/"]
+  },
+  "edge": {
+    "count": 73,
+    "anchors": {"1": 0},
+    "top": 387.1,
+    "notes": "CVU and construction manager AECOM count 73 stories. Edge label 100 is the outdoor deck at an operator-reported 1,100 ft (335.28 m) above street, and the skyline steps connect it to label 101. CVU gives 336.7 m for the observatory and 342.1 m for highest occupancy, using its entrance datum. The physical indices and upper mechanical-floor schedule are unverified. Top uses CVU's 387.1 m tower top as the roof proxy. AECOM quotes 1,296 ft (395.02 m) overall.",
+    "sources": ["https://www.skyscrapercenter.com/new-york-city/30-hudson-yards/13325", "https://aecom.com/projects/30-hudson-yards/", "https://www.edgenyc.com/news/how-tall-is-edge/", "https://www.kpf.com/story/edge-30-hudson-yards"]
+  },
+  "one57": {
+    "count": 75,
+    "anchors": {"1": 0},
+    "top": 306.02,
+    "notes": "CVU counts 75 main aboveground levels and two below. FDNY corroborates 75 stories and gives the top residential label as 90. The NYC certificate of occupancy is reported to count 73 aboveground stories. Published roof height is 1,004 ft and CVU gives 275.1 m for the highest occupied floor. The physical index is withheld because of the count conflict. Mechanical rooms are reported on physical stories 19, 47 and 73. Four liquid dampers occupy the upper structure.",
+    "sources": ["https://www.skyscrapercenter.com/new-york-city/one57/570/", "https://fdnyhazmat1.com/wp-content/uploads/2024/07/2016-2nd-wnyf-Mega-High-Rise-Buildings-One-57.pdf", "https://www.skyscraper.org/ten-tops/", "https://en.wikipedia.org/wiki/One57"]
+  },
+  "park432": {
+    "count": 85,
+    "anchors": {"1": 0, "79": 392.1},
+    "top": 425.5,
+    "notes": "Structural engineer sbp and FDNY report 85 aboveground levels. FDNY's construction-to-marketing chart maps construction 79 to residential 96, with service labels 97R and 98R above. The engineer's 392.1 m top-floor figure is used for the highest residential floor. The tower is divided by double-height open windbreak and mechanical bands. Top is the published 1,396 ft flat roofline, rounded to 0.1 m. The tax-map section distinguishes roof, bulkhead roof and parapet.",
+    "sources": ["https://www.sbp.de/en/project/432-park-avenue/", "https://fdnyhazmat1.com/wp-content/uploads/2024/07/2016_1st_wnyf-Mega-High-Rise-Buildings-in-Manhattan-432-Park-Ave.pdf", "https://northgatereg.com/wp-content/uploads/2023/08/432-Park-Amended-Tax-Maps-6-10-2019-1.pdf#page=4", "https://www.skyscraper.org/sky-high-and-the-logic-of-luxury/"]
+  },
+  "rainbow": {
+    "count": 70,
+    "anchors": {"1": 0, "70": 259.08},
+    "top": 259.08,
+    "notes": "NYC Landmarks reports 70 stories and an 850 ft roof. The operator puts Top of the Rock on floors 67, 69 and 70, with its highest deck at 850 ft. Physical 70 is the public rooftop deck and shares the roof elevation. Floor 67 is double-height. The Rainbow Room is on 65. No mechanical-floor elevation was verified.",
+    "sources": ["https://s-media.nyc.gov/agencies/lpc/lp/2505.pdf", "https://www.rockefellercenter.com/tickets/top-of-the-rock-observation-deck/", "https://www.nyc.gov/assets/lpc/downloads/pdf/presentation-materials/20211214/30-Rockefeller-Plaza.pdf", "https://en.wikipedia.org/wiki/30_Rockefeller_Plaza"]
+  },
+  "steinway": {
+    "count": 84,
+    "anchors": {"1": 0},
+    "top": 383.29,
+    "notes": "CVU counts 84 aboveground floors in the tower. Its separate figure of 60 is apartment count. The retained 16-story Steinway Hall is a distinct element at the base. Top uses the published 1,257.5 ft concrete-superstructure topping-out elevation as the structural roof proxy. The steel crown extends to 435.25 m and contains building-maintenance infrastructure. The section marks the highest occupied floor at 345.5 m. The Crown Suite has labels 80–83, and a project account lists mechanical levels 2, 9, 10, 18, 20, 40, 41, 63, 64, 84 and 85. Sources use different numbering, so these labels are withheld from the physical anchors.",
+    "sources": ["https://www.skyscrapercenter.com/building/building/14320", "https://newyorkyimby.com/2019/04/111-west-57th-streets-super-slender-concrete-formwork-officially-tops-out-atop-billionaires-row-in-midtown.html", "https://vmn-dearchitect.imgix.net/uploads/2022/08/7-111-west-57th-street-longitudinal-section.pdf", "https://www.gooood.cn/topic-111-west-57th-street.htm", "https://www.datocms-assets.com/143478/1743160197-111w57_quadplex80_floor-plans-4.pdf"]
+  },
+  "summit": {
+    "count": 62,
+    "anchors": {"1": 0},
+    "top": 396.54,
+    "notes": "CVU reports 62 major floors above ground. Hines reports 59 stories and the SUMMIT on floors 57–59. Other reporting lists the top label as 73. CVU gives a highest occupied and observatory elevation of 330.1 m. The physical index and the full mechanical schedule are unverified. Top uses the published 1,301 ft roof height. The architectural spire reaches 1,401 ft.",
+    "sources": ["https://www.skyscrapercenter.com/building/one-vanderbilt-avenue/15833", "https://www.hines.com/properties/one-vanderbilt-new-york", "https://en.wikipedia.org/wiki/One_Vanderbilt"]
+  },
+  "west53": {
+    "count": 77,
+    "anchors": {"1": 0, "72": 271.27},
+    "top": 319.94,
+    "notes": "Peer reviewer LERA and CTBUH report 77 stories. The highest occupied floor is reported at 890 ft, and the filing comparison maps penthouse label 82 to construction 72. The highest label is 87. Main mechanical and outrigger levels include physical 35–37, labeled 45–47. The damper occupies a double-height zone at physical 74, label 84. Top is the reported height to the tallest integral roof pinnacle, used as a roof proxy because the tapered, multi-pinnacle roof has no single slab elevation verified here.",
+    "sources": ["https://www.lera.com/_files/ugd/422e31_2c4d1306e8144edcbc9c2e0cc818ee42.pdf#page=106", "https://store.ctbuh.org/index.php?controller=attachment&id_attachment=146#page=7", "https://therealdeal.com/new-york/2014/09/22/penthouse-units-revealed-at-jean-nouvels-53rd-street-tower-photos/", "https://en.wikipedia.org/wiki/53W53"]
+  },
+  "woolworth": {
+    "count": 58,
+    "anchors": {"1": 0},
+    "top": 241.4,
+    "notes": "CVU reports 58 aboveground floors. Historic accounts distinguish 53 usable levels from upper mechanical and observation spaces, and some promotional counts reach 60, including a count from subbasement through the tower. Labels 42, 48 and 52 are skipped. The NYC Landmarks submission gives drawing elevations in feet of 667.000, 680.000, 693.375, 704.000, 712.375, 727.375 and 743.375 for labels 53–59, and 762.375 for the lantern. Those drawing elevations are withheld from anchors because their relationship to the base datum and current physical numbering is unverified. Top uses the published 792 ft architectural crown height as a roof proxy.",
+    "sources": ["https://www.skyscrapercenter.com/building/id/969", "https://www.nyc.gov/assets/lpc/downloads/pdf/presentation-materials/20250805/2-Park-Place.pdf#page=8", "https://en.wikipedia.org/wiki/Woolworth_Building", "https://www.skyscraper.org/ten-tops/"]
+  },
+  "wtc3": {
+    "count": 69,
+    "anchors": {"1": 0},
+    "top": 328.9,
+    "notes": "CVU counts 69 major aboveground stories, independently corroborated by construction reporting. The architect, owner and Port Authority use 80. The Port Authority labels terraces 17, 60 and 76. Published street-relative terrace height for label 76 is 935 ft (284.99 m), with exact physical index unverified. The terrace at label 17 originated as a mechanical area and was repurposed. Top uses the published as-built structural envelope height. The proposed corner spires were omitted.",
+    "sources": ["https://www.skyscrapercenter.com/new-york-city/3-world-trade-center/273", "https://www.edconline.com/skyscraper-at-trade-center-rises-from-the-inside-out-the-new-york-times/", "https://rshp.com/news/archive/rshp-celebrates-the-completion-of-3-world-trade-center-in-new-york/", "https://wtcprod.panynj.gov/en/local/learn-about-wtc/3-world-trade-center.html", "https://worldstainless.org/wp-content/uploads/2025/02/3_World_Trade_Center.pdf", "https://en.wikipedia.org/wiki/3_World_Trade_Center"]
+  },
+  "wtc4": {
+    "count": 65,
+    "anchors": {"1": 0},
+    "top": 297.7,
+    "notes": "CVU counts 65 major levels aboveground and four below. Architect and owner report 72 stories, and leasing reaches label 72. A separate account gives a top label of 74 and describes five low mechanical stories. CVU gives 279.9 m for the highest occupied floor and 218 m for the observatory. The Port Authority identifies the outdoor terrace by label 57. Physical indices for these heights are unverified. Top is the published 977 ft roofline.",
+    "sources": ["https://www.skyscrapercenter.com/new-york-city/4-world-trade-center/545/", "https://www.maki-and-associates.co.jp/projects/WTC?lang=en", "https://wtcdev.panynj.gov/en/local/learn-about-wtc/4-world-trade-center.html", "https://en.wikipedia.org/wiki/4_World_Trade_Center"]
+  }
+}

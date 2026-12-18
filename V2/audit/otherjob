@@ -1,0 +1,4 @@
+set -e
+export PYTHONPATH=.:..:extension:audit
+python audit/others.py halls street harbor civic
+python audit/verify.py met oculus atrium concourse penn haughwout times memorial liberty bridges gct nypl patrick

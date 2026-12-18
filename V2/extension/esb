@@ -1,0 +1,5 @@
+set -e
+export PYTHONPATH=.:..:extension
+python extension/suite.py
+python extension/empirebuild.py
+bash verify.sh Interiors/empire.ifc Landmarks/Empire-Structure-and-Rooms.ifc Landmarks/Suite-4205.ifc

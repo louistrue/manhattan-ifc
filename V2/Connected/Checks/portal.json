@@ -1,0 +1,11 @@
+{
+  "masks": 800,
+  "area": 5659.027452996425,
+  "trianglesTouched": {
+    "shore": 1587,
+    "streets": 423,
+    "parks": 196,
+    "markings": 77,
+    "sidewalks": 2342
+  }
+}

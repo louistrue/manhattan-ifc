@@ -1,0 +1,23 @@
+{
+  "replaced": [
+    "blocks-17558",
+    "blocks-17281",
+    "blocks-38574",
+    "blocks-40160",
+    "blocks-21543",
+    "blocks-43755",
+    "blocks-4746",
+    "blocks-12730",
+    "blocks-12917"
+  ],
+  "overlayTrianglesRemoved": {
+    "frontage": 6902,
+    "upper": 1398,
+    "craft": 26141
+  },
+  "overlayBatchesChanged": {
+    "frontage": 84,
+    "upper": 25,
+    "craft": 43
+  }
+}

@@ -1,0 +1,7 @@
+set -e
+export PYTHONPATH=.:..:extension:audit
+python audit/civic/build.py
+python audit/civic/validate.py
+python -c "from others import append;append('street','times');append('halls','met');append('civic','patrick')"
+python audit/verify.py times met patrick
+INDEX=1 python export.py Landmark-Review/Landmarks.ifc --database audit/model.sqlite

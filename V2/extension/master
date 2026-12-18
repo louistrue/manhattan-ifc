@@ -1,0 +1,9 @@
+set -e
+export PYTHONPATH=.:..:extension
+python extension/levels-check.py
+INDEX=1 python export.py Public-Interiors.ifc --database Landmarks.sqlite
+python extension/pack.py
+if test -L InteriorDetail/Skylight.ifc; then unlink InteriorDetail/Skylight.ifc;fi
+node inside-smoke.cjs
+bash verify.sh InteriorDetail/Skylight.ifc Interiors/*.ifc Landmarks/*.ifc Public-Interiors.ifc
+python extension/mastercheck.py

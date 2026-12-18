@@ -1,0 +1,6 @@
+set -e
+export PYTHONPATH=.:..:extension
+python extension/prep.py
+python export.py Landmarks --database Landmarks.sqlite --layers centralpark,chrysler,cps220,edge,one57,park432,crystals,rainbow,steinway,summit,west53,woolworth,wtc3,wtc4 --split layer
+python export.py Landmarks/432-Park-with-crystals.ifc --database Landmarks.sqlite --layers park432,crystals
+bash verify.sh Landmarks/*.ifc

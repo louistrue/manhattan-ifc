@@ -1,0 +1,4 @@
+set -e
+export PYTHONPATH=.:..:extension:audit:fusion
+python -c "import sqlite3;assert sqlite3.connect('file:fusion/city.sqlite?mode=ro',uri=True).execute('select count(*) from geometry').fetchone()[0]==0"
+python fusion/base.py

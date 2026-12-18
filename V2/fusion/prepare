@@ -1,0 +1,6 @@
+set -e
+export PYTHONPATH=.:..:extension:audit:fusion
+python fusion/links.py midtown downtown utility
+python fusion/cuts.py
+python fusion/doors.py
+python fusion/clear.py

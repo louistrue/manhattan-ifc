@@ -1,0 +1,4 @@
+#!/bin/bash
+set -e
+cd ~/Manhattan
+"$(cat repo)"/node_modules/.pnpm/esbuild@*/node_modules/esbuild/bin/esbuild "$1.ts" --tsconfig=tsconfig.json --bundle --platform=node --format=esm --outfile="$1.mjs"

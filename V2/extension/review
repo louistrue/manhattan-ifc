@@ -1,0 +1,6 @@
+set -e
+export PYTHONPATH=.:..:extension
+python extension/gug.py
+python export.py Interiors/guggenheim.ifc --database Landmarks.sqlite --layers guggenheim
+node extension/roundtrip.mjs Interiors/empire.ifc Interiors/guggenheim.ifc
+python extension/roundtrip.py empire guggenheim

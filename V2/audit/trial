@@ -1,0 +1,6 @@
+set -e
+export PYTHONPATH=.:..:extension:audit
+python - <<'PY'
+from build import *
+for slug,n,h in [('edge',73,383),('steinway',84,395),('summit',73,336),('aspire',94,416.97)]:build(slug,dict(count=n,top=h,anchors={}))
+PY

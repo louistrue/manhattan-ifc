@@ -1,0 +1,7 @@
+set -e
+export PYTHONPATH=.:..:extension
+python extension/suite.py
+python extension/empirebuild.py
+node extension/roundtrip.mjs Interiors/empire.ifc
+python extension/roundtrip.py empire guggenheim
+python extension/sky.py

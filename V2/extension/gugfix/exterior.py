@@ -1,0 +1,291 @@
+"""Exterior envelope and enclosed connections for the Guggenheim replacement."""
+from math import cos, pi, sin, tau
+
+import numpy as np
+from shapely.geometry import Polygon, box as plan_box
+from shapely.ops import unary_union
+
+CONCRETE = '#eee9de'
+EDGE = '#e4ded1'
+ROOF = '#a59e90'
+STONE = '#c6b6a0'
+JOINT = '#8e806f'
+FRAME = '#635f52'
+WINDOW = '#74898b'
+DARK = '#493f34'
+ROOF_Z = 24.46
+
+
+def rotunda(g):
+    # Shuttered exterior concrete follows the same rise as the inner easel wall.
+    # Each lower lip overlaps the clerestory immediately below it.
+    for turn in range(g.TURNS):
+        sections = [g.spiral(t) for t in np.linspace(turn, turn + 1, 361)]
+        g.strip('Rotunda exterior / swept concrete', CONCRETE, (
+            [g.radial(a, r + dr, z + dz) for dr, dz in [
+                (.73, s), (1.00, s + .16), (1.01, s + .39), (.69, 2.78), (.61, 2.94)
+            ]] for a, _, r, z in sections
+            for s in [1.90 if turn == 0 and 115 <= np.degrees(a) <= 146 else -.38]
+        ))
+        g.strip('Rotunda exterior / shaded sill', EDGE, (
+            [g.radial(a, r + dr, z + dz) for dr, dz in
+             [(.61, 2.94), (.46, 2.94), (.46, 3.00)]]
+            for a, _, r, z in sections
+        ))
+        g.strip('Rotunda exterior / recessed continuous clerestory', WINDOW, (
+            [g.radial(a, r + .53, z + dz) for dz in (2.93, g.PITCH - .04)]
+            for a, _, r, z in sections
+        ))
+        for a, _, r, z in sections[::5]:
+            g.bar('Rotunda exterior / sash bars', FRAME, g.radial(a, r + .55, z + 2.96),
+                  g.radial(a, r + .55, z + 3.25), .032)
+    first = [g.spiral(t) for t in np.linspace(0, 1, 361)]
+    for sections in ([s for s in first if s[0] * 180 / pi < 115],
+                     [s for s in first if s[0] * 180 / pi > 146]):
+        g.strip('Rotunda exterior / grade-level drum', CONCRETE, (
+            [g.radial(a, r + .72, z - .38), g.radial(a, r + .72, -.54)]
+            for a, _, r, z in sections
+        ))
+    last = [g.spiral(t) for t in np.linspace(5, 6, 361)]
+    g.strip('Rotunda exterior / upper crown fascia', CONCRETE, (
+        [g.radial(a, r + .58, z + 3.29), g.radial(a, 19.28, ROOF_Z),
+         g.radial(a, 19.28, ROOF_Z + .38), g.radial(a, 19.02, ROOF_Z + .38)]
+        for a, _, r, z in last
+    ))
+    # The two ends of a helical wall have a vertical step at the seam.
+    # This seam faces the enclosed north core.
+    a, _, r0, z0 = first[0]
+    _, _, r1, z1 = first[-1]
+    g.quad('Rotunda exterior / grade seam', CONCRETE,
+           g.radial(a, r0 + .72, -.54), g.radial(a, r1 + .72, -.54),
+           g.radial(a, r1 + .72, z1 - .38), g.radial(a, r0 + .72, z0 - .38))
+    g.cap_ring('Rotunda roof / standing perimeter curb', CONCRETE, (0, 0),
+               18.99, 19.28, ROOF_Z + .38, .43)
+    g.cap_ring('Rotunda roof / annular membrane', ROOF, (0, 0), 9.05, 19.04, ROOF_Z, .28)
+    g.cap_ring('Rotunda roof / oculus flashing', EDGE, (0, 0), 8.82, 9.25, ROOF_Z + .055, 1.00)
+    g.cap_ring('Rotunda roof / drainage joint', '#8b8478', (0, 0), 18.45, 18.48, ROOF_Z + .008, .013)
+
+
+def frontage(g):
+    first = Polygon(g.circle((0, 0), 14.69, 160))
+    monitor = Polygon(g.circle((-7.8, 32.92), 7.48, 112))
+    high = plan_box(12.2, -15.8, 20.01, -3.86)
+    tower = plan_box(4.41, 11.49, 15.95, 41.86)
+    lobby = plan_box(-18.56, 10.4, 1.0, 28.2)
+    # Separate the slab and foundation from the theater void.
+    footprint = unary_union([first, monitor, high, tower, lobby, plan_box(-9.8, 12, 5.5, 33)])
+    g.slab('Museum / continuous grade plinth', '#c8c0b0', footprint, -.62, -.295)
+    underground = Polygon(g.circle((0, -6.8), 10.49, 112)).union(plan_box(-9.79, -.6, -7.65, 11.27))
+    g.slab('Theater / foundation mat', EDGE, underground, -5.98, -5.76)
+    shell = underground.difference(underground.buffer(-.23))
+    g.slab('Theater / foundation enclosure', EDGE, shell, -5.78, -.31)
+    g.slab('Fifth Avenue / forecourt and entrance threshold', '#b9b1a4', lobby, -.36, -.005)
+    approach = []
+    for angle in np.linspace(122, 138, 25):
+        a, inner, outer, z = g.spiral((np.radians(angle) - g.PHASE) / tau)
+        approach.append([g.radial(a, outer + 4.2, .004), g.radial(a, outer + .28, z),
+                         g.radial(a, outer - .08, z + .003)])
+    g.strip('Fifth Avenue / accessible transition to first coil', g.TERRAZZO, approach)
+    approach = []
+    for angle in np.linspace(122, 138, 25):
+        a, inner, _, z = g.spiral((np.radians(angle) - g.PHASE) / tau)
+        approach.append([g.radial(a, inner + .2, z + .003), g.radial(a, inner - 3.9, .009)])
+    g.strip('Rotunda / first coil return to the court', g.TERRAZZO, approach)
+
+    # The broad low ribbon wraps around the west end of the rotunda and joins the Monitor.
+    ribbon = unary_union([plan_box(-18.56, -11.7, -13.0, 27.9),
+                          plan_box(-17.35, 8.5, -.6, 29.5),
+                          plan_box(-16.9, -12.6, -10.7, -5.4),
+                          Polygon(g.circle((-7.8, 31.2), 7.63, 112))]).buffer(.77).buffer(-.77)
+    g.slab('Fifth Avenue / continuous cantilever canopy', CONCRETE, ribbon, 2.73, 6.53)
+    for y1, y2 in [(-12, -7.2), (-6.7, 11.9), (23.85, 28.7)]:
+        g.box('Fifth Avenue / recessed ground walls', CONCRETE, -14.56, y1, -14.27, y2, -.31, 2.76)
+    for y in (-9.2, -5.9, .3, 6.5, 12.05, 23.6, 27.7):
+        g.cylinder('Fifth Avenue / under-canopy columns', CONCRETE, -15.27, y, .25, -.08, 2.81, 28)
+    for y in (15.15, 16.54, 17.93, 19.29):
+        g.box('Fifth Avenue / doorway bronze jambs', FRAME, -14.62, y - .034, -14.48, y + .034, .02, 2.67)
+    for y in (15.85, 17.24, 18.6):
+        for z in (.12, 2.55):
+            g.box('Fifth Avenue / entrance door rails', FRAME, -14.61, y - .65, -14.48, y + .65, z, z + .058)
+
+    # Rear infill encloses the contact between the entrance and the rotunda.
+    for x1, y1, x2, y2 in [(-18.1, 23.75, -4.05, 24.0), (-18.1, 11.91, -14.0, 12.12),
+                            (-4.28, 18.8, -4.05, 24.0)]:
+        g.box('Entrance / enclosed side returns', CONCRETE, x1, y1, x2, y2, -.31, 2.73)
+
+    sign(g, 'THE SOLOMON R GUGGENHEIM MUSEUM', -18.574, 20.5, 3.07, .255)
+    sign(g, 'THANNHAUSER COLLECTION', -14.575, 27.55, 1.53, .128)
+
+    # High Gallery integrates with the rotunda through an enclosed ground-level wing.
+    # Open the common west boundary only at its original interior portal.
+    for shape in [plan_box(12.2, -15.8, 20.01, -15.35),
+                  plan_box(19.55, -15.8, 20.01, -3.86),
+                  plan_box(13.8, -4.30, 20.01, -3.86)]:
+        g.slab('High Gallery / exterior concrete returns', CONCRETE, shape, -.43, 10.38)
+    g.slab('High Gallery / roof deck', ROOF, high, 10.20, 10.56)
+    g.slab('High Gallery / roof parapets', CONCRETE, high.difference(high.buffer(-.24)), 10.52, 10.92)
+    for y1, y2, base in [(-15.8, -10.05, -.43), (-10.05, -6.0, 5.87), (-6, -3.86, -.43)]:
+        g.box('High Gallery / west return and connector header', CONCRETE, 12.2, y1, 12.47, y2, base, 10.2)
+
+    g.box('Rotunda east / support wing', CONCRETE, 16.9, -4.3, 20.01, 11.65, -.43, 15.9)
+    g.box('Rotunda east / support wing coping', EDGE, 17.05, -4.45, 20.08, 11.7, 15.88, 16.08)
+
+
+def sign(g, label, x, start, z, height):
+    # Simple geometric single-stroke capitals, extruded as individual metal bars.
+    glyphs = {
+        'A': ('001220', '0111'), 'C': ('2212020020',), 'E': ('22020020', '0111'),
+        'G': ('22120200202111',), 'H': ('0002', '2022', '0121'),
+        'I': ('021222', '1210', '001020'), 'L': ('020020',),
+        'M': ('0002112220',), 'N': ('00022022',), 'O': ('0002222000',),
+        'R': ('0002222101', '1120'), 'S': ('220201212000',),
+        'T': ('0222', '1210'), 'U': ('02002022',), ' ': (),
+    }
+    for index, char in enumerate(label):
+        for stroke in glyphs[char]:
+            points = [(x, start - (index * .96 + int(u) * .34) * height,
+                       z + int(v) * height * .5) for u, v in zip(stroke[::2], stroke[1::2])]
+            for a, b in zip(points, points[1:]):
+                g.bar('Fifth Avenue / raised museum lettering', DARK, a, b, height * .083)
+
+
+def monitor_and_link(g):
+    c = (-7.8, 32.92)
+    a = -pi / 2
+    # Lower drum is supported down to grade and capped by a broad sculpture terrace.
+    for bottom, top, r, inner in [(-.43, .30, 7.43, 7.18), (3.18, 6.62, 7.53, 7.20),
+                                  (8.62, 10.16, 8.32, 7.14), (13.29, 13.75, 7.68, 7.10)]:
+        g.arc('Monitor exterior / cast concrete bands', CONCRETE, c, a, a + tau,
+              [(inner, bottom), (r, bottom), (r, top), (inner, top)], 160)
+    for bottom, top, r in [(.30, 3.18, 7.39), (6.62, 8.62, 7.36), (10.16, 13.29, 7.36)]:
+        g.arc('Monitor exterior / curved ribbon glass', WINDOW, c, a + .37, a + tau - .37,
+              [(r, bottom), (r, top)], 160)
+        for t in np.linspace(a + .37, a + tau - .37, 49):
+            g.bar('Monitor exterior / vertical aluminum sash', FRAME,
+                  g.radial(t, r + .017, bottom, c), g.radial(t, r + .017, top, c), .036)
+    g.cylinder('Monitor roof / terrace deck', '#b7ae9d', *c, 7.66, 13.72, 14.03, 160)
+    g.cap_ring('Monitor roof / rounded parapet', CONCRETE, c, 7.27, 7.67, 14.68, .68)
+    g.box('Monitor roof / access headhouse', CONCRETE, -9.9, 24.0, -3.04, 28.3, 13.12, 16.15)
+    g.box('Monitor roof / access headhouse roof', ROOF, -9.87, 24.04, -3.08, 28.26, 16.15, 16.22)
+
+    # The west side remains glazed; a matching roof and floor stop the connector
+    # bridges and core from reading as separate floating slabs.
+    x1, x2, y1, y2 = -9.88, 4.56, 18.36, 34.16
+    g.box('Link wing / foundation', EDGE, x1, y1, x2, y2, -.45, .0)
+    g.box('Link wing / east wall', CONCRETE, x2 - .24, y1, x2, y2, -.26, 17.25)
+    g.box('Link wing / solid north return', CONCRETE, x1, y2 - .21, x2, y2, -.3, 17.25)
+    g.box('Link wing / upper terrace deck', ROOF, x1, y1, x2, y2, 17.06, 17.37)
+    for z in (0, 3.5, 6.83, 10.18, 13.52, 16.86):
+        g.box('Link wing / white slab edges', CONCRETE, x1, y1, x1 + .43, y2, z, z + .39)
+    g.quad('Link wing / recessed glazed wall', WINDOW,
+           (x1 + .18, y1, .31), (x1 + .18, y2, .31),
+           (x1 + .18, y2, 16.97), (x1 + .18, y1, 16.97))
+    for y in np.linspace(y1, y2, 29):
+        g.box('Link wing / mullions', FRAME, x1 + .11, y - .028, x1 + .2, y + .028, .25, 17.07)
+
+
+def limestone(g):
+    # The south face jogs back around the rotunda and the four existing bridge portals.
+    x1, x2, y1, y2 = 4.41, 15.95, 11.49, 41.86
+    top = 47.78
+    z0 = -.48
+    # 2D facade coordinates are panel run and elevation; holes have recessed glazing.
+    for side, run1, run2, fixed, direction in [
+        ('west', y1, y2, x1, -1), ('east', y1, y2, x2, 1),
+        ('north', x1, x2, y2, 1), ('south', x1, x2, y1, -1)
+    ]:
+        def xyz(u, z, depth=0):
+            f = fixed + direction * depth
+            return (f, u, z) if side in ('west', 'east') else (u, f, z)
+
+        def pane(name, color, u, v, lo, hi, depth=0):
+            g.quad('Tower / ' + side + ' ' + name, color,
+                   xyz(u, lo, depth), xyz(v, lo, depth),
+                   xyz(v, hi, depth), xyz(u, hi, depth))
+
+        cuts = []
+        if side == 'west':
+            cuts.extend((19.4, 29.25, z, z + .48) for z in (24.8, 27.65, 30.5, 33.35, 36.2))
+            # Between the rotunda and the tower, exit through the existing roof approach.
+            cuts.append((11.49, 18.55, 0., 24.41))
+        if side == 'north':
+            cuts.extend([(5.21, 8.3, 1.0, 3.56), (6.35, 12.76, 30.23, 43.4)])
+        if side == 'south':
+            cuts.append((4.41, 15.36, 0., 24.41))
+            cuts.append((7.62, 9.63, ROOF_Z, ROOF_Z + 2.42))
+        ugrid = sorted({run1, run2, *np.arange(run1 + 1.42, run2 - .28, 1.42),
+                        *(v for hole in cuts for v in hole[:2])})
+        zgrid = sorted({z0, top, *np.arange(.9, top - .48, 1.42),
+                        *(v for hole in cuts for v in hole[2:])})
+        if side == 'east':
+            pane('recessed joint backing', JOINT, run1, run2, z0, top, -.10)
+        shades = (STONE, '#c9baa5', '#c5b69f', '#cbbda8', '#c8b8a0')
+        for i, (u, v) in enumerate(zip(ugrid, ugrid[1:])):
+            for j, (lo, hi) in enumerate(zip(zgrid, zgrid[1:])):
+                if any(a <= (u + v) / 2 <= b and c <= (lo + hi) / 2 <= d
+                       for a, b, c, d in cuts):
+                    continue
+                if side != 'east':
+                    pane('limestone joint bed', JOINT, u, v, lo, hi, -.045)
+                inset = .018 if i % 3 == 0 or j % 3 == 0 else .009
+                pane('limestone panels', shades[(i * 23 + j * 17 + i*j) % len(shades)],
+                     u + inset, v - inset, lo + inset, hi - inset, .009)
+        for a, b, lo, hi in cuts:
+            if lo in (0., ROOF_Z):
+                continue
+            pane('inset glazing', WINDOW, a, b, lo, hi, -.16)
+            for u in np.linspace(a, b, max(4, round((b-a)/.31))):
+                pane('glazing frame', FRAME, u - .015, u + .015, lo, hi, -.13)
+            for z in np.linspace(lo, hi, max(2, round((hi-lo)/.40))):
+                pane('glazing transoms', FRAME, a, b, z - .016, z + .016, -.13)
+
+    tower = plan_box(x1, y1, x2, y2)
+    g.slab('Tower / grade bearing slab', EDGE, tower, -.61, -.29)
+    g.slab('Tower / roof membrane', ROOF, tower, top - .70, top - .54)
+    g.slab('Tower / limestone parapet cap', STONE, tower.difference(tower.buffer(-.29)), top - .55, top)
+    g.box('Tower roof / equipment screen', '#9e9383', 8.18, 25.16, 13.65, 36.2, top - .54, top + .30)
+    for z in (3.5, 10.1, 13.48, 16.85, 22.57, 27.2, 31.85, 36.4, 41.1, 45.8):
+        if z > 22.6:
+            g.box('Tower / upper floor structure', EDGE, x1 + .16, y1 + .16, x2 - .16, y2 - .16, z - .23, z)
+
+    # Infill the portion of the tower face that the rotunda's taper does not naturally cover.
+    g.box('Tower junction / east closed return', STONE, 15.23, 11.505, x2 - .13, 16.10, -.43, 24.43)
+    g.box('Tower junction / north infill', CONCRETE, x1, 18.45, x1 + .32, 23.0, -.43, 24.42)
+    g.box('Tower junction / west projection', CONCRETE, 2.9, 11.45, x1 - .13, 18.72, 20.9, 29.74)
+    g.box('Tower junction / west projection roof', EDGE, 2.88, 11.43, x1 + .03, 18.75, 29.74, 29.88)
+
+
+def roof_access(g):
+    # Terminal gallery to roof promenade, contained by the north connector.
+    # Two inclined runs turn between horizontal transfer landings.
+    _, _, _, start_z = g.spiral(g.TURNS)
+    g.box('Roof access / terminal gallery threshold', g.TERRAZZO, 2.25, 11.6, 7.1, 15.2,
+          start_z - .22, start_z)
+    points = [(6.32, 15.16), (6.32, 37.13), (8.62, 37.13), (8.62, 16.02)]
+    legs = [(points[0], points[1], start_z, start_z + 2.20),
+            (points[2], points[3], start_z + 2.20, ROOF_Z)]
+    width = .92
+    for (x, y), (_, yy), a, b in legs:
+        left, right = x - width, x + width
+        g.strip('Roof access / sloping concrete deck', g.TERRAZZO, [
+            [(left, y, a), (right, y, a), (right, y, a - .22), (left, y, a - .22), (left, y, a)],
+            [(left, yy, b), (right, yy, b), (right, yy, b - .22), (left, yy, b - .22), (left, yy, b)]
+        ])
+        for side in (left, right):
+            g.bar('Roof access / bronze handrails', g.BRONZE,
+                  (side, y, a + .94), (side, yy, b + .94), .045)
+            for t in np.linspace(0, 1, 16):
+                py, pz = y + (yy - y) * t, a + (b - a) * t
+                g.bar('Roof access / guard posts', g.BRONZE,
+                      (side, py, pz), (side, py, pz + .94), .035)
+    z = start_z + 2.20
+    g.box('Roof access / level turning landing', g.TERRAZZO, 5.40, 37.13, 9.54, 39.10, z - .22, z)
+    g.box('Roof access / roof threshold', g.TERRAZZO, 7.70, 11.42, 9.54, 16.02, ROOF_Z - .22, ROOF_Z)
+
+
+def build(g):
+    rotunda(g)
+    frontage(g)
+    monitor_and_link(g)
+    limestone(g)
+    roof_access(g)

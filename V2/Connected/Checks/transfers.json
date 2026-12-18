@@ -1,0 +1,14 @@
+{
+  "walkingPatches": 432,
+  "clearance": 2.28,
+  "facesTrimmed": {
+    "streets": 4,
+    "blocks": 436,
+    "stations": 1249,
+    "sidewalks": 659,
+    "summit": 919,
+    "penn": 2218,
+    "gct": 100,
+    "shore": 1201
+  }
+}

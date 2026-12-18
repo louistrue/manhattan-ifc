@@ -1,0 +1,9 @@
+set -e
+export PYTHONPATH=.:..:extension:audit:fusion
+python fusion/exportcity.py main >fusion/master.log &
+pid=$!
+python fusion/exportcity.py scenes parts >fusion/parts.log
+wait "$pid"
+python fusion/split.py
+node fusion/smoke.cjs
+node wasm.mjs fusion/test.ifc

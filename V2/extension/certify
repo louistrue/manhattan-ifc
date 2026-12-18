@@ -1,0 +1,18 @@
+set -e
+export PYTHONPATH=.:..:extension
+python floor-export.py Empire-Floors --split
+node verify.mjs Empire-Floors/*.ifc
+node wasm.mjs Empire-Floors/*.ifc
+python - <<'PY'
+import json,re
+from pathlib import Path
+def ids(f):return set(re.findall(rb"=IFCBUILDINGELEMENTPROXY\('([^']+)'",Path(f).read_bytes()))
+products=set()
+for p in Path('Empire-Floors').glob('*.ifc'):
+ a=ids(p);assert a and not a&products
+ products|=a
+assert products==ids('Interiors/empire.ifc')
+rows=[json.loads(l) for l in open('extension/floors.log') if l.startswith('{"file"')]
+assert len(rows)==104 and sum(r['triangles'] for r in rows)==431098
+print('104 individual files. Exact GUID and triangle coverage.')
+PY

@@ -1,0 +1,1 @@
+{"compilerOptions":{"baseUrl":".","paths":{"@ifc-lite/pointcloud/ifcx":["packages/pointcloud/src/ifcx.ts"],"@ifc-lite/*":["packages/*/src/index.ts"]}}}

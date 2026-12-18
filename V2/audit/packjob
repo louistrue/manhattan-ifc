@@ -1,0 +1,6 @@
+set -e
+export PYTHONPATH=.:..:extension:audit
+python audit/pack.py
+node audit/smoke.cjs
+node wasm.mjs audit/selection.ifc Landmark-Review/Landmarks.ifc
+node verify.mjs Landmark-Review/*.ifc audit/selection.ifc >audit/parser.log

@@ -1,0 +1,7 @@
+# Street elevations and foreground
+
+[NYC building footprints](https://data.cityofnewyork.us/d/5zhs-2jue), [PLUTO](https://data.cityofnewyork.us/d/64uk-42ks) and [landmark district records](https://data.cityofnewyork.us/d/gpmc-yuvp) inform wall materials, age, floor counts, and facade rhythm. This is a generated treatment. Brick tone, glazing, roof equipment and individual bays can differ from photographs. The [roof tank inspection dataset](https://data.cityofnewyork.us/d/gjm4-k24g) helps identify candidate buildings. Tank locations and support framing on the roofs are estimates.
+
+The E. V. Haughwout Building uses the [LPC designation](https://s-media.nyc.gov/agencies/lpc/lp/0017.pdf) and [Historic Districts Council reference](https://hdc.org/buildings/e-v-haughwout-building/). The five-story cast-iron corner has nine and fourteen bays. Brown signs follow the [NYC DOT historic district convention](https://www.nyc.gov/html/dot/html/pr2024/cornelia-st-sign-limited-release.shtml). Signal states, wear, the figures, and display merchandise represent an illustrative moment.
+
+The 115 pedestrians use ten modified HSRD-100 scans, with pose spacing and some variations in scale, orientation and clothing palette. Ten figures on the Oculus floor use the same library. See scans.md for source IDs. Textures are sampled into 32 colors per figure. Reuse and color simplification remain visible in close-up. The pre-millimetre authoring meshes may have slightly more faces than the IFCs because the packer removes collapsed triangles after rounding.

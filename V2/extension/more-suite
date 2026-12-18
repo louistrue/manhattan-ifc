@@ -1,0 +1,21 @@
+# Suspended acoustic tile ceiling, perimeter mullions and switchable furniture layers.
+box('suspended ceiling',wall,102,164,651,499,2.655,2.70)
+for x in range(106,651,17):box('ceiling grid','#c2c2bc',x,165,x+.5,498,2.645,2.654)
+for y in range(167,497,34):box('ceiling grid','#c2c2bc',103,y,650,y+.5,2.645,2.654)
+for x in range(109,645,46):
+ box('south sill',wall,x,496,min(651,x+46),499,.016,.72)
+ box('bronze reveals',ink,x,495,x+2,500,.72,2.65)
+ box('lower sash',metal,x,495,min(651,x+46),498,.72,.75)
+for y in range(166,493,46):
+ box('west sill',wall,102,y,106,min(499,y+46),.016,.72)
+ box('bronze reveals',ink,101,y,107,y+2,.72,2.65)
+for x,y,o in [(208,213,1),(208,244,-1),(398,167,1),(595,183,-1)]:
+ for dy in [0,23]:box('jambs',metal,x-1,y+dy,x+2,y+dy+1,.02,2.19)
+ box('headers',wall,x-1,y,x+2,y+24,2.19,2.655)
+ box('door leaves',oak,min(x,x+o*21),y,max(x,x+o*21),y+1.25,.03,2.185)
+ for t in [-.6,1.85]:box('handles',metal,x+o*18-1,y+t,x+o*18+1,y+t+.45,.91,1.10)
+for x,y in [(240,337),(493,350),(529,212)]:
+ d.cyl('42 Suite 4205 | planters','#52463c',*P(x,y,.02),.41,.18,.216)
+ for i in range(16):
+  a=i*math.pi/8
+  d.tube('42 Suite 4205 | foliage',['#51643e','#45583d','#72864d'][i%3],P(x,y,.415),P(x+8*math.sin(a),y+8*math.cos(a),.78+.18*math.sin(3*a)),.05,.006)

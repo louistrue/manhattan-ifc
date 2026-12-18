@@ -1,0 +1,4 @@
+set -e
+export PYTHONPATH=.:..:extension
+python extension/cps220/generate.py
+python extension/views.py cps220

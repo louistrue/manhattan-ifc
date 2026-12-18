@@ -1,0 +1,6 @@
+set -e
+node validate.mjs >validation-final.json
+python assemble.py
+node smoke.cjs
+node verify.mjs Highlights/Chrysler.ifc
+node wasm.mjs Highlights/Chrysler.ifc

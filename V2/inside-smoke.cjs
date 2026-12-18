@@ -1,0 +1,22 @@
+const {chromium}=require('playwright')
+;(async()=>{
+const b=await chromium.launch({headless:true})
+try{
+const p=await b.newPage()
+p.on('pageerror',e=>console.log(e))
+await p.goto('file://'+process.cwd()+'/Split-Interiors.html')
+await p.waitForSelector('#source:enabled',{timeout:25000})
+await p.locator('#source').setInputFiles('Public-Interiors.ifc')
+await p.locator('#filter').fill('Skylight')
+await p.screenshot({path:'interior-split.png'})
+console.log(await p.locator('#count').innerText(),await p.locator('#status').innerText())
+const dl=p.waitForEvent('download',{timeout:10000})
+await p.locator('#save').click({timeout:5000});await (await dl).saveAs('InteriorDetail/Skylight.ifc')
+await p.locator('#filter').fill('')
+const {x,y,width,height}=await p.locator('#map').boundingBox()
+await p.mouse.move(x+.32*width,y+.35*height);await p.mouse.down();await p.mouse.move(x+.51*width,y+.8*height);await p.mouse.up()
+console.log('area',await p.locator('#count').innerText())
+await p.locator('#none').click();await p.locator('input[value="empire"]').check()
+console.log('empire',await p.locator('#count').innerText())
+}finally{await b.close()}
+})()

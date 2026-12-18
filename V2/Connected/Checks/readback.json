@@ -1,0 +1,579 @@
+{
+  "products": 244350,
+  "triangles": 33987235,
+  "levels": 1201,
+  "levelledBuildings": 21,
+  "layers": 68,
+  "parts": 74,
+  "scenes": 7,
+  "bytes": 1669223904,
+  "files": [
+    {
+      "path": "Parts/access.ifc",
+      "products": 3464,
+      "triangles": 332940,
+      "storeys": 0,
+      "colors": 3
+    },
+    {
+      "path": "Parts/aspire.ifc",
+      "products": 787,
+      "triangles": 167406,
+      "storeys": 94,
+      "colors": 41
+    },
+    {
+      "path": "Parts/atelier.ifc",
+      "products": 1341,
+      "triangles": 217766,
+      "storeys": 0,
+      "colors": 127
+    },
+    {
+      "path": "Parts/atrium.ifc",
+      "products": 16,
+      "triangles": 2812,
+      "storeys": 0,
+      "colors": 6
+    },
+    {
+      "path": "Parts/banks.ifc",
+      "products": 535,
+      "triangles": 43856,
+      "storeys": 0,
+      "colors": 3
+    },
+    {
+      "path": "Parts/blocks.ifc",
+      "products": 45130,
+      "triangles": 3512165,
+      "storeys": 0,
+      "colors": 97
+    },
+    {
+      "path": "Parts/bridges.ifc",
+      "products": 691,
+      "triangles": 771348,
+      "storeys": 0,
+      "colors": 36
+    },
+    {
+      "path": "Parts/canopy.ifc",
+      "products": 593,
+      "triangles": 303400,
+      "storeys": 0,
+      "colors": 4
+    },
+    {
+      "path": "Parts/centralpark.ifc",
+      "products": 1089,
+      "triangles": 316978,
+      "storeys": 98,
+      "colors": 57
+    },
+    {
+      "path": "Parts/chrysler.ifc",
+      "products": 693,
+      "triangles": 278829,
+      "storeys": 77,
+      "colors": 102
+    },
+    {
+      "path": "Parts/cisterns.ifc",
+      "products": 2841,
+      "triangles": 272736,
+      "storeys": 0,
+      "colors": 6
+    },
+    {
+      "path": "Parts/concourse.ifc",
+      "products": 291,
+      "triangles": 69738,
+      "storeys": 0,
+      "colors": 12
+    },
+    {
+      "path": "Parts/corner.ifc",
+      "products": 21,
+      "triangles": 3205,
+      "storeys": 0,
+      "colors": 12
+    },
+    {
+      "path": "Parts/cps220.ifc",
+      "products": 624,
+      "triangles": 122050,
+      "storeys": 70,
+      "colors": 34
+    },
+    {
+      "path": "Parts/craft.ifc",
+      "products": 3009,
+      "triangles": 1854769,
+      "storeys": 0,
+      "colors": 143
+    },
+    {
+      "path": "Parts/downtown.ifc",
+      "products": 50,
+      "triangles": 3504,
+      "storeys": 0,
+      "colors": 11
+    },
+    {
+      "path": "Parts/drainage.ifc",
+      "products": 6005,
+      "triangles": 908792,
+      "storeys": 0,
+      "colors": 4
+    },
+    {
+      "path": "Parts/edge.ifc",
+      "products": 736,
+      "triangles": 256020,
+      "storeys": 73,
+      "colors": 85
+    },
+    {
+      "path": "Parts/empire.ifc",
+      "products": 887,
+      "triangles": 431132,
+      "storeys": 104,
+      "colors": 59
+    },
+    {
+      "path": "Parts/flight.ifc",
+      "products": 103,
+      "triangles": 226578,
+      "storeys": 0,
+      "colors": 51
+    },
+    {
+      "path": "Parts/frontage-1.ifc",
+      "products": 1339,
+      "triangles": 245572,
+      "storeys": 0,
+      "colors": 76
+    },
+    {
+      "path": "Parts/frontage-2.ifc",
+      "products": 11169,
+      "triangles": 932342,
+      "storeys": 0,
+      "colors": 116
+    },
+    {
+      "path": "Parts/frontage-3.ifc",
+      "products": 9370,
+      "triangles": 834850,
+      "storeys": 0,
+      "colors": 110
+    },
+    {
+      "path": "Parts/frontage-4.ifc",
+      "products": 8389,
+      "triangles": 980856,
+      "storeys": 0,
+      "colors": 103
+    },
+    {
+      "path": "Parts/frontage-5.ifc",
+      "products": 10774,
+      "triangles": 1072002,
+      "storeys": 0,
+      "colors": 104
+    },
+    {
+      "path": "Parts/frontage-6.ifc",
+      "products": 16228,
+      "triangles": 1258720,
+      "storeys": 0,
+      "colors": 105
+    },
+    {
+      "path": "Parts/frontage-7.ifc",
+      "products": 14399,
+      "triangles": 889078,
+      "storeys": 0,
+      "colors": 105
+    },
+    {
+      "path": "Parts/furniture.ifc",
+      "products": 24707,
+      "triangles": 1450662,
+      "storeys": 0,
+      "colors": 18
+    },
+    {
+      "path": "Parts/gct.ifc",
+      "products": 235,
+      "triangles": 285562,
+      "storeys": 2,
+      "colors": 48
+    },
+    {
+      "path": "Parts/grove.ifc",
+      "products": 4,
+      "triangles": 8300,
+      "storeys": 0,
+      "colors": 4
+    },
+    {
+      "path": "Parts/guggenheim.ifc",
+      "products": 361,
+      "triangles": 222892,
+      "storeys": 0,
+      "colors": 54
+    },
+    {
+      "path": "Parts/haughwout.ifc",
+      "products": 79,
+      "triangles": 21094,
+      "storeys": 5,
+      "colors": 25
+    },
+    {
+      "path": "Parts/liberty.ifc",
+      "products": 304,
+      "triangles": 447299,
+      "storeys": 0,
+      "colors": 73
+    },
+    {
+      "path": "Parts/life.ifc",
+      "products": 505,
+      "triangles": 135858,
+      "storeys": 0,
+      "colors": 21
+    },
+    {
+      "path": "Parts/markings.ifc",
+      "products": 7632,
+      "triangles": 927375,
+      "storeys": 0,
+      "colors": 3
+    },
+    {
+      "path": "Parts/memorial.ifc",
+      "products": 12,
+      "triangles": 1560,
+      "storeys": 0,
+      "colors": 6
+    },
+    {
+      "path": "Parts/met.ifc",
+      "products": 1328,
+      "triangles": 187266,
+      "storeys": 2,
+      "colors": 68
+    },
+    {
+      "path": "Parts/metro.ifc",
+      "products": 1504,
+      "triangles": 1076720,
+      "storeys": 0,
+      "colors": 14
+    },
+    {
+      "path": "Parts/midtown.ifc",
+      "products": 61,
+      "triangles": 11316,
+      "storeys": 0,
+      "colors": 9
+    },
+    {
+      "path": "Parts/neighbors.ifc",
+      "products": 7581,
+      "triangles": 148270,
+      "storeys": 0,
+      "colors": 5
+    },
+    {
+      "path": "Parts/nypl.ifc",
+      "products": 986,
+      "triangles": 462413,
+      "storeys": 3,
+      "colors": 178
+    },
+    {
+      "path": "Parts/oculus.ifc",
+      "products": 49,
+      "triangles": 116344,
+      "storeys": 0,
+      "colors": 21
+    },
+    {
+      "path": "Parts/one57.ifc",
+      "products": 936,
+      "triangles": 230437,
+      "storeys": 75,
+      "colors": 125
+    },
+    {
+      "path": "Parts/park432.ifc",
+      "products": 756,
+      "triangles": 1014135,
+      "storeys": 85,
+      "colors": 48
+    },
+    {
+      "path": "Parts/parks.ifc",
+      "products": 3347,
+      "triangles": 938760,
+      "storeys": 0,
+      "colors": 9
+    },
+    {
+      "path": "Parts/patrick.ifc",
+      "products": 875,
+      "triangles": 393473,
+      "storeys": 1,
+      "colors": 89
+    },
+    {
+      "path": "Parts/pavement.ifc",
+      "products": 182,
+      "triangles": 88380,
+      "storeys": 0,
+      "colors": 159
+    },
+    {
+      "path": "Parts/penn.ifc",
+      "products": 35,
+      "triangles": 48018,
+      "storeys": 0,
+      "colors": 10
+    },
+    {
+      "path": "Parts/people.ifc",
+      "products": 3680,
+      "triangles": 2052539,
+      "storeys": 0,
+      "colors": 2101
+    },
+    {
+      "path": "Parts/portals.ifc",
+      "products": 1245,
+      "triangles": 296648,
+      "storeys": 0,
+      "colors": 6
+    },
+    {
+      "path": "Parts/rainbow.ifc",
+      "products": 705,
+      "triangles": 325172,
+      "storeys": 70,
+      "colors": 75
+    },
+    {
+      "path": "Parts/sewer-cutaway.ifc",
+      "products": 3,
+      "triangles": 2912,
+      "storeys": 0,
+      "colors": 2
+    },
+    {
+      "path": "Parts/sewer.ifc",
+      "products": 169,
+      "triangles": 5408,
+      "storeys": 0,
+      "colors": 1
+    },
+    {
+      "path": "Parts/ships.ifc",
+      "products": 166,
+      "triangles": 121276,
+      "storeys": 0,
+      "colors": 38
+    },
+    {
+      "path": "Parts/shore.ifc",
+      "products": 421,
+      "triangles": 353394,
+      "storeys": 0,
+      "colors": 1
+    },
+    {
+      "path": "Parts/sidewalks.ifc",
+      "products": 6564,
+      "triangles": 265070,
+      "storeys": 0,
+      "colors": 6
+    },
+    {
+      "path": "Parts/signs.ifc",
+      "products": 346,
+      "triangles": 38662,
+      "storeys": 0,
+      "colors": 6
+    },
+    {
+      "path": "Parts/stations.ifc",
+      "products": 410,
+      "triangles": 97069,
+      "storeys": 0,
+      "colors": 13
+    },
+    {
+      "path": "Parts/steinway.ifc",
+      "products": 921,
+      "triangles": 267949,
+      "storeys": 84,
+      "colors": 54
+    },
+    {
+      "path": "Parts/streets.ifc",
+      "products": 942,
+      "triangles": 504517,
+      "storeys": 0,
+      "colors": 1
+    },
+    {
+      "path": "Parts/summit.ifc",
+      "products": 792,
+      "triangles": 204387,
+      "storeys": 63,
+      "colors": 106
+    },
+    {
+      "path": "Parts/thresholds.ifc",
+      "products": 84,
+      "triangles": 1302,
+      "storeys": 0,
+      "colors": 6
+    },
+    {
+      "path": "Parts/times.ifc",
+      "products": 132,
+      "triangles": 4830,
+      "storeys": 26,
+      "colors": 17
+    },
+    {
+      "path": "Parts/trees.ifc",
+      "products": 4772,
+      "triangles": 1089000,
+      "storeys": 0,
+      "colors": 5
+    },
+    {
+      "path": "Parts/upper.ifc",
+      "products": 17702,
+      "triangles": 1577814,
+      "storeys": 0,
+      "colors": 91
+    },
+    {
+      "path": "Parts/utility.ifc",
+      "products": 5,
+      "triangles": 460,
+      "storeys": 0,
+      "colors": 2
+    },
+    {
+      "path": "Parts/visitors.ifc",
+      "products": 320,
+      "triangles": 178439,
+      "storeys": 0,
+      "colors": 319
+    },
+    {
+      "path": "Parts/water-cutaway.ifc",
+      "products": 3,
+      "triangles": 19008,
+      "storeys": 0,
+      "colors": 2
+    },
+    {
+      "path": "Parts/water.ifc",
+      "products": 360,
+      "triangles": 732,
+      "storeys": 0,
+      "colors": 1
+    },
+    {
+      "path": "Parts/waterworks.ifc",
+      "products": 9313,
+      "triangles": 1068332,
+      "storeys": 0,
+      "colors": 4
+    },
+    {
+      "path": "Parts/west53.ifc",
+      "products": 905,
+      "triangles": 254130,
+      "storeys": 77,
+      "colors": 135
+    },
+    {
+      "path": "Parts/woolworth.ifc",
+      "products": 623,
+      "triangles": 241427,
+      "storeys": 58,
+      "colors": 70
+    },
+    {
+      "path": "Parts/wtc3.ifc",
+      "products": 704,
+      "triangles": 205564,
+      "storeys": 69,
+      "colors": 157
+    },
+    {
+      "path": "Parts/wtc4.ifc",
+      "products": 1010,
+      "triangles": 285616,
+      "storeys": 65,
+      "colors": 494
+    },
+    {
+      "path": "Scenes/Grand-Central.ifc",
+      "products": 1219,
+      "triangles": 537641,
+      "storeys": 65,
+      "colors": 180
+    },
+    {
+      "path": "Scenes/Hudson-1549.ifc",
+      "products": 105,
+      "triangles": 226582,
+      "storeys": 0,
+      "colors": 52
+    },
+    {
+      "path": "Scenes/Oculus-Fulton.ifc",
+      "products": 861,
+      "triangles": 413790,
+      "storeys": 0,
+      "colors": 375
+    },
+    {
+      "path": "Scenes/Penn-Moynihan.ifc",
+      "products": 230,
+      "triangles": 99050,
+      "storeys": 0,
+      "colors": 31
+    },
+    {
+      "path": "Scenes/Street-to-station.ifc",
+      "products": 935,
+      "triangles": 446801,
+      "storeys": 0,
+      "colors": 517
+    },
+    {
+      "path": "Scenes/Times-Square.ifc",
+      "products": 367,
+      "triangles": 127720,
+      "storeys": 0,
+      "colors": 37
+    },
+    {
+      "path": "Scenes/Utilities.ifc",
+      "products": 123,
+      "triangles": 37180,
+      "storeys": 0,
+      "colors": 13
+    }
+  ]
+}

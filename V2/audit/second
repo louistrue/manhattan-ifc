@@ -1,0 +1,4 @@
+export PYTHONPATH=.:..:extension:audit
+set -e
+python audit/build.py rainbow steinway summit west53 woolworth wtc3 wtc4
+python audit/verify.py aspire centralpark chrysler cps220 edge one57 park432 rainbow steinway summit west53 woolworth wtc3 wtc4

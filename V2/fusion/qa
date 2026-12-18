@@ -1,0 +1,4 @@
+set -e
+export PYTHONPATH=.:..:extension:audit:fusion
+python fusion/gradecheck.py
+python fusion/views.py Lower-Manhattan Midtown Oculus Utilities

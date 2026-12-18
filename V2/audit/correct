@@ -1,0 +1,4 @@
+set -e
+export PYTHONPATH=.:..:extension:audit
+python audit/build.py edge aspire
+python audit/verify.py edge aspire
