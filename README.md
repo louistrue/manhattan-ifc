@@ -68,6 +68,10 @@ node verify.mjs out/landmarks.ifc
 
 This selection contains **1,248 products**. Omit `--layers` for the entire city. See the [process notes](docs/PROCESS.md) for the difference between re-exporting and rebuilding from raw data.
 
+## Test IFC-Lite with both projects
+
+The [public QA corpus](qa/README.md) combines all 82 Manhattan and 17 Eiffel IFC files. Use the five-file smoke check for a quick readback, or verify all 99 downloads and compare each master with its parts. [Workflow runs](https://github.com/louistrue/manhattan-ifc/actions/workflows/ifc-qa.yml)
+
 ## Where the evidence ends
 
 This is an architectural reconstruction. Private layouts, glass, street life, grades and underground clearances include estimates. The model has 880 platform connections. **[124 access IDs](V2/Connected/Checks/Access-review.csv)** need clearance review. The [utility study](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Utilities.ifc) illustrates one West 41st–42nd Street corridor. Do not use these meshes for navigation, construction or excavation.

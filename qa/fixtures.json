@@ -1,0 +1,972 @@
+{
+  "releases": {
+    "manhattan": "louistrue/manhattan-ifc/releases/download/v2.0.0",
+    "eiffel": "louistrue/eiffel-tower-ifc/releases/download/v1.0.0"
+  },
+  "archive": {
+    "name": "manhattan-parts.zip",
+    "sha256": "7aa883af3cfc487c2b5e318068842986c7487f4546407657db2646b3d6134bfe"
+  },
+  "files": [
+    {
+      "id": "manhattan/Parts/access.ifc",
+      "role": "part",
+      "bytes": 13569202,
+      "sha256": "e7e5a061fbb29cfdbdce438c8e2f9cee7234409b1e37d9b03fa458d54f739eb6",
+      "products": 3464,
+      "triangles": 332940,
+      "colors": 3,
+      "member": "Parts/access.ifc"
+    },
+    {
+      "id": "manhattan/Parts/aspire.ifc",
+      "role": "part",
+      "bytes": 9140843,
+      "sha256": "fbf275445860ed33717691a3666f46b0e16c470a1d3e86cb26de552ccb5f438b",
+      "products": 787,
+      "triangles": 167406,
+      "colors": 41,
+      "member": "Parts/aspire.ifc"
+    },
+    {
+      "id": "manhattan/Parts/atelier.ifc",
+      "role": "part",
+      "bytes": 6743336,
+      "sha256": "e94d0985835c2ea54523334f319486e7c6286470e6af29517972628f6f6a8e71",
+      "products": 1341,
+      "triangles": 217766,
+      "colors": 127,
+      "member": "Parts/atelier.ifc"
+    },
+    {
+      "id": "manhattan/Parts/atrium.ifc",
+      "role": "part",
+      "bytes": 89263,
+      "sha256": "b84c4092e6298f4ba179634cc18c7340b9a57d5d816c5185ee21192c246bf65c",
+      "products": 16,
+      "triangles": 2812,
+      "colors": 6,
+      "member": "Parts/atrium.ifc"
+    },
+    {
+      "id": "manhattan/Parts/banks.ifc",
+      "role": "part",
+      "bytes": 1903866,
+      "sha256": "bd88624469a03350e37eeee62dc508f2f235a586c88ba8535c7e17918995aa66",
+      "products": 535,
+      "triangles": 43856,
+      "colors": 3,
+      "member": "Parts/banks.ifc"
+    },
+    {
+      "id": "manhattan/Parts/blocks.ifc",
+      "role": "part",
+      "bytes": 109910730,
+      "sha256": "521a3c75eacdf5a55ea225b85f10db1f9ee06f1ebdaf3f5888293cec47b097d7",
+      "products": 45130,
+      "triangles": 3512165,
+      "colors": 97,
+      "member": "Parts/blocks.ifc"
+    },
+    {
+      "id": "manhattan/Parts/bridges.ifc",
+      "role": "part",
+      "bytes": 24105791,
+      "sha256": "f069b3e23ef933d80d943d65452ed89c6600407777d834d661c83116a623c9af",
+      "products": 691,
+      "triangles": 771348,
+      "colors": 36,
+      "member": "Parts/bridges.ifc"
+    },
+    {
+      "id": "manhattan/Parts/canopy.ifc",
+      "role": "part",
+      "bytes": 10864656,
+      "sha256": "1f3909bdd579c0fde236b5cdbfb5c2d242e0649475c53d9f6120f3c592a60e12",
+      "products": 593,
+      "triangles": 303400,
+      "colors": 4,
+      "member": "Parts/canopy.ifc"
+    },
+    {
+      "id": "manhattan/Parts/centralpark.ifc",
+      "role": "part",
+      "bytes": 12518465,
+      "sha256": "d4caf4928f380d8e146e91245ce2c79a08f8f544effa62e3a6f46b7358a9545c",
+      "products": 1089,
+      "triangles": 316978,
+      "colors": 57,
+      "member": "Parts/centralpark.ifc"
+    },
+    {
+      "id": "manhattan/Parts/chrysler.ifc",
+      "role": "part",
+      "bytes": 21414811,
+      "sha256": "11d8b8fac60fa04cdcf15a5c827a0a5edc95f38eeaaa289779711be38dc36ae0",
+      "products": 693,
+      "triangles": 278829,
+      "colors": 102,
+      "member": "Parts/chrysler.ifc"
+    },
+    {
+      "id": "manhattan/Parts/cisterns.ifc",
+      "role": "part",
+      "bytes": 11362329,
+      "sha256": "f6f882f1358920791b805a90e9a9ca40a29722f8a90fecd98637642f79fa3ecd",
+      "products": 2841,
+      "triangles": 272736,
+      "colors": 6,
+      "member": "Parts/cisterns.ifc"
+    },
+    {
+      "id": "manhattan/Parts/concourse.ifc",
+      "role": "part",
+      "bytes": 2020739,
+      "sha256": "0a7b21e19a340ddbaef4df045120fd9d9031611ccfad4e53db4d31dc6b339bfd",
+      "products": 291,
+      "triangles": 69738,
+      "colors": 12,
+      "member": "Parts/concourse.ifc"
+    },
+    {
+      "id": "manhattan/Parts/corner.ifc",
+      "role": "part",
+      "bytes": 170366,
+      "sha256": "ddd718f26e39495e1578a3b663959d93cb6be000b4ab0d94a6b550d26449a67b",
+      "products": 21,
+      "triangles": 3205,
+      "colors": 12,
+      "member": "Parts/corner.ifc"
+    },
+    {
+      "id": "manhattan/Parts/cps220.ifc",
+      "role": "part",
+      "bytes": 6135574,
+      "sha256": "daed9624fad9e8b599dbadfc1e0df173383a0573a6e509236d283b9efe07c161",
+      "products": 624,
+      "triangles": 122050,
+      "colors": 34,
+      "member": "Parts/cps220.ifc"
+    },
+    {
+      "id": "manhattan/Parts/craft.ifc",
+      "role": "part",
+      "bytes": 104420096,
+      "sha256": "f0d0a779045ea759f61ec0e1bfa9cccb3d0f816876206cb1f58806856a38c069",
+      "products": 3009,
+      "triangles": 1854769,
+      "colors": 143,
+      "member": "Parts/craft.ifc"
+    },
+    {
+      "id": "manhattan/Parts/downtown.ifc",
+      "role": "part",
+      "bytes": 128539,
+      "sha256": "0e6b47a96844ac3ad7d66d54be26a5e48ffbc68ebf7f62a551170d22b0aa1b07",
+      "products": 50,
+      "triangles": 3504,
+      "colors": 11,
+      "member": "Parts/downtown.ifc"
+    },
+    {
+      "id": "manhattan/Parts/drainage.ifc",
+      "role": "part",
+      "bytes": 36560123,
+      "sha256": "1a5ae8d8eb9f942bcd5abb43b27a6b6f290e26421943e97df2ec4b3c5458de04",
+      "products": 6005,
+      "triangles": 908792,
+      "colors": 4,
+      "member": "Parts/drainage.ifc"
+    },
+    {
+      "id": "manhattan/Parts/edge.ifc",
+      "role": "part",
+      "bytes": 10901783,
+      "sha256": "296360f14e339385db1cf20c0c2cc5e8495bb64d86c39755b586d39b16650719",
+      "products": 736,
+      "triangles": 256020,
+      "colors": 85,
+      "member": "Parts/edge.ifc"
+    },
+    {
+      "id": "manhattan/Parts/empire.ifc",
+      "role": "part",
+      "bytes": 14988983,
+      "sha256": "ac9ec27414a738f30f6a2085a1dcee62cf521f804f803e1bc67e36ea6912204f",
+      "products": 887,
+      "triangles": 431132,
+      "colors": 59
+    },
+    {
+      "id": "manhattan/Parts/flight.ifc",
+      "role": "part",
+      "bytes": 7838815,
+      "sha256": "a5cde8fd792e7be9fc398a90a367f72a7c81ca26de58ce1ab98338f4f3238032",
+      "products": 103,
+      "triangles": 226578,
+      "colors": 51,
+      "member": "Parts/flight.ifc"
+    },
+    {
+      "id": "manhattan/Parts/frontage-1.ifc",
+      "role": "part",
+      "bytes": 18078561,
+      "sha256": "0776ae7afeb39619726ba4cd29f81466cf52d244449fec6109172cf42d205247",
+      "products": 1339,
+      "triangles": 245572,
+      "colors": 76,
+      "member": "Parts/frontage-1.ifc"
+    },
+    {
+      "id": "manhattan/Parts/frontage-2.ifc",
+      "role": "part",
+      "bytes": 67765952,
+      "sha256": "ad607e5d74d1b872db95a786a9766537dfa50d2fe7a58e3e2c88613a701e3538",
+      "products": 11169,
+      "triangles": 932342,
+      "colors": 116,
+      "member": "Parts/frontage-2.ifc"
+    },
+    {
+      "id": "manhattan/Parts/frontage-3.ifc",
+      "role": "part",
+      "bytes": 59984373,
+      "sha256": "285f4ee3fd77b81e25635e60e0233dd645140fc83e3b820255664d7e5a6d6b28",
+      "products": 9370,
+      "triangles": 834850,
+      "colors": 110,
+      "member": "Parts/frontage-3.ifc"
+    },
+    {
+      "id": "manhattan/Parts/frontage-4.ifc",
+      "role": "part",
+      "bytes": 70291405,
+      "sha256": "66a29f16261698d57c0c4a8ef7f86adc93927cd9bca5de64b02ed577ffe62696",
+      "products": 8389,
+      "triangles": 980856,
+      "colors": 103,
+      "member": "Parts/frontage-4.ifc"
+    },
+    {
+      "id": "manhattan/Parts/frontage-5.ifc",
+      "role": "part",
+      "bytes": 76641205,
+      "sha256": "379d6db65b96a038072194c07fe4422fe0493770e4fc36dc7141250000766a0b",
+      "products": 10774,
+      "triangles": 1072002,
+      "colors": 104,
+      "member": "Parts/frontage-5.ifc"
+    },
+    {
+      "id": "manhattan/Parts/frontage-6.ifc",
+      "role": "part",
+      "bytes": 88267056,
+      "sha256": "c749e9510f49bdbc4f93131f83a4b71cfc4b9e93e9fa6ff567e46223cbfe8beb",
+      "products": 16228,
+      "triangles": 1258720,
+      "colors": 105,
+      "member": "Parts/frontage-6.ifc"
+    },
+    {
+      "id": "manhattan/Parts/frontage-7.ifc",
+      "role": "part",
+      "bytes": 63840873,
+      "sha256": "07da26c6630512fd70d2541cd06dbf87858fae816789e775504c3ca2760f1842",
+      "products": 14399,
+      "triangles": 889078,
+      "colors": 105,
+      "member": "Parts/frontage-7.ifc"
+    },
+    {
+      "id": "manhattan/Parts/furniture.ifc",
+      "role": "part",
+      "bytes": 56784487,
+      "sha256": "b368e2f2e15cb54ee367c83ec313704fec2e438284bd0714e135d836b9ffc2f0",
+      "products": 24707,
+      "triangles": 1450662,
+      "colors": 18,
+      "member": "Parts/furniture.ifc"
+    },
+    {
+      "id": "manhattan/Parts/gct.ifc",
+      "role": "part",
+      "bytes": 10322368,
+      "sha256": "b02644e375f64e0435f0d44866b634069c2c43cc84f75b5b87e0117e89da87ec",
+      "products": 235,
+      "triangles": 285562,
+      "colors": 48,
+      "member": "Parts/gct.ifc"
+    },
+    {
+      "id": "manhattan/Parts/grove.ifc",
+      "role": "part",
+      "bytes": 305825,
+      "sha256": "7be896b2fe476cd2741667cd630012b8a8106ddce6573429c6c3f307f706bde6",
+      "products": 4,
+      "triangles": 8300,
+      "colors": 4,
+      "member": "Parts/grove.ifc"
+    },
+    {
+      "id": "manhattan/Parts/guggenheim.ifc",
+      "role": "part",
+      "bytes": 8205969,
+      "sha256": "c1503e3b55759f40d9cb54aea0aa0c96f2fc724ce634f98d0f2a88e8abe394ed",
+      "products": 361,
+      "triangles": 222892,
+      "colors": 54
+    },
+    {
+      "id": "manhattan/Parts/haughwout.ifc",
+      "role": "part",
+      "bytes": 1177611,
+      "sha256": "1366e889442628ab821bf2b128a527e33dc7c2cd4e4d1d266214f02f6eb25166",
+      "products": 79,
+      "triangles": 21094,
+      "colors": 25,
+      "member": "Parts/haughwout.ifc"
+    },
+    {
+      "id": "manhattan/Parts/liberty.ifc",
+      "role": "part",
+      "bytes": 15670019,
+      "sha256": "8db1d05470245c61a371e5ca0fee176e1363a57efad7eea75d2c29ac100ed73f",
+      "products": 304,
+      "triangles": 447299,
+      "colors": 73
+    },
+    {
+      "id": "manhattan/Parts/life.ifc",
+      "role": "part",
+      "bytes": 3909923,
+      "sha256": "cde38fce57c006237305e9663d467d79a4a096990ed8eaf4cf9a8fcbce2b5043",
+      "products": 505,
+      "triangles": 135858,
+      "colors": 21,
+      "member": "Parts/life.ifc"
+    },
+    {
+      "id": "manhattan/Parts/markings.ifc",
+      "role": "part",
+      "bytes": 56016718,
+      "sha256": "885e4524538bd6b1639208cf660b07a0f917202f8acc210573e5e6129a9c973b",
+      "products": 7632,
+      "triangles": 927375,
+      "colors": 3,
+      "member": "Parts/markings.ifc"
+    },
+    {
+      "id": "manhattan/Parts/memorial.ifc",
+      "role": "part",
+      "bytes": 105289,
+      "sha256": "1f318b61089e76c225c73ff2a958fd1f077f7c80d2d62ffb9b8ad15d0c2ecdbd",
+      "products": 12,
+      "triangles": 1560,
+      "colors": 6,
+      "member": "Parts/memorial.ifc"
+    },
+    {
+      "id": "manhattan/Parts/met.ifc",
+      "role": "part",
+      "bytes": 11554004,
+      "sha256": "1a3c7f978c1fc28808873f3fc6db1fcf6ef44b803a3cde78400f848638e0f4a0",
+      "products": 1328,
+      "triangles": 187266,
+      "colors": 68,
+      "member": "Parts/met.ifc"
+    },
+    {
+      "id": "manhattan/Parts/metro.ifc",
+      "role": "part",
+      "bytes": 37387185,
+      "sha256": "8079d76a97ee6bea271e1ecda8b20d4989a0183dffc8659e53cfbfc31a3803ec",
+      "products": 1504,
+      "triangles": 1076720,
+      "colors": 14,
+      "member": "Parts/metro.ifc"
+    },
+    {
+      "id": "manhattan/Parts/midtown.ifc",
+      "role": "part",
+      "bytes": 369234,
+      "sha256": "a0af479118b767c04134b3239a3313993a46b9a63a8b85fa7651b4306088a4da",
+      "products": 61,
+      "triangles": 11316,
+      "colors": 9,
+      "member": "Parts/midtown.ifc"
+    },
+    {
+      "id": "manhattan/Parts/neighbors.ifc",
+      "role": "part",
+      "bytes": 6607849,
+      "sha256": "36401e917c2caed2a66cff92b0ee2de836f3dc0609f6df14d322e89121d5967e",
+      "products": 7581,
+      "triangles": 148270,
+      "colors": 5,
+      "member": "Parts/neighbors.ifc"
+    },
+    {
+      "id": "manhattan/Parts/nypl.ifc",
+      "role": "part",
+      "bytes": 22163138,
+      "sha256": "bd9f8537135c1ba62a8543fa8b11ae4bff36f2b6004129e3946c6cccf72095ab",
+      "products": 986,
+      "triangles": 462413,
+      "colors": 178
+    },
+    {
+      "id": "manhattan/Parts/oculus.ifc",
+      "role": "part",
+      "bytes": 5424024,
+      "sha256": "cba8de8ade142ae1fe08f8661187a3e3f01271d9238be53f8125ad80a235abd8",
+      "products": 49,
+      "triangles": 116344,
+      "colors": 21,
+      "member": "Parts/oculus.ifc"
+    },
+    {
+      "id": "manhattan/Parts/one57.ifc",
+      "role": "part",
+      "bytes": 10246147,
+      "sha256": "e5c23b78015b39abfa744379589d6a3b3518730d6b3d99625b37098733f1fded",
+      "products": 936,
+      "triangles": 230437,
+      "colors": 125,
+      "member": "Parts/one57.ifc"
+    },
+    {
+      "id": "manhattan/Parts/park432.ifc",
+      "role": "part",
+      "bytes": 39388521,
+      "sha256": "950bf84eefabc4315024ffbd8c1ef7550d0106748fd94334f000e2ff3cb7acc9",
+      "products": 756,
+      "triangles": 1014135,
+      "colors": 48,
+      "member": "Parts/park432.ifc"
+    },
+    {
+      "id": "manhattan/Parts/parks.ifc",
+      "role": "part",
+      "bytes": 32295654,
+      "sha256": "a566cfa39c256f16423ec50edae54eb2d9f942abb00e3d2f02dbcea68f458175",
+      "products": 3347,
+      "triangles": 938760,
+      "colors": 9,
+      "member": "Parts/parks.ifc"
+    },
+    {
+      "id": "manhattan/Parts/patrick.ifc",
+      "role": "part",
+      "bytes": 14772571,
+      "sha256": "4e18fff7f4cf1821935efff0bcfe605bdb0c63082a1c2cfd748f88c07cae635b",
+      "products": 875,
+      "triangles": 393473,
+      "colors": 89,
+      "member": "Parts/patrick.ifc"
+    },
+    {
+      "id": "manhattan/Parts/pavement.ifc",
+      "role": "part",
+      "bytes": 5426431,
+      "sha256": "b8ed8792b8616bdb4a682ff617c53a13ee167c2bb50cd3c82e755c863f79aa6f",
+      "products": 182,
+      "triangles": 88380,
+      "colors": 159,
+      "member": "Parts/pavement.ifc"
+    },
+    {
+      "id": "manhattan/Parts/penn.ifc",
+      "role": "part",
+      "bytes": 1894638,
+      "sha256": "be54c12f40774f4a203487e0080ae93f44348b07b6e2435f4166505577a29e8a",
+      "products": 35,
+      "triangles": 48018,
+      "colors": 10,
+      "member": "Parts/penn.ifc"
+    },
+    {
+      "id": "manhattan/Parts/people.ifc",
+      "role": "part",
+      "bytes": 124565308,
+      "sha256": "2a27906069dd96b77b005a3adcbc00db9aff00a85031bcd49755f17559c9e87d",
+      "products": 3680,
+      "triangles": 2052539,
+      "colors": 2101,
+      "member": "Parts/people.ifc"
+    },
+    {
+      "id": "manhattan/Parts/portals.ifc",
+      "role": "part",
+      "bytes": 11203594,
+      "sha256": "69a9e9f593454d100a32f5799e2542633b6b9cc89385402aaabdbd397a37bd70",
+      "products": 1245,
+      "triangles": 296648,
+      "colors": 6,
+      "member": "Parts/portals.ifc"
+    },
+    {
+      "id": "manhattan/Parts/rainbow.ifc",
+      "role": "part",
+      "bytes": 23974271,
+      "sha256": "0d6247aefd78c75011527bb8dcc7d41d623d6ad6e8e8f704c19ed55c793a416f",
+      "products": 705,
+      "triangles": 325172,
+      "colors": 75,
+      "member": "Parts/rainbow.ifc"
+    },
+    {
+      "id": "manhattan/Parts/sewer-cutaway.ifc",
+      "role": "part",
+      "bytes": 85200,
+      "sha256": "89c71c6e619d705143a8d06a63b6053f63f53b1ab4879585e8f3207f0d1f5259",
+      "products": 3,
+      "triangles": 2912,
+      "colors": 2,
+      "member": "Parts/sewer-cutaway.ifc"
+    },
+    {
+      "id": "manhattan/Parts/sewer.ifc",
+      "role": "part",
+      "bytes": 199557,
+      "sha256": "2d577be42d19420ee1884365d34967eac1fb849633aa6447870f74cf6e5d9389",
+      "products": 169,
+      "triangles": 5408,
+      "colors": 1,
+      "member": "Parts/sewer.ifc"
+    },
+    {
+      "id": "manhattan/Parts/ships.ifc",
+      "role": "part",
+      "bytes": 4695278,
+      "sha256": "752562b56d746aed3938dcea79e0ea5d404515f189e45ce506efe2bf01e5161e",
+      "products": 166,
+      "triangles": 121276,
+      "colors": 38,
+      "member": "Parts/ships.ifc"
+    },
+    {
+      "id": "manhattan/Parts/shore.ifc",
+      "role": "part",
+      "bytes": 10225843,
+      "sha256": "d6baff3bbf516db22490cc324e4915d39e74d4d3665f3a3a5c81bec06b3bf406",
+      "products": 421,
+      "triangles": 353394,
+      "colors": 1,
+      "member": "Parts/shore.ifc"
+    },
+    {
+      "id": "manhattan/Parts/sidewalks.ifc",
+      "role": "part",
+      "bytes": 14282989,
+      "sha256": "7338a631ae04c58a8a046591e459544fee69bb22c732fc17ff97c637442ee196",
+      "products": 6564,
+      "triangles": 265070,
+      "colors": 6,
+      "member": "Parts/sidewalks.ifc"
+    },
+    {
+      "id": "manhattan/Parts/signs.ifc",
+      "role": "part",
+      "bytes": 1763589,
+      "sha256": "559f25abe5876caa6fff67b8d2280b03b2b80830c3848d8683c4bf2d8d3bd8c8",
+      "products": 346,
+      "triangles": 38662,
+      "colors": 6,
+      "member": "Parts/signs.ifc"
+    },
+    {
+      "id": "manhattan/Parts/stations.ifc",
+      "role": "part",
+      "bytes": 3373319,
+      "sha256": "134bc9e47fee1dc1fab4b592908cef52e9ba50d8514ed1c16b290a6e6e3b9762",
+      "products": 410,
+      "triangles": 97069,
+      "colors": 13,
+      "member": "Parts/stations.ifc"
+    },
+    {
+      "id": "manhattan/Parts/steinway.ifc",
+      "role": "part",
+      "bytes": 9461381,
+      "sha256": "e8d458e02c6d73474c664d1354243dfb02a4e1f6adb155016b4bfe7e4211264b",
+      "products": 921,
+      "triangles": 267949,
+      "colors": 54,
+      "member": "Parts/steinway.ifc"
+    },
+    {
+      "id": "manhattan/Parts/streets.ifc",
+      "role": "part",
+      "bytes": 15962929,
+      "sha256": "8608085e6eec95b4260444eec3d6387d745040fdaa6ce389f0888da45e2c6842",
+      "products": 942,
+      "triangles": 504517,
+      "colors": 1,
+      "member": "Parts/streets.ifc"
+    },
+    {
+      "id": "manhattan/Parts/summit.ifc",
+      "role": "part",
+      "bytes": 10315941,
+      "sha256": "e85557d51f1a6ea78ea3a86c0e4f8037e23ce77e2a18b244a701f14e564e2a94",
+      "products": 792,
+      "triangles": 204387,
+      "colors": 106,
+      "member": "Parts/summit.ifc"
+    },
+    {
+      "id": "manhattan/Parts/thresholds.ifc",
+      "role": "part",
+      "bytes": 74647,
+      "sha256": "87657c199194cf661bb2968297b3da5ff0909437023374efc7d497d2dabc31e1",
+      "products": 84,
+      "triangles": 1302,
+      "colors": 6,
+      "member": "Parts/thresholds.ifc"
+    },
+    {
+      "id": "manhattan/Parts/times.ifc",
+      "role": "part",
+      "bytes": 191808,
+      "sha256": "f8c72aae27f875ce0755eab74b570fb843c6e5362ecef1599cb63f6d360d590b",
+      "products": 132,
+      "triangles": 4830,
+      "colors": 17,
+      "member": "Parts/times.ifc"
+    },
+    {
+      "id": "manhattan/Parts/trees.ifc",
+      "role": "part",
+      "bytes": 37926678,
+      "sha256": "726daad7e2dca8849d845f1ea9816355f42887d8e225f2800f95d533d2de1256",
+      "products": 4772,
+      "triangles": 1089000,
+      "colors": 5,
+      "member": "Parts/trees.ifc"
+    },
+    {
+      "id": "manhattan/Parts/upper.ifc",
+      "role": "part",
+      "bytes": 114378101,
+      "sha256": "8e70b1c87343abe970780367c13429841cee7266837714c4b66a671a7b0008ab",
+      "products": 17702,
+      "triangles": 1577814,
+      "colors": 91,
+      "member": "Parts/upper.ifc"
+    },
+    {
+      "id": "manhattan/Parts/utility.ifc",
+      "role": "part",
+      "bytes": 15560,
+      "sha256": "bb2821e89fb3637129d19bfb7c4ebde2ee07e109fc9d59538a2f5e525302568c",
+      "products": 5,
+      "triangles": 460,
+      "colors": 2,
+      "member": "Parts/utility.ifc"
+    },
+    {
+      "id": "manhattan/Parts/visitors.ifc",
+      "role": "part",
+      "bytes": 11382775,
+      "sha256": "a99d945e1f64226c052d279eea2ad3333c3bc0cbb39bedc77e182de81621f247",
+      "products": 320,
+      "triangles": 178439,
+      "colors": 319,
+      "member": "Parts/visitors.ifc"
+    },
+    {
+      "id": "manhattan/Parts/water-cutaway.ifc",
+      "role": "part",
+      "bytes": 560439,
+      "sha256": "697fc9b261988b5fb92f85c80133a4609d2b7dcf3ce7491bc8bddff0f8d26b00",
+      "products": 3,
+      "triangles": 19008,
+      "colors": 2,
+      "member": "Parts/water-cutaway.ifc"
+    },
+    {
+      "id": "manhattan/Parts/water.ifc",
+      "role": "part",
+      "bytes": 167570,
+      "sha256": "0b2cc3648286fbebf8b7b60b63a03674187ea167236e591d190e87cb9470c791",
+      "products": 360,
+      "triangles": 732,
+      "colors": 1,
+      "member": "Parts/water.ifc"
+    },
+    {
+      "id": "manhattan/Parts/waterworks.ifc",
+      "role": "part",
+      "bytes": 34246670,
+      "sha256": "7b7479d2f3ceebee9a82e642c98e2b3220460059c40de50a4cd288928caa15d8",
+      "products": 9313,
+      "triangles": 1068332,
+      "colors": 4,
+      "member": "Parts/waterworks.ifc"
+    },
+    {
+      "id": "manhattan/Parts/west53.ifc",
+      "role": "part",
+      "bytes": 11352153,
+      "sha256": "8e00c38cdd7cac29f5f5583f64e07c342f22b5c4ed5d0e109c531cd7a7b49b8e",
+      "products": 905,
+      "triangles": 254130,
+      "colors": 135,
+      "member": "Parts/west53.ifc"
+    },
+    {
+      "id": "manhattan/Parts/woolworth.ifc",
+      "role": "part",
+      "bytes": 11808682,
+      "sha256": "baef142362a57bc09b6dc61565e846de414705bff41e59ca4fca5c0ff5d96132",
+      "products": 623,
+      "triangles": 241427,
+      "colors": 70,
+      "member": "Parts/woolworth.ifc"
+    },
+    {
+      "id": "manhattan/Parts/wtc3.ifc",
+      "role": "part",
+      "bytes": 10642919,
+      "sha256": "c94e13ca4fac4ea395bc7267a2f4b000a7c50fe457f6cf8981cce89dc423b347",
+      "products": 704,
+      "triangles": 205564,
+      "colors": 157,
+      "member": "Parts/wtc3.ifc"
+    },
+    {
+      "id": "manhattan/Parts/wtc4.ifc",
+      "role": "part",
+      "bytes": 12699511,
+      "sha256": "be512b1caff34ccecde167b0ff580e9932f04e59b522054536d495d9126b0efa",
+      "products": 1010,
+      "triangles": 285616,
+      "colors": 494,
+      "member": "Parts/wtc4.ifc"
+    },
+    {
+      "id": "manhattan/Scenes/Grand-Central.ifc",
+      "role": "study",
+      "bytes": 22527773,
+      "sha256": "2418cb8893986cb02aa1febc424c367f634ecf194cb10d77603fe94053030128",
+      "products": 1219,
+      "triangles": 537641,
+      "colors": 180
+    },
+    {
+      "id": "manhattan/Scenes/Hudson-1549.ifc",
+      "role": "study",
+      "bytes": 7839973,
+      "sha256": "fbf1a13a42691db7e6b365b4b32827c9b509fc7d9064d14c3cd6e972a8caf202",
+      "products": 105,
+      "triangles": 226582,
+      "colors": 52
+    },
+    {
+      "id": "manhattan/Scenes/Oculus-Fulton.ifc",
+      "role": "study",
+      "bytes": 21121253,
+      "sha256": "ad02ada12bda39560d410f8355c8945c314732995e7dc220b397c167daa62458",
+      "products": 861,
+      "triangles": 413790,
+      "colors": 375
+    },
+    {
+      "id": "manhattan/Scenes/Penn-Moynihan.ifc",
+      "role": "study",
+      "bytes": 3706193,
+      "sha256": "722773d92e8bd5862d862b1ba221d592088878399cd8049cd24f3aa6b40ad6b6",
+      "products": 230,
+      "triangles": 99050,
+      "colors": 31
+    },
+    {
+      "id": "manhattan/Scenes/Street-to-station.ifc",
+      "role": "study",
+      "bytes": 26244059,
+      "sha256": "be54e4bc96ba437c577cc010b226fb664d8baffee728c4b9974c025c6d270a9d",
+      "products": 935,
+      "triangles": 446801,
+      "colors": 517
+    },
+    {
+      "id": "manhattan/Scenes/Times-Square.ifc",
+      "role": "study",
+      "bytes": 4204785,
+      "sha256": "ae3a568469c7aa04b9a878697458134b1074dc6a17edc6c239fcdb2b973850bf",
+      "products": 367,
+      "triangles": 127720,
+      "colors": 37
+    },
+    {
+      "id": "manhattan/Scenes/Utilities.ifc",
+      "role": "study",
+      "bytes": 1175860,
+      "sha256": "3c2821df6fe5c331c538132e708df80d5ac1c5434ebaf5b654517ffa5a9a4232",
+      "products": 123,
+      "triangles": 37180,
+      "colors": 13
+    },
+    {
+      "id": "manhattan/Manhattan-Connected.ifc",
+      "role": "master",
+      "bytes": 1669223904,
+      "sha256": "27a4e22d44f85dc9031f604056dc0ce065f2e56865bebe8f654e7a0815a04026",
+      "products": 244350,
+      "triangles": 33987235
+    },
+    {
+      "id": "eiffel/Details/Anchor-nuts.ifc",
+      "role": "study",
+      "bytes": 78998,
+      "sha256": "c46a30604b2e0d660280fe6c731f2828b85f2bf1eaeafd8429c03980ffa3244c",
+      "products": 16,
+      "triangles": 640,
+      "colors": 1
+    },
+    {
+      "id": "eiffel/Details/Bearing.ifc",
+      "role": "study",
+      "bytes": 147356,
+      "sha256": "0fd2742b4c3eab20f787250755525dcbc2e0f21017b433ee54b4afcc2ef4c79f",
+      "products": 19,
+      "triangles": 5008,
+      "colors": 10
+    },
+    {
+      "id": "eiffel/Details/Brasserie.ifc",
+      "role": "study",
+      "bytes": 703790,
+      "sha256": "741138e2f825226c80771b717c8a7b499a8da84e4395785866e81f6c33b2d52b",
+      "products": 63,
+      "triangles": 23572,
+      "colors": 17
+    },
+    {
+      "id": "eiffel/Details/Press.ifc",
+      "role": "study",
+      "bytes": 1175576,
+      "sha256": "d9c1397dd9ef741de4ccc91d73abeba8b66884110de6505bb12862c288687c03",
+      "products": 44,
+      "triangles": 42052,
+      "colors": 7
+    },
+    {
+      "id": "eiffel/Details/Summit-study.ifc",
+      "role": "study",
+      "bytes": 775165,
+      "sha256": "bccbc26de2ace8e6d9ea184c4f204f7028c7508029abe98c002f2ca0b2ffd534",
+      "products": 103,
+      "triangles": 25308,
+      "colors": 28
+    },
+    {
+      "id": "eiffel/Eiffel.ifc",
+      "role": "master",
+      "bytes": 50033812,
+      "sha256": "3db2d40acc1afda0a7cb1a040daca0c11b4de3cd6320d2416501df15f32a134d",
+      "products": 3314,
+      "triangles": 1537860,
+      "colors": 211
+    },
+    {
+      "id": "eiffel/Layers/Arches.ifc",
+      "role": "part",
+      "bytes": 6463255,
+      "sha256": "4538ac1998637d4ca0c391fd0bcb443b7563fa52eaa9eaa06887848eb32cacd4",
+      "products": 80,
+      "triangles": 179520,
+      "colors": 4
+    },
+    {
+      "id": "eiffel/Layers/Cornice.ifc",
+      "role": "part",
+      "bytes": 1961019,
+      "sha256": "db129ecf4ae5af161fb0c5d2db6a1c188fd0710ab3dd02e66d903f5c583d272a",
+      "products": 84,
+      "triangles": 56160,
+      "colors": 6
+    },
+    {
+      "id": "eiffel/Layers/Decks.ifc",
+      "role": "part",
+      "bytes": 5474985,
+      "sha256": "940b0900f853094802790e81a2f155c57409fa3ff19099dc7b80cf9e775b1794",
+      "products": 798,
+      "triangles": 175868,
+      "colors": 34
+    },
+    {
+      "id": "eiffel/Layers/Drives.ifc",
+      "role": "part",
+      "bytes": 1954387,
+      "sha256": "c123e36840cdf4dd298b1e51c8ea3ba7b5bcf727a4846f58dd9f7acd2c064a29",
+      "products": 123,
+      "triangles": 59396,
+      "colors": 9
+    },
+    {
+      "id": "eiffel/Layers/Fasteners.ifc",
+      "role": "part",
+      "bytes": 4772879,
+      "sha256": "8b6e076f14d9d5f4342045bd8d7305ef27b387fce1af2dfee89f20d3b1dda061",
+      "products": 336,
+      "triangles": 154752,
+      "colors": 6
+    },
+    {
+      "id": "eiffel/Layers/Hydraulics.ifc",
+      "role": "part",
+      "bytes": 6850605,
+      "sha256": "c379d56fcb5d3ba631e5e6bc5aadd2278f61e75bfb6442d4f8e73964407630b9",
+      "products": 198,
+      "triangles": 219976,
+      "colors": 12
+    },
+    {
+      "id": "eiffel/Layers/Iron.ifc",
+      "role": "part",
+      "bytes": 15276545,
+      "sha256": "3ae11de84a76a0ff04c14a2e82a9fa5c11be490780b97e4b0dadb0bf9dd9dbc8",
+      "products": 1160,
+      "triangles": 459104,
+      "colors": 13
+    },
+    {
+      "id": "eiffel/Layers/Site.ifc",
+      "role": "part",
+      "bytes": 4474786,
+      "sha256": "3b4e0f1cd4d5657e047d20430d19f6e0d9fa06faac0842ee4eb09a1f398d19ca",
+      "products": 341,
+      "triangles": 146480,
+      "colors": 103
+    },
+    {
+      "id": "eiffel/Layers/Steps.ifc",
+      "role": "part",
+      "bytes": 853106,
+      "sha256": "af787ea67addda237c1003817a6b5de102eb1bc69aa93e09ded2514b7736893f",
+      "products": 11,
+      "triangles": 26220,
+      "colors": 2
+    },
+    {
+      "id": "eiffel/Layers/Summit.ifc",
+      "role": "part",
+      "bytes": 775165,
+      "sha256": "e28ddc219337ff75303364022a8b758322a59fe07d9ec3f29455bb5bb157376e",
+      "products": 103,
+      "triangles": 25308,
+      "colors": 28
+    },
+    {
+      "id": "eiffel/Layers/Transport.ifc",
+      "role": "part",
+      "bytes": 1170261,
+      "sha256": "938b8ad16ac64a7db6e546ffbfba23792140001fcf0813c1cb63cba863b61d9a",
+      "products": 80,
+      "triangles": 35076,
+      "colors": 12
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+name: IFC release QA
+on:
+  workflow_dispatch:
+    inputs:
+      suite:
+        type: choice
+        description: Fixture set
+        options: [all, smoke, manhattan, eiffel]
+        default: all
+  push:
+    branches: [main]
+    paths: ['qa/**', 'wasm.mjs', 'V2/fusion/city.mjs', '.github/workflows/ifc-qa.yml']
+  pull_request:
+    paths: ['qa/**', 'wasm.mjs', 'V2/fusion/city.mjs', '.github/workflows/ifc-qa.yml']
+permissions:
+  contents: read
+jobs:
+  readback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci --prefix qa --ignore-scripts
+      - name: Verify release files and decode geometry
+        env:
+          SUITE: ${{ inputs.suite || (github.event_name == 'push' && 'all') || 'smoke' }}
+          IFC_WASM_DIR: ${{ github.workspace }}/qa/node_modules/@ifc-lite/wasm/pkg
+        run: python3 qa/corpus.py --suite "$SUITE"

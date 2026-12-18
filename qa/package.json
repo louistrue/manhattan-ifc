@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "@ifc-lite/wasm": "1.16.4"
+  }
+}
