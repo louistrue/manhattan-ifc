@@ -451,7 +451,7 @@ def portal_wall(name, x1, x2, y, z, height, gap_start, gap_end):
 
 
 def monitor():
-    center = (-7.8, 32.92)
+    center = (-8.74, 33.94)
     level_heights = [0.] + [join(i, 108, f'Monitor level {i+1} / connector',
                                 10.8 - .48 * i, 3.1) for i in (1, 2, 3)]
     labels = ['Museum Store', 'Thannhauser Gallery', 'Café Rebay', 'Monitor upper gallery']

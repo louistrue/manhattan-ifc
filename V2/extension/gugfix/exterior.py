@@ -68,9 +68,9 @@ def rotunda(g):
 
 def frontage(g):
     first = Polygon(g.circle((0, 0), 14.69, 160))
-    monitor = Polygon(g.circle((-7.8, 32.92), 6.2, 112))
+    monitor = Polygon(g.circle((-8.74, 33.94), 6.2, 112))
     high = plan_box(12.2, -15.8, 20.01, -3.86)
-    tower = plan_box(4.41, 11.49, 15.95, 41.86)
+    tower = plan_box(4.41, 11.49, 15.95, 43.35)
     lobby = plan_box(-18.56, 10.4, 1.0, 28.2)
     # Separate the slab and foundation from the theater void.
     footprint = unary_union([first, monitor, high, tower, lobby, plan_box(-9.8, 12, 5.5, 33)])
@@ -95,15 +95,15 @@ def frontage(g):
     # The broad low ribbon wraps around the west end of the rotunda and joins the Monitor.
     # The west face of the upper drum flows directly into the front fascia.
     # Build one continuous perimeter, with the thinner internal well cut once.
-    c=(-7.8,32.92)
+    c=(-8.74,33.94)
     perimeter=unary_union([plan_box(-18.56,-11.7,-13.,16.5),
-        Polygon([(-18.56,16.3),(-15.79,33.8),(-.6,32.92),(-.6,8.5),(-13,8.5),(-13,16.3)]),
+        Polygon([(-18.56,16.3),(-16.73,34.6),(-1.1,33.94),(-.6,8.5),(-13,8.5),(-13,16.3)]),
         plan_box(-16.9,-12.6,-10.7,-5.4),Polygon(g.circle(c,8.,192))]).buffer(.52).buffer(-.52)
     well=Polygon(g.circle(c,7.2,192))
     g.slab('Fifth Avenue / continuous cantilever canopy', CONCRETE,perimeter.difference(well),2.82,6.53)
     g.arc('Monitor / bell-shaped fascia',CONCRETE,c,0,tau,
-          [(7.20,6.53),(8.,6.53),(8.06,7.29),(8.04,7.34),(7.15,7.34)],192)
-    g.cap_ring('Monitor / coping',EDGE,c,7.17,8.07,7.38,.04)
+          [(7.20,6.53),(8.,6.53),(8.06,7.71),(8.04,7.76),(7.15,7.76)],192)
+    g.cap_ring('Monitor / coping',EDGE,c,7.17,8.07,7.8,.04)
     g.cap_ring('Monitor / shaded underside','#c9c2b6',c,6.16,7.98,2.82,.085)
     for y1, y2 in [(-12, -7.2), (-6.7, 11.9), (23.85, 28.7)]:
         g.box('Fifth Avenue / recessed ground walls', CONCRETE, -14.56, y1, -14.27, y2, -.31, 2.76)
@@ -158,11 +158,11 @@ def sign(g, label, x, start, z, height):
 
 def monitor_and_link(g):
     # NPS Section 7. Enclosed lower drums, faceted upper sash, projecting terrace.
-    c = (-7.8, 32.92)
+    c = (-8.74, 33.94)
     g.arc('Monitor / recessed ground wall',CONCRETE,c,0,tau,
           [(6.02,-.43),(6.18,-.43),(6.18,2.74),(6.02,2.74)],192)
     g.cap_ring('Monitor / base course','#afaa9e',c,6.07,6.23,.15,.34)
-    for z1,z2 in [(7.37,9.82),(10.35,13.40)]:
+    for z1,z2 in [(7.79,9.82),(10.35,13.40)]:
         for n in range(24):
             a,b=n*tau/24,(n+1)*tau/24
             p=lambda t,z:g.radial(t,7.36,z,c)
@@ -180,7 +180,7 @@ def monitor_and_link(g):
             g.bar('Monitor / bracket',FRAME,p(a,z2-.14),cable(0),.045)
     def rect(half,z):
         return [(c[0]+i*half,c[1]+j*half,z) for i,j in [(1,1),(-1,1),(-1,-1),(1,-1),(1,1)]]
-    apron=plan_box(-17.13,23.59,1.53,42.25).difference(Polygon(g.circle(c,7.25,120)))
+    apron=plan_box(c[0]-9.33,c[1]-9.33,c[0]+9.33,c[1]+9.33).difference(Polygon(g.circle(c,7.25,120)))
     g.slab('Monitor / terrace cantilever',EDGE,apron,9.66,10.16)
     g.strip('Monitor / splayed square terrace fascia',CONCRETE,zip(
         rect(9.325,9.61),rect(9.55,11.65),rect(9.53,11.67),rect(9.10,10.15)))
@@ -216,7 +216,7 @@ def monitor_and_link(g):
 def limestone(g):
     # The south face jogs back around the rotunda and the four existing bridge portals.
     x1, x2, y1, y2 = 4.41, 15.95, 11.49, 43.35
-    top = 46.30
+    top = 45.05
     z0 = -.48
     # 2D facade coordinates are panel run and elevation; holes have recessed glazing.
     for side, run1, run2, fixed, direction in [
@@ -272,8 +272,8 @@ def limestone(g):
     g.slab('Tower / grade bearing slab', EDGE, tower, -.61, -.29)
     g.slab('Tower / roof membrane', ROOF, tower, top - .70, top - .54)
     g.slab('Tower / limestone parapet cap', STONE, tower.difference(tower.buffer(-.29)), top - .55, top)
-    g.box('Tower roof / equipment screen', '#9e9383', 8.18, 25.16, 13.65, 36.2, top - .54, top + .30)
-    for z in (3.5, 10.1, 13.48, 16.85, 22.57, 27.2, 31.85, 36.4, 41.1, 45.8):
+    g.box('Tower roof / equipment screen', '#9e9383', 8.18, 25.16, 13.65, 36.2, top - .54, top - .12)
+    for z in (3.5, 10.1, 13.48, 16.85, 22.57, 27.2, 31.85, 36.4, 41.1, 44.2):
         if z > 22.6:
             g.box('Tower / upper floor structure', EDGE, x1 + .16, y1 + .16, x2 - .16, y2 - .16, z - .23, z)
 
