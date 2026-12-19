@@ -32,7 +32,7 @@ def door(k,t):
   span,height,side={'empire':(4.05,13.5,9.25),'rainbow':(4.27,11.28,8.23),'chrysler':(3.8,8,6),'woolworth':(3.92,8.5,7.2)}[k]
   for i in [-1,0,1]:
    x=i*(span+.58);w=span if not i else span-.31;H=side if i else height
-   for j in (-1,1):
+   for row in (-1,1):
     a=x+row*w/2
     beam(a,0,a,H,.44,stone,.21)
     for offset in (-.12,0,.12):beam(a+offset,0,a+offset,H,.041,bronze,.45)
