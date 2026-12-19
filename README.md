@@ -12,27 +12,21 @@ I wanted to fly over Manhattan, pick a corner on Broadway, look into a shop wind
 | ---: | ---: | ---: | ---: | ---: |
 | 244,350 | 33,987,235 | 68 | 1,201 across 21 buildings | 868 |
 
-**2 h 39 min 33 s elapsed** · 40 delegated runs · 836,198 output tokens
+## How we built it in T3 Code
 
-<details>
-<summary>Time and token breakdown · 18 December 2026</summary>
+**2 h 39 min** from the first brief to the connected model on 18 December 2026. I could ask for a change at one intersection while other agents worked on the rest of the island. The hard part was making their pieces fit.
 
-The main T3 thread took six runs to model and check the release. Elapsed time includes waits and review between the first request and the completed model. Delegated runs overlapped. The Manhattan and Eiffel threads finished modeling within 21 seconds of each other.
+| Codex model | Responsibility | Uncached input | Cached input | Output |
+| --- | --- | ---: | ---: | ---: |
+| **GPT-6.3 Astra** | Coordinated the build, matched survey data, integrated the layers and checked IFC exports | 996,381 | 87,308,555 | 206,314 |
+| **GPT-6.2 Sol** | Built and repaired landmarks, streets, harbor and underground systems across 40 delegated runs | 3,044,652 | 73,725,894 | 629,884 |
+| **Total tokens** | | **4,041,033** | **161,034,449** | **836,198** |
 
-| Work | Input tokens | Of which cached | Output tokens |
-| --- | ---: | ---: | ---: |
-| Main thread · GPT-6.3 Astra | 88,304,936 | 87,308,555 | 206,314 |
-| 40 delegated runs · GPT-6.2 Sol | 76,770,546 | 73,725,894 | 629,884 |
-| **Modeling and checks** | 165,075,482 | 161,034,449 | 836,198 |
-| Publication, separate · 10 min 03 s | 7,969,277 | 7,917,018 | 21,784 |
-
-We summed the usage recorded for each Codex turn in T3. Repeated context accounts for much of the input. Cached tokens are already included in input, and reasoning tokens in output. The records contain no billed amount. Later QA, documentation and video work are excluded.
-
-</details>
+*98% of input was cached as the agents reused context. T3 recorded tokens across overlapping runs, including reasoning in output. Time and tokens cover modeling and checks through integration. Publishing took another 10 minutes.*
 
 ## One origin for forty assignments
 
-The first decision was how to split the work. The coordinating agent gave each team a shared local origin, a terrain height and a simple way to return colored triangles. That meant a team working on the Brooklyn Bridge could place its towers while another built the subway below Midtown. The [build journal](docs/PROCESS.md) shows how the agents matched 42,874 of the first 45,167 building records to survey geometry.
+Astra gave each team a shared local origin, a terrain height and a simple way to return colored triangles. That meant a team working on the Brooklyn Bridge could place its towers while another built the subway below Midtown. The [build journal](docs/PROCESS.md) shows how the agents matched 42,874 of the first 45,167 building records to survey geometry.
 
 ```mermaid
 flowchart LR
