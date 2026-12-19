@@ -15,3 +15,8 @@ Third-party references, designs, artworks, logos, trademarks and photographs rem
 ## Reference photographs in the README
 
 The comparison photographs retain their individual licenses. [Aerial credits and sources](docs/reality/sky/notes.md) cover Sidvics and Phil Dolby. [Architecture credits and sources](docs/reality/architecture/notes.md) cover Ajay Suresh, Sol Robayo and Nan Palmero. The [photograph of N106US](https://commons.wikimedia.org/wiki/File:N106US_-_Airbus_A320-214_-_US_Airways_(cropped).jpg) is by Colin Brown Photography, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), reproduced from the cropped Commons file. The park graphics show the modeled tree layers derived from NYC Parks and © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
+
+
+## Film
+
+The [Manhattan film](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Manhattan-Film.mp4) uses the reconstructed geometry and an original synthesized score. Original cinematography, edit and music by Louis True and the project contributors are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The film includes modified Metron3D and Digital Reality Lab scans, NYC public data and mapping by © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Source and modification credits above apply.
