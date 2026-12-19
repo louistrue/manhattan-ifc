@@ -1,6 +1,6 @@
 """Export the reviewed replacements separately, or substitute them during city export."""
 from pathlib import Path
-import sys,subprocess,orjson,sqlite3
+import sys,subprocess,orjson,os
 import numpy as np
 
 root=Path(__file__).resolve().parents[1]
@@ -24,7 +24,7 @@ def packets(layer):
             yield item
 
 def write(out,items):
-    proc=subprocess.Popen(['node','--experimental-global-webcrypto',str(root/'fusion/city.mjs'),str(out)],stdin=subprocess.PIPE)
+    proc=subprocess.Popen(['node','--experimental-global-webcrypto',str(root/'fusion/city.mjs'),str(out)],stdin=subprocess.PIPE,env=dict(os.environ,PRIMARY="Schwarzman Building" if "NYPL" in str(out) else "Guggenheim Museum"))
     try:
         for item in items:
             proc.stdin.write(orjson.dumps(item,option=orjson.OPT_APPEND_NEWLINE))
@@ -32,14 +32,5 @@ def write(out,items):
         proc.stdin.close()
         if proc.wait():raise RuntimeError(out)
 
-def city(path):
-    db=sqlite3.connect(Path(path).resolve().as_uri()+'?mode=ro',uri=True)
-    for layer,packet,info in db.execute('select layer,packet,info from geometry left join storeys using(key) order by geometry.rowid'):
-        if layer not in studies:
-            yield orjson.loads(packet)+[dict(orjson.loads(info),building=BUILDINGS[layer]) if info else None]
-    for layer in studies:yield from packets(layer)
-
 if __name__=='__main__':
-    if len(sys.argv)==3:write(sys.argv[2],city(sys.argv[1]))
-    else:
-        for layer in studies:write(layer.upper()+'-Study.ifc',packets(layer))
+    for layer in studies:write(layer.upper()+"-Study.ifc",packets(layer))
