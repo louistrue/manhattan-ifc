@@ -33,3 +33,25 @@ Repeat with indices 1 through 7 for the other strips, ordered by south bounding 
 4. [The builder](build.py) checks geometry after decimal rounding and runs IFC-Lite readback on every part. The checks detect malformed geometry and missing represented products. They cannot establish architectural accuracy, lot ownership or clearances to every fixture.
 
 The survey unit is a geometry record. Separate wings may belong to one address. The fifteen tower models and other special layers have their own [photographic](../../docs/audit/civic.md) and [plan](../../docs/audit/towers.md) reviews. A detected panel on an otherwise blank wall does not establish that its design matches the real building.
+
+## Close-up details
+
+Generate the finish pass from the same inventory. Retain the same strip index so its ledger lines up with the first pass.
+
+```sh
+cp walls-0.jsonl finish-0.jsonl
+python V2/detail/finish.py finish-0.jsonl finish-parts
+python V2/detail/locate.py ~/Downloads 'BIN 1010948'
+```
+
+The lookup searches the ledgers inside the downloaded ZIP files. The two passes use independent size limits. For a given building the matching file numbers can differ inside the two archives. Load the base and the matching façade file before adding its finish file.
+
+The finish geometry adds angled sash returns, edge beads, meeting stiles, lintel drips, door hardware and shallow masonry courses. It targets the first three modeled floors for joinery. Joint spacing is illustrative. At an oblique angle or from a distance these small surfaces can alias, so keep this pass off for a skyline view. [First-pass exceptions](exceptions.csv) lists the original 290 unchanged host records.
+
+After generating the studies, the two museum views and the library view can be rendered from the repository root on a machine with EGL and Mesa.
+
+```sh
+python -m pip install moderngl pillow scipy
+python V2/extension/gugfix/verify.py 2 3
+python V2/nypl/review.py
+```
