@@ -1,0 +1,49 @@
+name: Build and read back the eight city overlays
+on:
+  workflow_dispatch:
+    inputs:
+      survey:
+        required: true
+        type: string
+        description: Completed inventory run
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        index: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: walls-${{ matrix.index }}
+          run-id: ${{ inputs.survey }}
+          github-token: ${{ github.token }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          python -m pip install numpy shapely orjson
+          npm ci --prefix qa --ignore-scripts
+          python V2/detail/test_detail.py
+          python V2/detail/build.py walls-${{ matrix.index }}.jsonl parts > export.log
+          tail -4 export.log
+          cd parts
+          sha256sum *.ifc > SHA256SUMS
+          zip -q -2 ../Facades-${{ matrix.index }}.zip *.ifc *.jsonl SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Facades-${{ matrix.index }}
+          path: |
+            Facades-*.zip
+            parts/*.jsonl
+            export.log
+          compression-level: 0
+          retention-days: 7
