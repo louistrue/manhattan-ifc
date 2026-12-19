@@ -4,7 +4,9 @@
 
 **[▶ Manhattan · 57-second film · 1080p MP4](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Manhattan-Stable.mp4)**　Start at Liberty Island, pass beneath the ribs of the Oculus and finish over both rivers. The final camera move pulls back from the Guggenheim skylight to the city around it.
 
-**[Download Manhattan · 1.67 GB](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Manhattan-Connected.ifc)**　·　[74 parts · 481 MB](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/manhattan-parts.zip)　·　[Try the Guggenheim · 8 MB](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/guggenheim.ifc)　·　[Open IFC-Lite](https://www.ifclite.com/)
+**[Revised city · 1.68 GB](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Manhattan-Study.ifc)**　Includes the new Guggenheim and library. Add [façade and roof files](#the-blank-walls) for street detail. Choose one city base to avoid overlapping surfaces.
+
+**[Original Manhattan · 1.67 GB](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Manhattan-Connected.ifc)**　·　[74 parts · 481 MB](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/manhattan-parts.zip)　·　[Try the Guggenheim · 8 MB](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/guggenheim.ifc)　·　[Open IFC-Lite](https://www.ifclite.com/)
 
 I wanted to fly over Manhattan, pick a corner on Broadway, look into a shop window and follow a staircase down to the subway. Could all those scales live in the same IFC?
 
@@ -152,6 +154,27 @@ Open one IFC in the [IFC-Lite viewer](https://www.ifclite.com/). Start with a sm
 1. **Open the master alone** for the entire scene. It includes a historical Flight 1549 vignette alongside the contemporary city.
 2. **Federate parts** for a lighter scene. Extract the [parts archive](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/manhattan-parts.zip) and open `index.html`. All parts use the same projected origin. The seven study files overlap the parts.
 3. **Make a custom IFC** with the [offline splitter](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Split.html). Open the downloaded HTML locally, select the original master and choose layers, a name or an area. **Present day** removes the aircraft. Custom selections group products at site level. Use the prebuilt parts or the exporter below to retain storeys.
+
+## The blank walls
+
+A blank rectangle can be a street façade, an exposed wall above a shorter neighbor or a party wall that should stay blank. We cut horizontal sections through neighboring buildings at different heights and checked for existing panels before fitting new bays. The [building profiles](V2/detail/typology.md) use dates, material descriptions and building names where available. Without those clues, height and color can only suggest a plausible rhythm.
+
+Of **45,130 building records**, 39,030 received window or door bays. Another 3,992 received cornices, sometimes with roof curbs, and 1,818 received roof curbs alone. **290 received no additions** under the geometric checks. A record can represent a wing or part of a building. These counts measure modeled geometry. They don’t tell us whether a particular window exists on the street.
+
+Load the [revised city](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Manhattan-Study.ifc) and open any selection of the following IFCs in the same scene. The eight archives run south to north by building bounds. Each contains a ledger mapping building keys to file numbers. With 28.25 million extra triangles across 64 files, start with one part.
+
+| Strip | ZIP | IFC files | Records with new bays |
+| --- | ---: | ---: | ---: |
+| [0](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Facades-0.zip) | 46.2 MB | 8 | 4,907 |
+| [1](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Facades-1.zip) | 36.4 MB | 7 | 4,773 |
+| [2](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Facades-2.zip) | 46.2 MB | 8 | 4,948 |
+| [3](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Facades-3.zip) | 59.7 MB | 10 | 4,961 |
+| [4](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Facades-4.zip) | 44.0 MB | 8 | 5,047 |
+| [5](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Facades-5.zip) | 41.5 MB | 7 | 4,929 |
+| [6](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Facades-6.zip) | 39.2 MB | 7 | 4,610 |
+| [7](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Facades-7.zip) | 51.9 MB | 9 | 4,855 |
+
+[Coverage and hashes](V2/detail/coverage.json) · [How to build different splits](V2/detail/README.md) · [IFC-Lite readback](https://github.com/louistrue/manhattan-ifc/actions/runs/50468164739)
 
 ## How we used IFC-Lite
 
