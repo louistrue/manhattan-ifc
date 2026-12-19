@@ -116,7 +116,7 @@ class Batch:
         for k in list(self.mesh):self.drain(k)
         return self.parts
 
-def main(src,dest):
+def main(src,dest,cls=Batch):
     output=Path(dest);output.mkdir(exist_ok=True)
     parts=[];faces=0;sequence=0
     def flush():
@@ -129,7 +129,7 @@ def main(src,dest):
     with (output/(src.stem+'.jsonl')).open('wb') as log,src.open('rb') as f:
         for line in f:
             row=orjson.loads(line)
-            batch=Batch(row)
+            batch=cls(row)
             new=batch.build()
             n=sum(len(a[5]) for a in new)
             if faces and faces+n>480000:flush()
