@@ -1,14 +1,78 @@
 # Manhattan in IFC
 
-**From the skyline to the subway platform.** A georeferenced model of Manhattan and its harbor, assembled from public maps, survey geometry and architectural references with [IFC-Lite](https://github.com/LTplus-AG/ifc-lite).
+[![Midtown looking north to Central Park, rendered from the integrated model](docs/Midtown-review.png)](https://github.com/louistrue/manhattan-ifc/releases/tag/v2.0.0)
 
-[**Download the city** · 1.67 GB](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Manhattan-Connected.ifc)　/　[**Get the 74 parts** · 481 MB](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/manhattan-parts.zip)　/　[**Try the Guggenheim** · 8 MB](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/guggenheim.ifc)
+**[Download Manhattan · 1.67 GB](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Manhattan-Connected.ifc)**　·　[74 parts · 481 MB](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/manhattan-parts.zip)　·　[Try the Guggenheim · 8 MB](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/guggenheim.ifc)　·　[Open IFC-Lite](https://www.ifclite.com/)
 
-![Midtown looking north to Central Park, rendered from the integrated model](docs/Midtown-review.png)
+I wanted to fly over Manhattan, pick a corner on Broadway, look into a shop window and follow a staircase down to the subway. Could all those scales live in the same IFC?
+
+**I wrote no code.** I directed the project in T3 Code, opened the results in IFC-Lite and sent screenshots back when the geometry looked wrong. Codex agents researched the references, wrote the generators, built the model and checked the exports. In a second T3 thread, I asked another team to take the same idea down to the nuts and bolts of the [Eiffel Tower](https://github.com/louistrue/eiffel-tower-ifc).
 
 | IFC4X3 products | Triangles | Layers | Named storeys | Subway entrances |
 | ---: | ---: | ---: | ---: | ---: |
 | 244,350 | 33,987,235 | 68 | 1,201 across 21 buildings | 868 |
+
+**2 h 39 min 33 s elapsed** · 40 delegated runs · 836,198 output tokens
+
+<details>
+<summary>Time and token breakdown · 18 December 2026</summary>
+
+The main T3 thread took six runs to model and check the release. Elapsed time includes waits and review between the first request and the completed model. Delegated runs overlapped. The Manhattan and Eiffel threads finished modeling within 21 seconds of each other.
+
+| Work | Input tokens | Of which cached | Output tokens |
+| --- | ---: | ---: | ---: |
+| Main thread · GPT-6.3 Astra | 88,304,936 | 87,308,555 | 206,314 |
+| 40 delegated runs · GPT-6.2 Sol | 76,770,546 | 73,725,894 | 629,884 |
+| **Modeling and checks** | 165,075,482 | 161,034,449 | 836,198 |
+| Publication, separate · 10 min 03 s | 7,969,277 | 7,917,018 | 21,784 |
+
+We summed the usage recorded for each Codex turn in T3. Repeated context accounts for much of the input. Cached tokens are already included in input, and reasoning tokens in output. The records contain no billed amount. Later QA, documentation and video work are excluded.
+
+</details>
+
+## One origin for forty assignments
+
+The first decision was how to split the work. The coordinating agent gave each team a shared local origin, a terrain height and a simple way to return colored triangles. That meant a team working on the Brooklyn Bridge could place its towers while another built the subway below Midtown. The [build journal](docs/PROCESS.md) shows how the agents matched 42,874 of the first 45,167 building records to survey geometry.
+
+```mermaid
+flowchart LR
+  A[NYC maps and surveys] --> B[Shared coordinates]
+  B --> C[Blocks and landmarks]
+  B --> D[Streets and people]
+  B --> E[Transit and utilities]
+  C & D & E --> F[(City database)]
+  F --> G[IFC-Lite export]
+  G --> H[Open and inspect]
+  H -->|Correct the generator| F
+```
+
+### The skyline worked. The sidewalk gave it away.
+
+At street level I kept seeing the same surfaces and unconvincing people. We used Broadway and Broome as a test. The agents filled 23 storefront bays, modeled vault grilles and tactile paving, and converted ten clothed pedestrian scans into patches of IFC color. Zoom in on the figures and you can see the folds in their clothes.
+
+| [![Cast iron storefronts on Broadway](docs/Arcade-review.png)](V2/atelier/generate_atelier.py) | [![Pedestrians and shop displays](docs/Walkers-review.png)](V2/scanbank/generate.py) |
+| --- | --- |
+| [Inside the shop windows](V2/atelier/atelier.md) | [How the scans became colored faces](V2/scanbank/scans.md) |
+
+### The screenshots that changed the build
+
+Opening the landmarks separately exposed two mistakes. The Empire State Building had detailed public rooms with most of the floors missing between them. At the Guggenheim, I could see into the building through gaps between the rotunda and the annex. Both files had passed mesh checks.
+
+The agents built 102 numbered levels and two basements for the Empire State Building, treating levels 87–101 as estimated mast landings. They rebuilt the Guggenheim envelope around the ramp. Then I asked for the same inspection across the other landmarks. That led to changes ranging from floor stacks to bridge bearings.
+
+| [![Repaired Guggenheim roof and annex connection](docs/Roof-junction-review.png)](V2/Connected/Sources/gugfix.md) | ![Guggenheim ramp and skylight from the rotunda](docs/Rotunda-interior-review.png) |
+| --- | --- |
+| The junction that was open in the first version. | The same roof from the ramp below. |
+
+### Making the parts meet
+
+The final pass brought the street, entrances and platforms into one model. The agents cut openings in the terrain, connected access points to platforms and checked passage endpoints against existing floors. A connection can touch both floors and still have a clearance problem. The [review list](V2/Connected/Checks/Access-review.csv) keeps those cases visible.
+
+| ![Lower Manhattan and the World Trade Center](docs/Lower-Manhattan-review.png) | ![Connecting passages exposed below the World Trade Center](docs/Dey-Street-review.png) |
+| --- | --- |
+| Lower Manhattan above grade. | The Oculus and Dey Street with the ground hidden. |
+
+*Images come from the modeling pipeline, including isolated studies. [Map, survey and scan credits](NOTICE.md).*
 
 ## Pick a starting point
 
@@ -22,25 +86,6 @@ Open one IFC in the [IFC-Lite viewer](https://www.ifclite.com/). Start with a sm
 | [Grand Central](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Grand-Central.ifc) · [Street to station](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Street-to-station.ifc) | Compare the concourse and the street entrances in two overlapping selections. |
 | [Oculus to Fulton](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Oculus-Fulton.ifc) | Follow Dey Street east, then look west toward Brookfield Place. |
 | [Liberty Island](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/liberty.ifc) · [Flight 1549](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Hudson-1549.ifc) | Inspect Fort Wood and the replica-derived sculpture, or open the separate 2009 Hudson reconstruction. |
-
-## Three scales of the city
-
-| Broadway at Broome Street | New York Public Library |
-| --- | --- |
-| ![Cast-iron storefront, shoppers and curb details](docs/AtGrade-review.png) | ![Reading lamps and painted ceiling of the Rose Main Reading Room](docs/Rose-review.png) |
-| The storefront has 23 modeled display bays. The people and merchandise are staged. | Public plans and photographs informed the room. Furniture, murals and finish details are interpretations. |
-
-| Fifth Avenue | Inside the rotunda |
-| --- | --- |
-| ![Guggenheim exterior and tower junction](docs/Fifth-Avenue-review.png) | ![Guggenheim ramp and skylight viewed from inside](docs/Rotunda-interior-review.png) |
-| The first assembly left gaps at the roof and annex. We rebuilt the envelope around the ramp. | The spiral and the tower share a datum. [Read the repair notes](V2/Connected/Sources/gugfix.md). |
-
-| Lower Manhattan | Under the street |
-| --- | --- |
-| ![Lower Manhattan and World Trade Center](docs/Lower-Manhattan-review.png) | ![Filtered transfer passages under the World Trade Center](docs/Dey-Street-review.png) |
-| Earlier building shells and façade batches were trimmed where detailed replacements took their place. | Hiding grade reveals the Oculus and connecting passages. The underground alignments and depths are estimates. |
-
-*These are renders from the model pipeline, including isolated detail studies. See [credits](NOTICE.md) for map and scan sources.*
 
 ## Split, combine or explore
 
