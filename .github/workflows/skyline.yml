@@ -31,3 +31,19 @@ jobs:
         with:
           name: views
           path: views/
+      - name: Export and reopen landmark IFCs
+        run: |
+          set -eo pipefail
+          python V2/skyline/package.py
+          IFC_WASM_DIR="$PWD/qa/node_modules/@ifc-lite/wasm/pkg" node wasm.mjs Landmarks/*.ifc | tee views/readback.jsonl
+          zip -1 Skyline-Landmarks.zip Landmarks/*.ifc views/readback.jsonl
+          zip -j -1 Skyline-Delta.zip delta.sqlite V2/skyline/apply.py V2/skyline/film/*.py
+          cp Landmarks/guggenheim.ifc Guggenheim-Rotunda.ifc
+          mkdir replay
+          (cd replay && ln -s ../delta.sqlite . && python ../V2/skyline/apply.py ../city.sqlite)
+          python tools/export.py replay/city.sqlite Manhattan-Skyline.ifc
+          sha256sum Skyline-*.zip Guggenheim-Rotunda.ifc Manhattan-Skyline.ifc
+      - name: Publish new edition alongside the original QA fixtures
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload v2.0.0 Skyline-Delta.zip Skyline-Landmarks.zip Guggenheim-Rotunda.ifc Manhattan-Skyline.ifc
