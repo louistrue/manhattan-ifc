@@ -1,0 +1,27 @@
+name: Survey block faces and roofs
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        index: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          python -m pip install numpy shapely orjson
+          curl -fsSL --retry 3 https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/manhattan-source-db.zip -o city.zip
+          echo '6b77e34fc7f705d3eaa7f6acd50cb2bc8991048d8dd5088ee5896db168b52524  city.zip' | sha256sum -c -
+          unzip -p city.zip '*city.sqlite' > snapshot.sqlite
+          python V2/detail/survey.py snapshot.sqlite ${{ matrix.index }} 8
+      - uses: actions/upload-artifact@v4
+        with:
+          name: walls-${{ matrix.index }}
+          path: walls-*.jsonl
+          retention-days: 7
