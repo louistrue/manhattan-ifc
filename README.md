@@ -12,6 +12,8 @@ I wanted to fly over Manhattan, pick a corner on Broadway, look into a shop wind
 | ---: | ---: | ---: | ---: | ---: |
 | 244,350 | 33,987,235 | 68 | 1,201 across 21 buildings | 868 |
 
+[Making the city](#how-we-built-it-in-t3-code)　·　[Photo comparisons](#why-the-roofs-missed-the-walls)　·　[Landmark downloads](#pick-a-starting-point)　·　[Custom exports](#split-combine-or-explore)　·　[IFC-Lite checks](#how-we-used-ifc-lite)
+
 ## How we built it in T3 Code
 
 **2 h 39 min** from the first brief to the connected model on 18 December 2026. I could ask for a change at one intersection while other agents worked on the rest of the island. The hard part was making their pieces fit.
@@ -24,49 +26,103 @@ I wanted to fly over Manhattan, pick a corner on Broadway, look into a shop wind
 
 *98% of input was cached as the agents reused context. T3 recorded tokens across overlapping runs, including reasoning in output. Time and tokens cover modeling and checks through integration. Publishing took another 10 minutes.*
 
-## One origin for forty assignments
+## Why the roofs missed the walls
 
-Astra gave each team a shared local origin, a terrain height and a simple way to return colored triangles. That meant a team working on the Brooklyn Bridge could place its towers while another built the subway below Midtown. The [build journal](docs/PROCESS.md) shows how the agents matched 42,874 of the first 45,167 building records to survey geometry.
+The city publishes both [building footprints](https://data.cityofnewyork.us/d/5zhs-2jue) and a [3D building survey](https://data.cityofnewyork.us/d/tnru-abg2). In theory, a roof from one should sit over the outline from the other. When Astra compared them, the mismatch kept pointing in the same direction. The team shifted the survey **13 cm west and 92 cm north**. At skyline scale you would never see it. At a shop entrance, a metre can put the door on the wrong side of the wall.
 
-```mermaid
-flowchart LR
-  A[NYC maps and surveys] --> B[Shared coordinates]
-  B --> C[Blocks and landmarks]
-  B --> D[Streets and people]
-  B --> E[Transit and utilities]
-  C & D & E --> F[(City database)]
-  F --> G[IFC-Lite export]
-  G --> H[Open and inspect]
-  H -->|Correct the generator| F
-```
-
-### The skyline worked. The sidewalk gave it away.
-
-At street level I kept seeing the same surfaces and unconvincing people. We used Broadway and Broome as a test. The agents filled 23 storefront bays, modeled vault grilles and tactile paving, and converted ten clothed pedestrian scans into patches of IFC color. Zoom in on the figures and you can see the folds in their clothes.
-
-| [![Cast iron storefronts on Broadway](docs/Arcade-review.png)](V2/atelier/generate_atelier.py) | [![Pedestrians and shop displays](docs/Walkers-review.png)](V2/scanbank/generate.py) |
+| Lower Manhattan from a helicopter · 2014 | The assembled city |
 | --- | --- |
-| [Inside the shop windows](V2/atelier/atelier.md) | [How the scans became colored faces](V2/scanbank/scans.md) |
+| ![Phil Dolby’s helicopter view across the Hudson toward One World Trade Center](docs/reality/sky/lower-manhattan-helicopter.jpg) | ![One World Trade Center and the waterfront from the model](docs/Lower-Manhattan-review.png) |
+| [Phil Dolby · CC BY 2.0](docs/reality/sky/notes.md) | Find the spire, then follow the shorter towers between it and the Hudson. |
 
-### The screenshots that changed the build
+The photographer was farther west and closer to the horizon than the model camera. It also catches an earlier city, when the Oculus was still under construction. We selected these comparison photographs after the build to check form and proportion. The aircraft photograph below also served as a modeling reference. The links in the text take you to the records the agents used to build the geometry.
 
-Opening the landmarks separately exposed two mistakes. The Empire State Building had detailed public rooms with most of the floors missing between them. At the Guggenheim, I could see into the building through gaps between the rotunda and the annex. Both files had passed mesh checks.
+Astra checked identifiers, plan overlap and height before accepting each survey match. Of the initial 45,167 buildings, 42,874 took their geometry from the survey and 2,293 started with footprints. The [height comparison](V2/Connected/Sources/base.md) still showed a median absolute difference of 1.23 m. A mechanical penthouse can be higher than the roof listed in the inventory.
 
-The agents built 102 numbered levels and two basements for the Empire State Building, treating levels 87–101 as estimated mast landings. They rebuilt the Guggenheim envelope around the ramp. Then I asked for the same inspection across the other landmarks. That led to changes ranging from floor stacks to bridge bearings.
+## A park with most of its trees missing
 
-| [![Repaired Guggenheim roof and annex connection](docs/Roof-junction-review.png)](V2/Connected/Sources/gugfix.md) | ![Guggenheim ramp and skylight from the rotunda](docs/Rotunda-interior-review.png) |
+The [NYC Parks inventory](https://data.cityofnewyork.us/d/hn5i-inap) and [OpenStreetMap](https://www.openstreetmap.org/copyright) gave us **1,553** individual trees inside Central Park in this pass. The [Conservancy’s fall foliage map](https://assets.centralparknyc.org/media/images/CPCWeb_Downloadablemaps_2022_CPFallFoliageMap_Final.pdf) describes roughly **18,000**. How much of that gap should a model fill?
+
+**Mapped trees** · Each rust-colored dot is a trunk in the park inventory layer. South is to the left.
+
+![1,553 mapped Central Park tree positions](docs/reality/park-inventory.svg)
+
+**With the canopy layer switched on** · Green marks the 15,170 positions the generator inferred. Look for the reservoir and the open lawns.
+
+![The same mapped positions together with inferred trees](docs/reality/park-combined.svg)
+
+The [generator](canopy.py) favored mapped woodland, kept clear of water, lawns, paths and buildings, and rejected points too close to another tree. Keeping those positions in their own layer lets you turn the guesswork off. The dots come from the [actual trunk geometry](tools/park_comparison.py). The map uses NYC Parks data and © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
+
+## What the skyline hid
+
+Broadway and Broome became our street test. I kept seeing repetitive surfaces and people who looked wrong. Sol agents filled 23 shop bays, modeled the grilles underfoot and converted ten clothed adult scans from [Digital Reality Lab](V2/Connected/Sources/scans.md) into meshes. They sampled the clothing and skin textures into 32 colors per figure so the folds still read in an IFC viewer without a texture atlas.
+
+| The corner | A few steps closer |
 | --- | --- |
-| The junction that was open in the first version. | The same roof from the ramp below. |
+| [![Cast iron storefronts on Broadway](docs/Arcade-review.png)](V2/atelier/atelier.md) | [![Pedestrians and shop displays](docs/Walkers-review.png)](V2/scanbank/scans.md) |
 
-### Making the parts meet
+The people are staged. So are the displays. The [street records](V2/Connected/Sources/street.md) locate crossings and furniture, but no database told us who was walking past a shop at that instant.
 
-The final pass brought the street, entrances and platforms into one model. The agents cut openings in the terrain, connected access points to platforms and checked passage endpoints against existing floors. A connection can touch both floors and still have a clearance problem. The [review list](V2/Connected/Checks/Access-review.csv) keeps those cases visible.
+## Two files that passed the checks and still looked wrong
 
-| ![Lower Manhattan and the World Trade Center](docs/Lower-Manhattan-review.png) | ![Connecting passages exposed below the World Trade Center](docs/Dey-Street-review.png) |
+I opened the Empire State Building on its own. The lobby and observatories were there, but most of the floors between them were missing. At the Guggenheim I could see into the museum through the roof junction. I sent screenshots back to the Manhattan thread.
+
+For the Empire State Building, the agents worked from [1929 leasing plans](https://old.skyscraper.org/EDUCATION/lesson_plans/DBQ%20sheets/dossier2_student_p1.pdf#page=7), a [historic elevation](https://old.skyscraper.org/Pics/towertube/TT2_Part1.pdf) and the [owner’s observatory heights](https://www.esbnyc.com/visit/faq). They cut plates to fit the setbacks and left room for the core. The [result](V2/Connected/Sources/esbstack.md) has two basements and 102 numbered levels. Levels 87–101 are estimated mast landings. Try a vertical section through [the tower](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/empire.ifc).
+
+### Where two eras of the Guggenheim meet
+
+| Fifth Avenue · photograph | Rebuilt envelope |
 | --- | --- |
-| Lower Manhattan above grade. | The Oculus and Dey Street with the ground hidden. |
+| ![Guggenheim Museum from Fifth Avenue](docs/reality/architecture/guggenheim-fifth-avenue.jpg) | ![Modeled Fifth Avenue entrance, rotunda and annex](docs/Fifth-Avenue-review.png) |
+| [Ajay Suresh · CC BY 4.0](docs/reality/architecture/notes.md) | Follow the low entrance canopy between the two curved volumes. |
 
-*Images come from the modeling pipeline, including isolated studies. [Map, survey and scan credits](NOTICE.md).*
+The [construction section](https://cdnassets.hw.net/cb/87/9a3502ae41a9bdeae153b892bad0/frank-lloyd-wright-27s-guggenheim-museum-tcm45-339863.pdf#page=4) gave the ramp an 11-foot rise per turn. It could tell us where the spiral should end. It couldn’t show how Wright’s building would meet the [1992 addition](https://www.gwathmey-siegel.com/2013/08/solomon-r-guggenheim-museum-2/) decades later.
+
+| Looking up from the rotunda | Looking up in the model |
+| --- | --- |
+| ![Sol Robayo’s photograph up the winding ramps toward the skylight](docs/reality/architecture/guggenheim-rotunda.jpg) | ![Modeled ramp and radial skylight](docs/Rotunda-interior-review.png) |
+| [Sol Robayo · CC BY 2.0](docs/reality/architecture/notes.md) | Trace the bright edge of the ramp around the skylight. |
+
+The repair kept the survey’s tower orientation, set the roof from the ramp and skylight, and rebuilt the connection between them. The last two incline runs are estimates. [See the repaired junction from above](docs/Roof-junction-review.png) or [inspect the repair notes](V2/Connected/Sources/gugfix.md).
+
+I asked the team to check the other landmarks too. One recurring problem was an old shell occupying the same space as its replacement. The agents removed overlapping geometry and checked entrances and roof heights before putting the interiors back in the city.
+
+## How long is a reading room?
+
+| Rose Main Reading Room · photograph | Model from the central aisle |
+| --- | --- |
+| ![Reading tables, lamps and arched windows in the New York Public Library](docs/reality/architecture/nypl-rose-room.jpg) | ![Rose Main Reading Room’s tables, aisle and painted ceiling in the model](docs/Rose-review.png) |
+| [Nan Palmero · CC BY 2.0 · cropped](docs/reality/architecture/notes.md) | The wider view shows how the lights and windows divide the room into bays. |
+
+The [1911 plans](https://www.usmodernist.org/NYA/NYA-1911-05.pdf#page=11) put the reading halls on the same axis as the catalog room. The [landmark designation report](https://s-media.nyc.gov/agencies/lpc/lp/2592.pdf) supplied the scale, **297 feet long, 78 wide and 52 high**. The agent modeled 18 chandeliers and kept the sightline through the central opening clear. The [room notes](V2/Connected/Sources/nypl.md) explain which details, down to book colors and lamp spacing, were invented.
+
+## A scan, a map and an accident report
+
+| Liberty Island · 2011 | The island in the model |
+| --- | --- |
+| ![Liberty Island showing both docks and Fort Wood](docs/reality/sky/liberty-island-aerial.jpg) | ![The modeled fort, docks, museum and statue](docs/Island-review.png) |
+| [Sidvics · CC BY-SA 3.0](docs/reality/sky/notes.md) | Compare the points of Fort Wood and the two piers. The model includes the newer museum. |
+
+The most detailed shape on the island came from a much smaller object. The agent found [Metron3D’s scan of a physical replica](https://sketchfab.com/models/8e808365b5a6453497826b114b02f155), removed its base and scaled the figure to the [National Park Service’s 46.05 m](https://www.nps.gov/stli/learn/historyculture/statue-statistics.htm). The star fort and pedestal drew on the [Library of Congress engineering record](https://www.loc.gov/item/ny1251/). [LiDAR and map data](V2/Connected/Sources/liberty.md) put the ensemble on the island. The scan preserves folds and fingers, along with any differences between the replica and the original.
+
+Farther up the Hudson, I asked for a moment in time. The team needed two very different kinds of evidence.
+
+| N106US before the accident | Flight 1549 just after contact |
+| --- | --- |
+| ![The actual dark-blue US Airways Airbus N106US in flight](docs/reality/N106US.jpg) | ![Reconstruction of N106US ditching in the Hudson](docs/reality/Hudson-review.png) |
+| [Colin Brown Photography · CC BY 2.0 · Commons crop](https://commons.wikimedia.org/wiki/File:N106US_-_Airbus_A320-214_-_US_Airways_(cropped).jpg) | Compare the red stripe, flag on the tail and registration behind the wing. |
+
+The photograph settled the paint scheme. [Page 19 of the NTSB performance study](https://www.exosphere3d.com/pubwww/pdf/flight_1549/ntsb_docket/431658.pdf#page=19) placed first contact at 15:30:43 EST with a true heading of 209.9°. The [accident report](https://www.ntsb.gov/investigations/AccidentReports/Reports/AAR1003.pdf) describes the missing left engine. The [model](V2/Connected/Sources/flight.md) advances the aircraft 19 m along its track and estimates the pitch, immersion and spray. That short interval is an interpretation. Choose **Present day** in the splitter to remove it.
+
+## The last test was underground
+
+The [MTA track network](https://data.ny.gov/d/dyuj-5if7) gives horizontal alignments. The [entrance inventory](https://data.ny.gov/d/i9wp-a4ja) gives points on the street. Neither describes every turn a passenger takes between them. The agents used [station plans](https://esd.ny.gov/sites/default/files/app_s.4_transit_analysis_fgeis_final.pdf) where available, cut the terrain at entrances and tested whether the new passages actually met the existing floors.
+
+| At an entrance | Beneath the World Trade Center |
+| --- | --- |
+| ![Access geometry with the ground hidden](docs/Access-review.png) | ![Oculus and Dey Street passages isolated below grade](docs/Dey-Street-review.png) |
+
+All 868 mapped accesses have modeled links. A stair can reach a platform and still pass too close to a track. That is why the [124 access IDs needing clearance review](V2/Connected/Checks/Access-review.csv) are part of the release.
 
 ## Pick a starting point
 
@@ -88,6 +144,17 @@ Open one IFC in the [IFC-Lite viewer](https://www.ifclite.com/). Start with a sm
 3. **Make a custom IFC** with the [offline splitter](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Split.html). Open the downloaded HTML locally, select the original master and choose layers, a name or an area. **Present day** removes the aircraft. Custom selections group products at site level. Use the prebuilt parts or the exporter below to retain storeys.
 
 ## How we used IFC-Lite
+
+Astra gave each team the same origin, terrain and mesh format. The [build journal](docs/PROCESS.md) follows the data through assembly.
+
+```mermaid
+flowchart LR
+  A[Maps and plans] --> B[Layer generators]
+  B --> C[(Shared city database)]
+  C --> D[IFC-Lite export]
+  D --> E[Read back and inspect]
+  E -->|Repair| B
+```
 
 The [TypeScript writer](V2/levels-writer.ts) uses IFC-Lite’s creator state for the project, units, placements and storeys. The [city writer](V2/fusion/city.mjs) streams colored tessellations into STEP, assigns stable product IDs and groups the floor stacks under individual buildings. Geometry uses `IfcTriangulatedFaceSet` in `IfcBuildingElementProxy`. The model is in metres, Z up, with an EPSG:32618 offset of 585,000 m east and 4,515,000 m north.
 
@@ -113,7 +180,7 @@ The [public QA corpus](qa/README.md) combines all 82 Manhattan and 17 Eiffel IFC
 
 ## Where the evidence ends
 
-This is an architectural reconstruction. Private layouts, glass, street life, grades and underground clearances include estimates. The model has 880 platform connections. **[124 access IDs](V2/Connected/Checks/Access-review.csv)** need clearance review. The [utility study](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Utilities.ifc) illustrates one West 41st–42nd Street corridor. Do not use these meshes for navigation, construction or excavation.
+This is an architectural reconstruction. Private layouts, glass, street life, grades and underground clearances include estimates. The 880 platform connections are schematic. The [utility study](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Utilities.ifc) illustrates one West 41st–42nd Street corridor. Do not use these meshes for navigation, construction or excavation.
 
 **Credits and reuse** · [MPL-2.0 software](LICENSE) · [ODbL database and CC BY 4.0 artwork](NOTICE.md) · © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), NYC Open Data, MTA, Digital Reality Lab and Metron3D. See [NOTICE](NOTICE.md) for third-party rights and modifications.
 

@@ -11,3 +11,7 @@
 - Modified “Statue of Liberty 3D Scan” by Metron3D, CC BY 4.0. The physical replica scan was cropped, simplified, aligned, scaled and recolored. [Source and modifications](V2/Connected/Sources/liberty.md).
 
 Third-party references, designs, artworks, logos, trademarks and photographs remain with their respective owners. No rights to those are granted here. The [source register](V2/Connected/Sources) documents additional references and estimates. Check source terms before reusing third-party material.
+
+## Reference photographs in the README
+
+The comparison photographs retain their individual licenses. [Aerial credits and sources](docs/reality/sky/notes.md) cover Sidvics and Phil Dolby. [Architecture credits and sources](docs/reality/architecture/notes.md) cover Ajay Suresh, Sol Robayo and Nan Palmero. The [photograph of N106US](https://commons.wikimedia.org/wiki/File:N106US_-_Airbus_A320-214_-_US_Airways_(cropped).jpg) is by Colin Brown Photography, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), reproduced from the cropped Commons file. The park graphics show the modeled tree layers derived from NYC Parks and © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
