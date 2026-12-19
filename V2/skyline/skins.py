@@ -56,7 +56,11 @@ def detail(t,a,b,d,c,mat,index,low,high):
   q(0,1,1,1,'#a99d8c',.32,0)
  for i in range(count):
   l=(i+gap)/count;r=(i+1-gap)/count
-  col=mat.glass[(index+int(low/50))%len(mat.glass)]
+  col=mat.glass[index%len(mat.glass)]
+  if not stone and k!="one57":
+   base=bytes.fromhex(col[1:])
+   light=round(3*math.sin(i*4+index))
+   col="#"+bytes(min(255,v+light) for v in base).hex()
   if k=='one57':
    col=mat.glass[(i*17+int(low/4)*7+i//4)%4] if abs(n[0])>.7 else ['#537a91','#6893a9','#759bb2'][i*3//count]
   if stone:col=mat.glass[(i//3+index+int(low/7))%len(mat.glass)]

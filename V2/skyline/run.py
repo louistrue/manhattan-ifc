@@ -72,5 +72,7 @@ def main():
   render.render(name,np.r_[t.o,t.z+H*.5],np.r_[np.array([.55,-1])@t.rotation,.28],H*.69,aspect=.625,res=500)
   sheet.paste(Image.open(name+'.png').resize((300,480)),(i%5*300,i//5*480))
   sheet.crop((0,0,1500,1440)).save('../views/skyline.jpg',quality=93)
+ from civic import civic
+ civic()
  assert not d.execute('select key from storeys except select key from geometry').fetchone()
 if __name__=='__main__':main()

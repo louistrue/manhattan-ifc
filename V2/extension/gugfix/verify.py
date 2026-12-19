@@ -45,7 +45,8 @@ for index, (_, eye, target, fov) in enumerate(cameras):
                         [(x-150, y-150, z-1.96), (x+150, y-150, z-1.96),
                          (x+150, y+150, z-1.96), (x-150, y+150, z-1.96)], [(0, 1, 2), (0, 2, 3)])
     import os
-    os.environ["SHIFT_UP"] = "-.631" if index == 2 else (".48" if index == 3 else "0")
+    os.environ["SHIFT_UP"] = "-.631" if index == 2 else (".70" if index == 3 else "0")
+    os.environ.update(ROLL="119" if index == 3 else "0", SHIFT_X="-.089" if index == 3 else "0")
     render.sun = render.unit(np.array([-.8, .47, .94]) if index == 2 else np.array([.54, -.83, .83]))
     render.render(str(HERE / shots[index]), tuple(eye), np.subtract(eye, target),
                   62, 1.5, 1500, fov, exclude=['grade'] if index >= 3 else [])

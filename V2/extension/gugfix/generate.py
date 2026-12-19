@@ -722,7 +722,7 @@ def main():
         ('Roof and tower junction', (63, -4, 69), (3, 12, 23), 61),
         ('East elevation and annex junction', (73, -7, 43), (3, 12, 23), 58),
         ('Fifth Avenue and East 89th Street', (-44.43, 60.63, 1.65), (-15.42, 33.09, 1.65), 82.42),
-        ('Rotunda court', (-7.6, -3.7, 5.2), (-2.6, -1.7, 18.7), 56),
+        ('Rotunda court', (-1.79, 7.18, 1.65), (0, 0, 28.956), 71),
         ('Middle ramp toward the core', ramp_point(2.55, 1.13, 1.62), (1.1, 3.6, 13.9), 95),
         ('Fifth Avenue threshold', (-13.05, 16.58, 1.62), (-7.1, 8.4, 1.45), 95),
     ]
