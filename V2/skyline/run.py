@@ -8,7 +8,7 @@ from PIL import Image
 def door(k,t):
  def mesh(i):
   return np.asarray(j.loads(src.execute('select packet from geometry where key=?',(f'entry-{k}-{i}',)).fetchone()[0])[4])
- sill=mesh(4);lintel=mesh(2)
+ sill=mesh(3);lintel=mesh(1)
  n=sill.mean(0)[:2]-lintel.mean(0)[:2];n/=np.linalg.norm(n)
  u=np.array([-n[1],n[0]]);o=sill.mean(0)[:2]-.18*n
  z=sill[:,2].min()
