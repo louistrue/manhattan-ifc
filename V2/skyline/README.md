@@ -24,6 +24,6 @@ The script refuses to overwrite a database. The [IFC-Lite exporter](../../tools/
 
 ## Film
 
-On Apple silicon, use the dependencies, edit list and audio from [the film recipe](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Manhattan-Film-Recipe.zip). Use a fresh directory with the rebuilt city.sqlite, the two scripts from this edition and only edit.txt under stable. Set RENDER_DEADLINE to a future Unix timestamp. Run `STREET_ONLY=1 python full.py`, then `python full.py`, then `python mac.py`. The second invocation skips completed shots. Follow the recipe to concatenate and mux the original score.
+On Apple silicon, use the dependencies, edit list and audio from [the film recipe](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Manhattan-Film-Recipe.zip). Use a fresh directory with the rebuilt city.sqlite, the [current full.py](film/full.py) with the extended harbor backdrop and [mac.py](film/mac.py) and only edit.txt under stable. Set RENDER_DEADLINE to a future Unix timestamp. Run `STREET_ONLY=1 python full.py`, then `python full.py`, then `python mac.py`. The second invocation skips completed shots. Follow the recipe to concatenate and mux the original score.
 
 The camera origin is subtracted in double precision before conversion to GPU floats. The two street shots resolve a 7680 × 4320 color target to 1920 × 1080 using four bilinear samples per output pixel. Fine grating, fabric and paint can still shimmer in motion. The camera sequence selects layers by shot to keep the wide views practical.

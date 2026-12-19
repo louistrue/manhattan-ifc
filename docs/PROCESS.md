@@ -65,3 +65,13 @@ For a geometry check, set IFC_WASM_DIR to an installed IFC-Lite WASM package dir
 The root scripts record the first generation. V2 contains scene-specific generators, extension contains the tower studies, audit contains the subsequent repairs and fusion combines them. The full research pipeline used separate source snapshots, Python environments, compiled clipping helpers, an IFC-Lite source checkout and intermediate databases. The historical scripts document that work and retain some local build assumptions. Reacquiring every original input is a separate undertaking. Raw scans, reference photographs, machine-specific deployment scripts, caches and old superseded IFC editions are excluded. Re-exporting the released database requires none of those inputs.
 
 [Licensing and attribution](../NOTICE.md) · [Limitations](../V2/Connected/README.md)
+
+## Looking for errors in motion
+
+The initial film passed a decode check and a review of the cuts. It still showed moving stripes across Broadway. Pausing on one frame hid the failure. In the next cut the renderer subtracted the camera origin in double precision before handing coordinates to the GPU, narrowed the depth range and disabled shadow maps on three problem shots. That last change flattened the sidewalk lighting.
+
+For the [Skyline cut](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Manhattan-Skyline.mp4) the Mac rendered the street views at four times delivery resolution on each axis. Reviewing the harbor dolly revealed the far edge of the water, so a second pass extended the backdrop just below the modeled surface. The city IFC contains the original water geometry. The 57-second cut shares the [Stable cut’s](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Manhattan-Stable.mp4) audio packets.
+
+Across the 200 frames of Broadway and Passers, the review counted local brightness peaks and troughs. A hit required a difference of at least five luma levels from both neighboring frames in the same direction, with those frames within seven levels of each other and four spatial neighbors within fourteen levels of the center. The Skyline run reported 36.2% and 57.6% fewer hits than the first film and 3.5% and 2.0% more than Stable, respectively. Fine moving details also register. A clean decode, or a lower score for a whole shot, cannot rule out visible shimmer on an individual seam.
+
+[Render scripts and reproduction](../V2/skyline/README.md) · [Independent IFC release checks](https://github.com/louistrue/manhattan-ifc/actions/runs/50472221860)

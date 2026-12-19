@@ -1,0 +1,48 @@
+name: Rebuild integrated city with the clock relief
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  assemble:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          set -eo pipefail
+          python3 -m pip install numpy orjson pillow shapely pyproj scipy
+          npm ci --prefix qa --ignore-scripts
+          base=https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0
+          curl -fsSL --retry 3 "$base/Skyline-Delta.zip" -o delta.zip
+          echo '7718c2b73ee53ef0bc38e6913952fdee52d1398ded13af6110e6959d929c99c0  delta.zip' | sha256sum -c -
+          unzip delta.zip delta.sqlite
+          export SKY_OUTPUT="$PWD/delta.sqlite" SKY_INPUT="$PWD/delta.sqlite" PYTHONPATH="$PWD:$PWD/V2"
+          (cd V2 && python3 skyline/clock.py)
+          python3 tools/export.py delta.sqlite Grand-Central-Clock.ifc --layers gct
+          IFC_WASM_DIR="$PWD/qa/node_modules/@ifc-lite/wasm/pkg" node wasm.mjs Grand-Central-Clock.ifc | tee clock-check.json
+          curl -fsSL --retry 3 "$base/manhattan-source-db.zip" -o base.zip
+          echo '6b77e34fc7f705d3eaa7f6acd50cb2bc8991048d8dd5088ee5896db168b52524  base.zip' | sha256sum -c -
+          unzip base.zip city.sqlite -d original
+          python3 V2/skyline/apply.py original/city.sqlite
+          python3 tools/export.py city.sqlite Manhattan-42nd.ifc
+          python3 - <<'PY'
+          from qa.corpus import inventory
+          from pathlib import Path
+          import sqlite3
+          db=sqlite3.connect("city.sqlite")
+          def ids(name,clause):
+              count=db.execute("select count(*) from geometry "+clause).fetchone()[0]
+              return inventory(Path(name),{'products':count})
+          assert ids('Grand-Central-Clock.ifc',"where layer='gct'")<ids('Manhattan-42nd.ifc','')
+          PY
+          zip -1 Manhattan-42nd.zip Manhattan-42nd.ifc clock-check.json NOTICE.md docs/reality/architecture/notes.md
+          unzip -tq Manhattan-42nd.zip
+          sha256sum Grand-Central-Clock.ifc Manhattan-42nd.zip
+      - env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload v2.0.0 Grand-Central-Clock.ifc Manhattan-42nd.zip
