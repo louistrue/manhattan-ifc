@@ -22,6 +22,7 @@ def memory_database():
 
 library.database = memory_database
 import study_render as render
+render.db=memory_database()
 
 source = HERE / 'gugfix.jsonl'
 records = vertices = triangles = 0

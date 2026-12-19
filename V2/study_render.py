@@ -1,8 +1,9 @@
-from library import *
+import os,orjson as j,numpy as np
 import sqlite3,moderngl as gl,sys
 from PIL import Image
 ctx=gl.create_standalone_context(backend='egl')
-db=database()
+db=sqlite3.connect(':memory:')
+db.execute('create table geometry(east real,west real,north real,south real,packet blob)')
 if 'pilot' in sys.argv:db.execute("attach 'pilot.sqlite' as ext")
 def perspective(c,eye,fov,aspect):
  forward=-unit(eye);side=unit(np.cross(forward,[0,0,1]));up=np.cross(side,forward)
@@ -77,17 +78,3 @@ def render(name,center,eye,width,aspect=1.6,res=2400,fov=0,include=[],exclude=[]
   img=daylight(out,w,h,fov,img)
  img.save(name+'.png');img.thumbnail((960,750));img.save(name+'-review.png')
  for obj in (dv,vao,vb,ib,out,fb,shadow):obj.release()
-def walk(name,x,y,X,Y,angle=3.8,fov=85,h=1.68):
- a=np.array([x-X,y-Y]);render(name,(x,y,elev([[x,y]])[0]+h+.19),np.r_[a,-angle],55,1.54,1080 if "quick" in sys.argv else 2560,fov)
-if 'soho' in sys.argv:
- walk('Broadway',-533,-6646,-503,-6644,6.2,86)
- walk('Broome',-520,-6655,-501,-6648,7,91)
- walk('Arcade',-528,-6637,-511,-6636,6,76)
- walk("Crossing",-540,-6642,-496,-6655,9,83)
- walk("District",-533,-6646,-508,-6639,10,85,3.2)
- walk('Display',-522.6,-6642.1,-514,-6635,-.43,69,1.55)
- walk('Corner',-527,-6640,-514,-6637,.75,74)
- walk('AtGrade',-525.7,-6648.6,-513,-6644,2.25,83)
- walk('Walkers',-513.5,-6648.65,-518.9,-6645.8,-.58,71,1.52)
- walk('Entrance',-521.8,-6638.8,-515.5,-6636.8,-.38,68,1.56)
- walk('Sidewalk',-519.5,-6641.95,-516.95,-6636.65,-.41,70,1.49)

@@ -9,6 +9,7 @@ def temp():
     return db
 library.database=temp
 import study_render as r
+r.db=temp()
 from detail.studies import packets
 for row in packets('nypl'):library.put(r.db,*row[:6])
 origin=np.array([915.959,-3142.034,40.209])
