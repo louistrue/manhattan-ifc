@@ -8,7 +8,7 @@ from shapely.ops import unary_union
 CONCRETE = '#eee9de'
 EDGE = '#e4ded1'
 ROOF = '#a59e90'
-STONE = '#c6b6a0'
+STONE = '#b9afa6'
 JOINT = '#8e806f'
 FRAME = '#635f52'
 WINDOW = '#74898b'
@@ -96,7 +96,8 @@ def frontage(g):
     ribbon = unary_union([plan_box(-18.56, -11.7, -13.0, 27.9),
                           plan_box(-17.35, 8.5, -.6, 29.5),
                           plan_box(-16.9, -12.6, -10.7, -5.4),
-                          Polygon(g.circle((-7.8, 31.2), 7.63, 112))]).buffer(.77).buffer(-.77)
+                          Polygon(g.circle((-7.8, 32.92), 7.67, 112))]).buffer(.77).buffer(-.77)
+    ribbon=ribbon.difference(Polygon(g.circle((-7.8,32.92),7.66,112)))
     g.slab('Fifth Avenue / continuous cantilever canopy', CONCRETE, ribbon, 2.73, 6.53)
     for y1, y2 in [(-12, -7.2), (-6.7, 11.9), (23.85, 28.7)]:
         g.box('Fifth Avenue / recessed ground walls', CONCRETE, -14.56, y1, -14.27, y2, -.31, 2.76)
@@ -150,27 +151,50 @@ def sign(g, label, x, start, z, height):
 
 
 def monitor_and_link(g):
+    # NPS Section 7. Enclosed lower drums, faceted upper sash, projecting terrace.
     c = (-7.8, 32.92)
-    a = -pi / 2
-    # Lower drum is supported down to grade and capped by a broad sculpture terrace.
-    for bottom, top, r, inner in [(-.43, .30, 7.43, 7.18), (3.18, 6.62, 7.53, 7.20),
-                                  (8.62, 10.16, 8.32, 7.14), (13.29, 13.75, 7.68, 7.10)]:
-        g.arc('Monitor exterior / cast concrete bands', CONCRETE, c, a, a + tau,
-              [(inner, bottom), (r, bottom), (r, top), (inner, top)], 160)
-    for bottom, top, r in [(.30, 3.18, 7.39), (6.62, 8.62, 7.36), (10.16, 13.29, 7.36)]:
-        g.arc('Monitor exterior / curved ribbon glass', WINDOW, c, a + .37, a + tau - .37,
-              [(r, bottom), (r, top)], 160)
-        for t in np.linspace(a + .37, a + tau - .37, 49):
-            g.bar('Monitor exterior / vertical aluminum sash', FRAME,
-                  g.radial(t, r + .017, bottom, c), g.radial(t, r + .017, top, c), .036)
-    g.cylinder('Monitor roof / terrace deck', '#b7ae9d', *c, 7.66, 13.72, 14.03, 160)
-    g.cap_ring('Monitor roof / rounded parapet', CONCRETE, c, 7.27, 7.67, 14.68, .68)
-    g.box('Monitor roof / access headhouse', CONCRETE, -9.9, 24.0, -3.04, 28.3, 13.12, 16.15)
-    g.box('Monitor roof / access headhouse roof', ROOF, -9.87, 24.04, -3.08, 28.26, 16.15, 16.22)
-
+    for z1,z2,r,material in [(-.43,2.71,7.42,CONCRETE),(2.71,2.83,7.48,FRAME),
+                             (2.83,6.79,7.67,CONCRETE),(6.79,6.94,7.69,EDGE)]:
+        g.arc('Monitor / opaque lower drum',material,c,0,tau,
+              [(7.20,z1),(r,z1),(r,z2),(7.20,z2)],192)
+    for z1,z2 in [(6.94,9.82),(10.35,13.40)]:
+        for n in range(24):
+            a,b=n*tau/24,(n+1)*tau/24
+            p=lambda t,z:g.radial(t,7.36,z,c)
+            g.quad('Monitor / polygonal sash', '#384752',p(a,z1),p(b,z1),p(b,z2),p(a,z2))
+            g.bar('Monitor / vertical casings','#998f80',p(a,z1),p(a,z2),.060)
+            for z in [z1+.06,z1+.37,z2-.08]:
+                g.bar('Monitor / horizontal sash','#a09888',p(a,z),p(b,z),.067)
+            for t,u in zip(np.linspace(0,1,11),np.linspace(0,1,11)[1:]):
+                def cable(f):
+                    v=np.array(p(a,z2))*(1-f)+np.array(p(b,z2))*f
+                    v[:2]+=(v[:2]-c)*.035
+                    v[2]-=.14+1.9*f*(1-f)
+                    return v
+                g.bar('Monitor / suspended scalloped trim',EDGE,cable(t),cable(u),.027)
+            g.bar('Monitor / bracket',FRAME,p(a,z2-.14),cable(0),.045)
+    def rect(half,z):
+        return [(c[0]+i*half,c[1]+j*half,z) for i,j in [(1,1),(-1,1),(-1,-1),(1,-1),(1,1)]]
+    apron=plan_box(-17.13,23.59,1.53,42.25).difference(Polygon(g.circle(c,7.25,120)))
+    g.slab('Monitor / terrace cantilever',EDGE,apron,9.66,10.16)
+    g.strip('Monitor / splayed square terrace fascia',CONCRETE,zip(
+        rect(9.325,9.66),rect(9.76,11.67),rect(9.53,11.67),rect(9.10,10.15)))
+    g.strip('Monitor / folded coping','#bdb7ae',zip(rect(9.78,11.69),rect(9.52,11.69),rect(9.52,11.63)))
+    g.cylinder('Monitor / ceiling deck',EDGE,*c,7.66,13.36,13.56,144)
+    g.arc('Monitor / dark metal frieze','#363738',c,0,tau,[(7.28,13.51),(7.91,13.51),(7.95,14.50),(7.33,14.50)],192)
+    for n in range(60):
+        a=n*tau/60
+        pts=[g.radial(t,7.96,z,c) for t,z in [(a,14.02),(a+pi/60,14.46),(a+tau/60,14.02),(a+pi/60,13.55),(a,14.02)]]
+        for p,q in zip(pts,pts[1:]):
+            g.bar('Monitor / lozenge relief','#69665f',p,q,.034)
+    g.cap_ring('Monitor / perimeter flashing','#393a3b',c,6.38,7.99,14.55,.087)
+    g.strip('Monitor / hexagonal aluminum lantern','#8d9494',
+            [[g.radial(t,r,z,c) for r,z in [(7.48,14.53),(5.2,15.23),(2.53,15.60),(.01,15.74)]]
+             for t in np.linspace(0,tau,7)])
+    g.cylinder('Monitor / lantern cap',FRAME,*c,.13,15.70,15.76,12)
     # The west side remains glazed; a matching roof and floor stop the connector
     # bridges and core from reading as separate floating slabs.
-    x1, x2, y1, y2 = -9.88, 4.56, 18.36, 34.16
+    x1, x2, y1, y2 = -9.88, 4.56, 18.36, 26.04
     g.box('Link wing / foundation', EDGE, x1, y1, x2, y2, -.45, .0)
     g.box('Link wing / east wall', CONCRETE, x2 - .24, y1, x2, y2, -.26, 17.25)
     g.box('Link wing / solid north return', CONCRETE, x1, y2 - .21, x2, y2, -.3, 17.25)
@@ -205,7 +229,7 @@ def limestone(g):
 
         cuts = []
         if side == 'west':
-            cuts.extend((19.4, 29.25, z, z + .48) for z in (24.8, 27.65, 30.5, 33.35, 36.2))
+            cuts.extend((18.3, 26.4, z, z + .70) for z in (25.65, 29.12, 32.59, 36.06))
             # Between the rotunda and the tower, exit through the existing roof approach.
             cuts.append((11.49, 18.55, 0., 24.41))
         if side == 'north':
@@ -213,13 +237,13 @@ def limestone(g):
         if side == 'south':
             cuts.append((4.41, 15.36, 0., 24.41))
             cuts.append((7.62, 9.63, ROOF_Z, ROOF_Z + 2.42))
-        ugrid = sorted({run1, run2, *np.arange(run1 + 1.42, run2 - .28, 1.42),
+        ugrid = sorted({run1, run2, *np.arange(run1 + 1.62, run2 - .28, 1.62),
                         *(v for hole in cuts for v in hole[:2])})
         zgrid = sorted({z0, top, *np.arange(.9, top - .48, 1.42),
                         *(v for hole in cuts for v in hole[2:])})
         if side == 'east':
             pane('recessed joint backing', JOINT, run1, run2, z0, top, -.10)
-        shades = (STONE, '#c9baa5', '#c5b69f', '#cbbda8', '#c8b8a0')
+        shades = (STONE, '#bbb2aa', '#b6aca3', '#beb4ab', '#b9b0a6')
         for i, (u, v) in enumerate(zip(ugrid, ugrid[1:])):
             for j, (lo, hi) in enumerate(zip(zgrid, zgrid[1:])):
                 if any(a <= (u + v) / 2 <= b and c <= (lo + hi) / 2 <= d

@@ -21,7 +21,7 @@ def memory_database():
 
 
 library.database = memory_database
-import render
+import study_render as render
 
 source = HERE / 'gugfix.jsonl'
 records = vertices = triangles = 0
@@ -49,11 +49,14 @@ for index, (_, eye, target, fov) in enumerate(cameras):
         continue
     if index < 3:
         # Flat presentation-grade context keeps the subgrade theater out of street views.
-        x, y, z = cameras[3][1]
+        x, y, z = cameras[2][1]
+        z += .21
         if not render.db.execute("select 1 from geometry where key = 'review-grade'").fetchone():
             library.put(render.db, 'grade', 'review-grade', 'Review ground', '#bdb8ab',
                         [(x-150, y-150, z-1.96), (x+150, y-150, z-1.96),
                          (x+150, y+150, z-1.96), (x-150, y+150, z-1.96)], [(0, 1, 2), (0, 2, 3)])
+    import os
+    os.environ["SHIFT_UP"] = "-.56" if index == 2 else (".48" if index == 3 else "0")
     render.sun = render.unit(np.array([-.8, .47, .94]) if index == 2 else np.array([.54, -.83, .83]))
     render.render(str(HERE / shots[index]), tuple(eye), np.subtract(eye, target),
-                  62, 1.4, 1120, fov, exclude=['grade'] if index >= 3 else [])
+                  62, 1.48, 1500, fov, exclude=['grade'] if index >= 3 else [])

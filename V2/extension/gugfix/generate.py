@@ -14,7 +14,7 @@ from shapely.ops import unary_union
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT))
-import relief
+import os
 
 FT = 0.3048
 SHELL_KEY = "blocks-21543"
@@ -34,7 +34,11 @@ PARTS = defaultdict(lambda: ([], []))
 
 
 def register():
-    uri = (ROOT / "V2" / "Manhattan.sqlite").as_uri() + "?mode=ro"
+    if "--published-control" in sys.argv:
+        east=np.array([.87926883,-.47632586])
+        return np.array([2840.43508333,181.49575]), np.array([east,[-east[1],east[0]]]),32.439678123,32.319678123
+    import relief
+    uri = (Path(os.getenv("MANHATTAN_DATA", ROOT)) / "V2" / "Manhattan.sqlite").as_uri() + "?mode=ro"
     with sqlite3.connect(uri, uri=True) as database:
         packet, = database.execute(
             "SELECT packet FROM geometry WHERE key = ?", (SHELL_KEY,)
@@ -56,7 +60,7 @@ def register():
     north /= np.linalg.norm(north)
     east = np.array([north[1], -north[0]])
     basis = np.array([east, north])
-    relief.grid[:] = np.load(ROOT / "grade.npy")
+    relief.grid[:] = np.load(Path(os.getenv("MANHATTAN_DATA", ROOT)) / "grade.npy")
     walk = center + np.array([-17.8, 16]) @ basis
     street = float(relief.elev(walk[None, :])[0])
     return center, basis, street + 0.12, street
@@ -271,7 +275,7 @@ def skylight():
     radius = 29.6 * FT
     rim = 77 * FT
     apex = 95 * FT
-    hub = radius * .10
+    hub = radius * .051
     radii = np.linspace(hub, radius, 8)
     z = lambda r: rim + (apex - rim) * (1 - (r / radius) ** 1.65)
     ring = [(radius - .12, rim + .025), (radius + .25, rim - .18),
@@ -282,26 +286,26 @@ def skylight():
         a, b = rib_phase + j * tau / 24, rib_phase + (j + 1) * tau / 24
         for k, (inner, outer) in enumerate(zip(radii, radii[1:])):
             if j % 2 == 0:
-                pane = '#c5d6df' if k % 3 else '#d3e0e5'
+                pane = '#fcfcfc' if k % 3 else '#f6f8fa'
             else:
-                pane = '#bfd2dd' if k % 3 else '#cadbe2'
+                pane = '#f5f8fa' if k % 3 else '#f9fafb'
             # Tight curvature subdivision without splitting the visible panes.
             strip('Oculus / 168 radial glazing panels', pane, (
                 [radial(t, r, z(r) + .044) for r in np.linspace(inner, outer, 4)]
                 for t in np.linspace(a, b, 5)
             ))
         samples = np.concatenate([np.linspace(r, s, 4)[:-1] for r, s in zip(radii, radii[1:])] + [[radius]])
-        width = .08 if j % 2 else .22
+        width = .031 if j % 2 else .097
         for r, s in zip(samples, samples[1:]):
             bar('Oculus / radial steel glazing bars' if j % 2 else 'Oculus / twelve primary ribs',
-                FASCIA if j % 2 else WHITE, radial(a, r, z(r) - .08),
+                '#4b4947' if j % 2 else '#625f5d', radial(a, r, z(r) - .08),
                 radial(a, s, z(s) - .08), width, width * 1.32)
     for k, r in enumerate(radii):
         height = z(r) - .05
-        cap_ring('Oculus / concentric glazing frame', WHITE, (0, 0),
-                 r - .039, r + .039, height + .10, .17 if k else .24)
+        cap_ring('Oculus / concentric glazing frame', '#474646', (0, 0),
+                 r - .023, r + .023, height + .10, .17 if k else .24)
     # Crown disk counts as the 169th panel.
-    cylinder('Oculus / crown glass', '#d4e0e5', 0, 0, hub - .045,
+    cylinder('Oculus / crown glass', '#fcfcfc', 0, 0, hub - .045,
              z(hub) + .035, apex, 48)
 
 
@@ -649,12 +653,15 @@ def main():
     center, basis, grade, street = register()
     ramp()
     skylight()
+    from tracery import lantern, finish
+    lantern(sys.modules[__name__])
     rotunda_floor()
     monitor()
     lobby_and_galleries()
     theater()
     from exterior import build
     build(sys.modules[__name__])
+    finish(sys.modules[__name__])
     counts = {'records': 0, 'vertices': 0, 'triangles': 0, 'quantized_degenerate_faces_removed': 0}
     all_min = np.full(3, np.inf)
     all_max = np.full(3, -np.inf)
@@ -705,8 +712,8 @@ def main():
     cameras = [
         ('Roof and tower junction', (63, -4, 69), (3, 12, 23), 61),
         ('East elevation and annex junction', (73, -7, 43), (3, 12, 23), 58),
-        ('Fifth Avenue and East 89th Street', (-68, 59, 2.1), (-4, 12, 21), 64),
-        ('Rotunda court', (-4.7, 3.1, 1.66), (1.1, 1., 13.4), 103),
+        ('Fifth Avenue and East 89th Street', (-35, 63, 1.68), (0, 23, 6.1), 88),
+        ('Rotunda court', (-7.6, -3.7, 5.2), (-2.6, -1.7, 18.7), 56),
         ('Middle ramp toward the core', ramp_point(2.55, 1.13, 1.62), (1.1, 3.6, 13.9), 95),
         ('Fifth Avenue threshold', (-13.05, 16.58, 1.62), (-7.1, 8.4, 1.45), 95),
     ]

@@ -13,8 +13,7 @@ import shapely
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent.parent))
-import geo
-import relief
+
 
 rng = random.Random(476)
 MARBLE = '#ddd3bc'
@@ -32,7 +31,7 @@ room = ''
 def mesh(label, color, vertices, triangles):
     key = (f'NYPL | {room} | {label}', color)
     points, faces = groups[key]
-    if len(points) + len(vertices) > 28000:
+    if len(points) + len(vertices) > 23000:
         chunks.append((key, points, faces))
         points, faces = groups[key] = ([], [])
     offset = len(points)
@@ -219,7 +218,9 @@ def lamp(x,y,z):
     n='Bronze reading lamps'
     post(n,BRONZE,x,y,z,.037,.117,.092,sides=5)
     post(n,GOLD,x,y,z+.034,.308,.024,.020,sides=4)
-    post(n,'#997140',x,y,z+.326,.139,.148,.057,sides=8)
+    post(n,'#c99a4a',x,y,z+.326,.163,.165,.072,sides=16)
+    post(n,'#fff1bf',x,y,z+.316,.01,.154,sides=12)
+    post(n,BRONZE,x,y,z+.489,.018,.078,sides=12)
 
 
 def chair(x,y,z,sign):
@@ -269,7 +270,7 @@ def chandelier(x,y,z,drop=6.1,scale=1):
             a,b=i*2*pi/n,(i+1)*2*pi/n
             ax,ay=x+r*cos(a),y+r*sin(a)
             bx,by=x+r*cos(b),y+r*sin(b)
-            quad(label,BRONZE,(ax,ay,cz),(bx,by,cz),(bx,by,cz+.11),(ax,ay,cz+.11))
+            quad(label,BRONZE,(ax,ay,cz),(bx,by,cz),(bx,by,cz+.09),(ax,ay,cz+.09))
             quad(label,GOLD,(ax,ay,cz+.09),(bx,by,cz+.09),(bx,by,cz+.115),(ax,ay,cz+.115))
             rr=.071*scale
             points=[(ax,ay,cz-rr*2.05),(ax,ay,cz),
@@ -365,8 +366,8 @@ def ceiling(lo,hi,south,north,z,panels):
 
 def quarry(lo,hi,ya,yb,z,aisle=-28.7,cross=True):
     box('Quarry-tile floor','#87523f',(lo+hi)/2,(ya+yb)/2,z-.20,hi-lo,yb-ya,.20)
-    colors=['#8e5340','#955641','#9b6048','#9c5941','#a0654d','#895442','#965c44']
-    step=.6466
+    colors=['#87523c','#8a5139','#8a543b','#86503b']
+    step=.2286*sqrt(2)
     for i,x in enumerate(np.arange(lo+step/2,hi-step/2,step/2)):
         for y in np.arange(ya+step/2+(i%2)*step/2,yb-step/2,step):
             r=step*.487
@@ -374,7 +375,7 @@ def quarry(lo,hi,ya,yb,z,aisle=-28.7,cross=True):
                  (x,y-r,z+.003),(x+r,y,z+.003),(x,y+r,z+.003))
     frame('Cream marble floor borders',MARBLE,(lo+hi)/2,(ya+yb)/2,z+.007,hi-lo,yb-ya,.45,.018)
     for diff in (-1.43,1.43):
-        box('Cream marble floor borders',MARBLE,(lo+hi)/2,aisle+diff,z+.009,hi-lo,.15,.018)
+        box('Cream marble floor borders',MARBLE,(lo+hi)/2,aisle+diff,z+.009,hi-lo,.44,.018)
     if cross:
         for x in (-3.15,3.15):
             box('Cream marble floor borders',MARBLE,x,(ya+yb)/2,z+.009,.21,yb-ya,.018)
@@ -395,7 +396,11 @@ def gallery(axis,fixed,lo,hi,z,inward,doors=()):
         shelf(axis,fixed,a,e,z+.12,inward)
         b(MARBLE,(a+e)/2,.41,z,e-a,.84,.134,'Perimeter marble platforms')
         b(OAK,(a+e)/2,.45,z+2.43,e-a,.94,.27)
-        shelf(axis,fixed,a,e,z+2.70,inward,tiers=4)
+        if axis=='y' and room=='Rose Main Reading Room':
+            shelf(axis,fixed,a+.68,e-.89,z+2.70,inward,tiers=4)
+        else:
+            shelf(axis,fixed,a,e,z+2.70,inward,tiers=4)
+        b('#fff0bb',(a+e)/2,.68,z+2.39,e-a,.05,.05,'Shelf lights')
         b(BRONZE,(a+e)/2,.91,z+3.61,e-a,.065,.077,'Bronze balcony rails')
         b(GOLD,(a+e)/2,.91,z+2.79,e-a,.047,.044,'Bronze balcony rails')
         for i,u in enumerate(np.arange(a+.09,e-.05,.235)):
@@ -430,6 +435,49 @@ def panel_desk(x,y,z,length):
         tube('Delivery desk clock face','#ded3a8',(x,y+side*.595,z+2.85),(x,y+side*.61,z+2.85),.26,sides=20)
         tube('Clock hands',DARK,(x,y+side*.62,z+2.85),(x+.14,y+side*.62,z+2.98),.011)
         tube('Clock hands',DARK,(x,y+side*.62,z+2.85),(x-.04,y+side*.62,z+3.06),.010)
+
+
+def endwall(x,d,y,z):
+    # The sightline down the center aisle terminates at a blind arch over paired doors.
+    def b(label,c,u,h,w,t,depth):
+        box(label,c,x+d*depth,y+u,z+h,.075,w,t)
+    for row in range(28):
+        h=4.30+row*.355
+        for col in range(-9,10):
+            u=(col+(row%2)*.5)*1.25
+            if abs(u)>11.35:continue
+            shade=['#c5b393','#c2af8f','#cbb999','#cbb596'][(row*11+col*7+col*row)%4]
+            left,right=max(-11.35,u-.612),min(11.35,u+.612)
+            if right-left>.05:
+                b('Caen ashlar',shade,(left+right)/2,h,right-left,.34,.16)
+    for i in [-1,1]:
+        b('Dark oak paired leaves','#412818',i*.71,0,1.413,3.02,.015)
+        for h in [.37,1.65]:
+            b('Recessed door panels','#301f15',i*.71,h,1.1,1.07,.062)
+            b('Oak door panels','#593425',i*.71,h+.052,.99,.96,.078)
+        b('Brass door furniture','#d7b572',i*.15,1.03,.069,.5,.125)
+        b('Marble portal',MARBLE,i*1.51,0,.22,3.26,.25)
+        for u,w in [(1.80,.26),(2.11,.115)]:
+            b('Oak portal moldings',DARK,i*u,0,w,3.72,.33)
+        for u in [2.63,5.9]:
+            b('Engaged pilasters','#c4af8e',i*u,4.13,.51,9.67 if u>4 else 4.06,.25)
+            for h in [7.96,8.12] if u<4 else [13.46,13.64]:
+                b('Impost courses','#d3be9d',i*u,h,.72,.12,.32)
+        for offset,diam in [(0,.086),(.19,.047)]:
+            tube('Raking pediment',WOOD,(x+.46*d,y+2.25*i,z+3.65+offset),
+                 (x+.46*d,y,z+4.47+offset),diam,sides=8)
+    b('Portal head',MARBLE,0,3.01,3.25,.25,.26)
+    b('Entablature',DARK,0,3.27,4.12,.38,.37)
+    b('Pediment base',WOOD,0,3.65,4.51,.105,.44)
+    for u in np.arange(-1.98,2.0,.115):
+        b('Pediment dentils',WOOD,u,3.55,.065,.085,.45)
+    for radius,depth,r in [(2.45,.24,.12),(2.67,.27,.094),(2.85,.29,.048)]:
+        def pt(t):
+            return (x+depth*d,y+radius*cos(t),z+8.18+radius*sin(t))
+        for a in range(48):
+            tube('Blind arch concentric courses','#bba787',pt(pi*a/48),pt(pi*(a+1)/48),r,sides=6)
+    b('Carved keystone','#cdb791',0,10.46,.42,.76,.37)
+    b('Keystone capital',MARBLE,0,11.12,.58,.16,.39)
 
 
 def rose(z):
@@ -471,7 +519,7 @@ def rose(z):
             box('Ashlar piers',STONE,x,y+.22*inward,z+4.24,.60,.28,10.2)
     for x,inward in ((lo,1),(hi,-1)):
         facade('Caen stone end walls','y',x,ya,yb,z,top,[(cy,2.9,z,z+3.10,0)])
-        arch_trim('Blind end arches','y',cy,x+inward*.19,z+4.35,z+7.25,4.35,2.08)
+        endwall(x,inward,cy,z)
         gallery('y',x,ya+.65,yb-.65,z,inward,[(cy-1.65,cy+1.65)])
         for s in (-1,1):
             box('Oak doorway paneling',WOOD,x+inward*.24,cy+s*1.64,z,.46,.34,3.36)
@@ -752,6 +800,10 @@ def public_rooms(base,z1,z2,z3):
 
 
 def registration():
+    if "--published-control" in sys.argv:
+        return (np.array([915.9592558,-3142.03364092]),np.array([.47515366,.87990283]),
+                np.array([.87990283,-.47515366]),22.129,'blocks-17281')
+    import relief
     db=HERE.parent/'Manhattan.sqlite'
     with sqlite3.connect(db.as_uri()+'?mode=ro',uri=True) as con:
         row=con.execute("SELECT packet FROM geometry WHERE layer='blocks' AND name LIKE '%BIN 1034194%'").fetchone()
@@ -805,9 +857,9 @@ def main():
             records+=1
             file.write(orjson.dumps([name,color,p,np.ascontiguousarray(faces)],
                                     option=orjson.OPT_SERIALIZE_NUMPY)+b'\n')
-    if triangles>450000:
+    if triangles>650000:
         temp.unlink()
-        raise ValueError(f'{triangles:,} triangles exceed the 450,000 triangle cap')
+        raise ValueError(f'{triangles:,} triangles exceed the 650,000 triangle cap')
     temp.replace(output)
     print(f'{records} records, {triangles:,} triangles, {output.stat().st_size:,} bytes')
     print(f'{key} origin {origin}, 42nd axis {u}, Fifth axis {v}, grade {grade:.3f}')

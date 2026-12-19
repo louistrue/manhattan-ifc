@@ -5,7 +5,19 @@ from pathlib import Path
 import numpy as np
 import shapely as s
 from shapely.geometry import Polygon, box as rect
-from library import plane, polys, j
+import mapbox_earcut as ear
+import orjson as j
+
+def polys(g):
+ if g.geom_type=='Polygon':
+  if g.area>.01:yield s.orient_polygons(g)
+ elif hasattr(g,'geoms'):
+  for p in g.geoms:yield from polys(p)
+def plane(p):
+ rings=[np.asarray(r.coords)[:-1,:2] for r in [p.exterior,*p.interiors]]
+ xy=np.concatenate(rings);ends=np.cumsum([len(a) for a in rings],dtype=np.uint32)
+ return xy,ear.triangulate_float64(xy,ends).reshape(-1,3),ends
+
 from probe import frame
 
 OUT=Path(__file__).parent
@@ -229,7 +241,7 @@ def nypl():
         entry=a[0]==b[0]==44.22
         west_wall=a[0]==b[0]==-44.12 and length>80
         if west_wall:
-            windows=[arch(u,4.2,16.4,22.9,2.8) for u in np.arange(6,93,7.15)]
+            windows=[arch(48-y,4.27,19.00,22.05,2.13) for y in (39.5,30.3,21.5,12.4,0,-12.4,-21.5,-30.3,-39.5)]
             windows += [arch(u,3.36,1.25,5.35,1.32) for u in np.arange(4.2,length-2.7,6.48)]
         elif entry:
             windows=[arch(u,4.84,-.11,4.05,2.25) for u in (7.59,14.64,21.69)]
