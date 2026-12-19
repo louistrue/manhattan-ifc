@@ -4,7 +4,7 @@
 
 **[▶ Manhattan · 57-second film · 1080p MP4](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Manhattan-Stable.mp4)**　Start at Liberty Island, pass beneath the ribs of the Oculus and finish over both rivers. The final camera move pulls back from the Guggenheim skylight to the city around it.
 
-**[Skyline edition · full city](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Manhattan-Skyline.ifc)**　Or download [21 separate landmarks](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Skyline-Landmarks.zip). Add [façade and roof files](#the-blank-walls) for street detail. Choose one city base to avoid overlapping surfaces.
+**[Skyline edition · 1.69 GB](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Manhattan-Skyline.ifc)**　252,414 products. Or download [21 separate landmarks · 79 MB](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Skyline-Landmarks.zip). Add [façade and roof files](#the-blank-walls) for street detail. Choose one city base to avoid overlapping surfaces.
 
 **[Original Manhattan · 1.67 GB](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Manhattan-Connected.ifc)**　·　[74 parts · 481 MB](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/manhattan-parts.zip)　·　[Try the revised Guggenheim](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Guggenheim-Rotunda.ifc)　·　[Open IFC-Lite](https://www.ifclite.com/)
 
@@ -237,7 +237,7 @@ This selection contains **1,248 products**. Omit `--layers` for the entire city.
 
 ## Test IFC-Lite with both projects
 
-The [public QA corpus](qa/README.md) combines the original 82 Manhattan and 17 Eiffel IFC files. Use the five-file smoke check for a quick readback, or verify all 99 downloads and compare each master with its parts. [Workflow runs](https://github.com/louistrue/manhattan-ifc/actions/workflows/ifc-qa.yml)
+The [public QA corpus](qa/README.md) combines the original 82 Manhattan and 17 Eiffel IFC files. The [Skyline check](qa/skyline.py) independently tests the revised city and its 21 landmarks. Use the five-file smoke check for a quick readback, or verify all 99 downloads and compare each master with its parts. [Workflow runs](https://github.com/louistrue/manhattan-ifc/actions/workflows/ifc-qa.yml)
 
 ## Where the evidence ends
 

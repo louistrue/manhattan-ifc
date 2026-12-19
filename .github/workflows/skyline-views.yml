@@ -1,0 +1,21 @@
+name: Inspect landmark groups
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m pip install numpy moderngl orjson pillow
+          curl -fsSL --retry 3 https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Skyline-Delta.zip -o delta.zip
+          echo '7718c2b73ee53ef0bc38e6913952fdee52d1398ded13af6110e6959d929c99c0  delta.zip' | sha256sum -c -
+          unzip delta.zip delta.sqlite
+          python3 V2/skyline/views.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: checks
+          path: checks/*-review.png
