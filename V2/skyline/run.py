@@ -33,18 +33,18 @@ def door(k,t):
   for i in [-1,0,1]:
    x=i*(span+.58);w=span if not i else span-.31;H=side if i else height
    for j in (-1,1):
-    a=x+j*w/2
+    a=x+row*w/2
     beam(a,0,a,H,.44,stone,.21)
     for offset in (-.12,0,.12):beam(a+offset,0,a+offset,H,.041,bronze,.45)
-    if i:beam(x+j*.85,0,x+j*.85,3.06,.12,dark,.32)
+    if i:beam(x+row*.85,0,x+row*.85,3.06,.12,dark,.32)
    beam(x-w/2,H,x+w/2,H,.39,stone,.26)
    for h in np.arange(3.26,H,.61):beam(x-w/2,h,x+w/2,h,.055,bronze,.215)
    for a in np.linspace(x-w/2+.25,x+w/2-.25,9):beam(a,3.2,a,H,.083,bronze,.29)
   if k=='empire':
    for sign in (-1,1):
-    for j in range(9):
-     a=sign*(2.25+j*.36)
-     beam(a,10.5+j*.12,a+sign*1.38,12.4+j*.055,.19,'#aaa395',.46+j*.012)
+    for row in range(9):
+     a=sign*(2.25+row*.36)
+     beam(a,10.5+row*.12,a+sign*1.38,12.4+row*.055,.19,'#aaa395',.46+row*.012)
  else:
   w,h=(21.03,19.2) if k=='aspire' else (19.6,21.34)
   for x in np.linspace(-w/2,w/2,17):
