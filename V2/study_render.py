@@ -3,8 +3,17 @@ import sqlite3,moderngl as gl,sys
 from PIL import Image
 ctx=gl.create_standalone_context(backend='egl')
 db=sqlite3.connect(':memory:')
-db.execute('create table geometry(east real,west real,north real,south real,packet blob)')
-if 'pilot' in sys.argv:db.execute("attach 'pilot.sqlite' as ext")
+db.execute('create table geometry(east real,west real,north real,south real,packet blob,key text primary key)')
+def put(layer,key,name,color,v,t):
+ a=np.asarray(v).round(3)
+ b=np.asarray(t)
+ x,y,_=a.min(axis=0)
+ X,Y,_=a.max(axis=0)
+ i,k,m=a[b].transpose(1,0,2)
+ normals=np.cross(k-i,m-i)
+ b=b[(normals*normals).sum(axis=1)>1e-11]
+ data=j.dumps([layer,key,name,color,a,b],option=j.OPT_SERIALIZE_NUMPY)
+ db.execute('insert into geometry values(?,?,?,?,?,?)',(X,x,Y,y,data,key))
 def perspective(c,eye,fov,aspect):
  forward=-unit(eye);side=unit(np.cross(forward,[0,0,1]));up=np.cross(side,forward)
  rot=np.eye(4);rot[:3,:3]=[side,up,-forward];rot[:3,3]=-rot[:3,:3]@c

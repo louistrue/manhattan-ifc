@@ -10,19 +10,7 @@ import orjson
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1]))
 
-import library
-from sqlite3 import connect
-
-
-def memory_database():
-    db = connect(':memory:')
-    db.execute('create table geometry(key text primary key,layer text,name text,x real,y real,west real,south real,east real,north real,height real,faces integer,packet blob)')
-    return db
-
-
-library.database = memory_database
 import study_render as render
-render.db=memory_database()
 
 source = HERE / 'gugfix.jsonl'
 records = vertices = triangles = 0
@@ -37,7 +25,7 @@ with source.open('rb') as packets:
         assert np.issubdtype(t.dtype, np.integer) and 0 <= t.min() <= t.max() < len(v)
         a, b, c = v[t].transpose(1, 0, 2)
         assert (np.linalg.norm(np.cross(b - a, c - a), axis=1) > 1e-10).all()
-        library.put(render.db, 'gugfix', str(records), name, color, v, t)
+        render.put('gugfix', str(records), name, color, v, t)
         records += 1
         vertices += len(v)
         triangles += len(t)
@@ -53,7 +41,7 @@ for index, (_, eye, target, fov) in enumerate(cameras):
         x, y, z = cameras[2][1]
         z += .21
         if not render.db.execute("select 1 from geometry where key = 'review-grade'").fetchone():
-            library.put(render.db, 'grade', 'review-grade', 'Review ground', '#bdb8ab',
+            render.put('grade', 'review-grade', 'Review ground', '#bdb8ab',
                         [(x-150, y-150, z-1.96), (x+150, y-150, z-1.96),
                          (x+150, y+150, z-1.96), (x-150, y+150, z-1.96)], [(0, 1, 2), (0, 2, 3)])
     import os

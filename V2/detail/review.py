@@ -2,6 +2,7 @@
 from pathlib import Path
 import sqlite3,sys,orjson,numpy as np
 from build import Batch
+from finish import Finish
 from PIL import Image
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import study_render as render
@@ -16,6 +17,7 @@ for i in range(8):
         g=Batch(row);parts=g.build()
         if g.count['windows']>=20 and g.count['doors']:break
     else:raise ValueError(i)
+    parts+=Finish(row).build()
     p=orjson.loads(db.execute('select packet from geometry where key=?',(row['key'],)).fetchone()[0])
     v=np.array(p[4]);center=(v.min(0)+v.max(0))/2
     x,y,X,Y,*_=max((w for w in row['walls'] if not w[6] and w[4]<row['base']+.16),
@@ -26,7 +28,7 @@ for i in range(8):
     render.db.execute('delete from geometry')
     for j,packets in enumerate([[p],parts]):
         for a in packets:
-            render.db.execute('insert into geometry values(?,?,?,?,?)',(center[0]+200,center[0]-200,center[1]+200,center[1]-200,orjson.dumps(a)))
+            render.db.execute('insert into geometry(east,west,north,south,packet) values(?,?,?,?,?)',(center[0]+200,center[0]-200,center[1]+200,center[1]-200,orjson.dumps(a)))
         render.render('sample',center,eye,np.linalg.norm(np.ptp(v,axis=0))*1.42,5/3,1600)
         sheet.paste(Image.open('sample.png').resize((800,480),Image.Resampling.LANCZOS),(j*800,i*480))
 sheet.save('pairs.jpg',quality=94)
