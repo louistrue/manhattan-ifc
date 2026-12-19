@@ -1,4 +1,6 @@
-from base import *
+import os
+if os.getenv("SKY_INPUT"):from snapshot import *
+else:from base import *
 from shapely import Polygon,LineString,box
 from collections import Counter
 def cut(p,mask,ceiling=1e4,bottom=-500):

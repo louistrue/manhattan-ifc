@@ -45,6 +45,9 @@ def save(slug,style='all',dest=None):
    proc.stdin.write((p[:-1]+b','+info.encode()+b']' if info else p)+b'\n')
   proc.stdin.close();assert proc.wait()==0
 def emit_face(t,a,b,d,c,mat,index,low,high):
+ if os.getenv("SKY_INPUT"):
+  from skins import detail
+  if detail(t,a,b,d,c,mat,index,low,high):return
  length=np.linalg.norm(b-a)
  if length<.005:return
  # Split the elevation into coplanar glass and frame tiles. No opaque wall behind glass.

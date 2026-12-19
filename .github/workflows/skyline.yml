@@ -1,0 +1,31 @@
+name: Check skyline models
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  studies:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          python -m pip install numpy shapely orjson mapbox-earcut pyproj moderngl pillow
+          npm ci --prefix qa --ignore-scripts
+          bash V2/detail/studies.sh
+          curl -fsSL --retry 3 https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/manhattan-source-db.zip -o city.zip
+          echo '6b77e34fc7f705d3eaa7f6acd50cb2bc8991048d8dd5088ee5896db168b52524  city.zip' | sha256sum -c -
+          unzip city.zip city.sqlite
+          python V2/detail/assemble.py city.sqlite study.sqlite
+          bash V2/skyline/run.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: views
+          path: views/

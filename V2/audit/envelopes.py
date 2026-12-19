@@ -1,4 +1,6 @@
-from inspect_model import *
+import os
+if os.getenv("SKY_INPUT"):from snapshot import *
+else:from inspect_model import *
 from towers import rect,Facade,ART,GLASS,MIRROR,GRID,STEINWAY,WHITE,VANDERBILT
 import shapely as sh
 from shapely import Polygon,box
@@ -23,6 +25,9 @@ class Profile(towers.Tower):
      for k in (-1,1):
       u=-11.9+i*13.45;v=16.7+k*13.45
       self.prism(GRID,[(lo,2.05,2.05,u,v),(hi,2.05,2.05,u,v)])
+  if os.getenv("SKY_INPUT"):
+   from profiles import refine
+   refine(self)
  def section(self,mat,a,b):
   self.bands.append((a[0][2],b[0][2],np.array(a,float),np.array(b,float),mat))
  def ground(self,mat,h):

@@ -34,10 +34,11 @@ def build(slug,s):
  flush(t,'Roofline and architectural details',info[-1])
  limits=sorted({v for b in t.bands for v in b[:2]})
  breaks=sorted(set(limits+Z))
+ if slug=='aspire':breaks=sorted(set(breaks+[415.14]))
  if slug=='edge':breaks=sorted(set(breaks+[335.28,338.45,340.64,344.13]))
  masks=[[] for r in rooms_z[slug]]
  for l,k,n,c,v,f in records(slug):
-  if slug=='aspire':
+  if slug=='aspire' and not os.getenv('SKY_INPUT'):
    v=np.array(v);v[:,2]-=5.
   a=local(t,v);z=a[:,2].min()
   add(slug,k,n,c,v,f,at(z+.38))
@@ -98,8 +99,9 @@ def build(slug,s):
    flush(t,'Shaft walls and perimeter columns',info[i])
  found={json.loads(a)['label'] for a, in db.execute('select info from storeys join geometry using(key) where layer=?',(slug,))}
  assert len(found)==len(info),(slug,[x for x in info if x['label'] not in found])
- Path('audit/'+slug+'.json').write_text(json.dumps(info,indent=1))
- save(slug)
+ if not os.getenv('SKY_INPUT'):Path('audit/'+slug+'.json').write_text(json.dumps(info,indent=1))
+ if not os.getenv('SKY_INPUT'):
+  save(slug)
 if __name__=='__main__':
  data=json.loads(Path('audit/levels.json').read_text())
  for slug in sys.argv[1:] or list(labels)[1:]:build(slug,data[slug])

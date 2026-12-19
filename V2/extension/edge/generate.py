@@ -37,6 +37,20 @@ def registration():
     source = orjson.loads((ROOT / 'towers-footprints.json').read_bytes())
     tower = towers.Tower(NAME, source[NAME])
     center = tower.center - towers.ORIGIN
+    import os
+    if os.getenv("SKY_INPUT"):
+        from snapshot import get
+        altitude=get("edge").z+335.3
+        t=9.3/37
+        shell=Polygon([(x,y) for x,y,_ in towers.rect(0,51-5*t,47-9*t,-19+5*t,48,4)])
+        low,high=0.,12.
+        for _ in range(36):
+            w=(low+high)/2
+            poly=Polygon([(-16,26),(8,22-w),(37,6),(29,31+w),(0,50)])
+            if poly.difference(shell).area<7500*.3048**2:low=w
+            else:high=w
+        assert abs(poly.difference(shell).area-7500*.3048**2)<.001
+        return tower.rotation,center,poly,altitude,altitude-2.8
     with sqlite3.connect((HERE.parents[1] / 'Manhattan.sqlite').as_uri() + '?mode=ro',
                          uri=True) as db:
         rows = db.execute("SELECT x,y,packet FROM geometry WHERE layer='towers' AND name=?",
