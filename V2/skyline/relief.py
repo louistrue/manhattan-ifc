@@ -20,12 +20,18 @@ def sculpture(t):
     mask &= (np.abs(x)<7.55)
     mask &= ~((xx>958)&(yy<535+(xx-958)*.50))
     shade=rgb[v,u]@[.28,.56,.16]
-    soft=gaussian_filter(shade,2)
-    depth=.15+np.minimum(.77,distance_transform_edt(mask)*.04)+.0018*(shade-soft)+.002*(soft-100)
+    # Reject background windows caught between the arms and the drapery.
+    inside=mask & (shade<204) & ((rgb[v,u,2]-rgb[v,u,0])<10)
+    def filtered(sigma):
+        weight=gaussian_filter(inside.astype(float),sigma)
+        return np.where(weight>.025,gaussian_filter(shade*inside,sigma)/np.maximum(.025,weight),100)
+    soft=filtered(2.6)
+    shade=np.where(inside,shade,soft)
+    depth=.15+gaussian_filter(np.minimum(.55,distance_transform_edt(mask)*.029),2)+.0015*(soft-100)
     # Sloping plinth, deeper mantle, forward heads and knees.
     for a,b,w,h1,d in [(592,171,25,27,.32),(595,241,47,44,.30),(405,409,32,27,.32),(842,408,26,23,.33),(599,388,15,65,.41),(667,341,18,36,.25)]:
         depth+=d*np.exp(-((xx-a)/w)**2-((yy-b)/h1)**2)
-    depth=np.maximum(.14,depth)
+    depth=np.maximum(.14,depth)*np.clip((np.hypot(x,h)-2.55)/.48,0,1)
     z=37.8+h
     P=np.stack([x,-63.84-depth,z],axis=2)
     V=P.reshape(-1,3);N=mask.shape[1]
