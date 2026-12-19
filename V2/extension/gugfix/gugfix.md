@@ -15,14 +15,4 @@ The exterior includes the outward-swept concrete bands and recessed clerestories
 
 ## Verification
 
-The packet has 361 records, 186,636 vertices and 222,896 triangles. Every record has at most 24,000 vertices, valid local triangle indices, finite coordinates and nonzero triangle area after export rounding. SHA-256 is `84eb4c38cfd0fe7f6acd5dff59e00e4767a5b571c3713967e31d0046050a83d3`.
-
-The two supplied screenshot angles were approximated as a high eastern roof oblique and a lower eastern facade oblique. The remaining cameras cover the Fifth Avenue elevation, atrium, middle ramp and entry. `cameras.json` stores absolute XYZ and horizontal FOV in degrees. The six renders use the shared V2 renderer with an in-memory SQLite database.
-
-Run from `~/Manhattan`:
-
-```sh
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python -B V2/extension/gugfix/generate.py
-cd V2
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 LP_NUM_THREADS=1 ../.venv/bin/python -B extension/gugfix/verify.py
-```
+The updated packet has 391 records and 289,118 triangles. [Photo checks](../../../docs/audit/guggenheim.md) informed four west slit rows, the cantilevered terrace, dark lozenge fascia and paired roof ribs. The camera shift in the two comparison images keeps vertical lines parallel. [Export and validation instructions](../../detail/README.md).

@@ -73,17 +73,21 @@ For the Empire State Building, the agents worked from [1929 leasing plans](https
 
 ### Where two eras of the Guggenheim meet
 
+The first repair closed the hole in the roof. Then I compared the two pictures and spotted a much bigger problem. We had made the small cylindrical building on the corner look like a stack of glass rings. Look at the photograph. The lower curve is solid, a square terrace projects across the glass, and a dark rim sits above it.
+
+The [revised museum IFC](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/GUGGENHEIM-Study.ifc) follows the [National Register description](https://s3.amazonaws.com/NARAprodstorage/lz/electronic-records/rg-079/NPS_NY/05000443.pdf#page=5) and [photographs from several directions](docs/audit/guggenheim.md). Count the four strips of glazing in the limestone tower. We had five. The corner, the terrace and the roofline are still estimates. The standalone view omits the surrounding street.
+
 | Fifth Avenue · photograph | Rebuilt envelope |
 | --- | --- |
 | ![Guggenheim Museum from Fifth Avenue](docs/reality/architecture/guggenheim-fifth-avenue.jpg) | ![Modeled Fifth Avenue entrance, rotunda and annex](docs/Fifth-Avenue-review.png) |
-| [Ajay Suresh · CC BY 4.0](docs/reality/architecture/notes.md) | Follow the low entrance canopy between the two curved volumes. |
+| [Ajay Suresh · CC BY 4.0](docs/reality/architecture/notes.md) | Look at the projecting corner of the terrace above the curved glass. |
 
 The [construction section](https://cdnassets.hw.net/cb/87/9a3502ae41a9bdeae153b892bad0/frank-lloyd-wright-27s-guggenheim-museum-tcm45-339863.pdf#page=4) gave the ramp an 11-foot rise per turn. It could tell us where the spiral should end. It couldn’t show how Wright’s building would meet the [1992 addition](https://www.gwathmey-siegel.com/2013/08/solomon-r-guggenheim-museum-2/) decades later.
 
 | Looking up from the rotunda | Looking up in the model |
 | --- | --- |
 | ![Sol Robayo’s photograph up the winding ramps toward the skylight](docs/reality/architecture/guggenheim-rotunda.jpg) | ![Modeled ramp and radial skylight](docs/Rotunda-interior-review.png) |
-| [Sol Robayo · CC BY 2.0](docs/reality/architecture/notes.md) | Trace the bright edge of the ramp around the skylight. |
+| [Sol Robayo · CC BY 2.0](docs/reality/architecture/notes.md) | Six pairs of dark ribs turn back on themselves around the central hub. |
 
 The repair kept the survey’s tower orientation, set the roof from the ramp and skylight, and rebuilt the connection between them. The last two incline runs are estimates. [See the repaired junction from above](docs/Roof-junction-review.png) or [inspect the repair notes](V2/Connected/Sources/gugfix.md).
 
@@ -91,12 +95,16 @@ I asked the team to check the other landmarks too. One recurring problem was an 
 
 ## How long is a reading room?
 
+The first [library model](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/nypl.ifc) had nine high windows facing Bryant Park from inside and thirteen from outside. Two scripts had divided up the same wall independently. The [revised Schwarzman Building IFC](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/NYPL-Study.ifc) places the openings on nine matching axes. The end wall shows what the plan alone missed. Zoom in to see the stone courses, projecting keystone and dentils beneath the pediment.
+
 | Rose Main Reading Room · photograph | Model from the central aisle |
 | --- | --- |
 | ![Reading tables, lamps and arched windows in the New York Public Library](docs/reality/architecture/nypl-rose-room.jpg) | ![Rose Main Reading Room’s tables, aisle and painted ceiling in the model](docs/Rose-review.png) |
-| [Nan Palmero · CC BY 2.0 · cropped](docs/reality/architecture/notes.md) | The wider view shows how the lights and windows divide the room into bays. |
+| [Nan Palmero · CC BY 2.0 · cropped](docs/reality/architecture/notes.md) | Follow the aisle to the paired doors, timber pediment and blind arch. |
 
-The [1911 plans](https://www.usmodernist.org/NYA/NYA-1911-05.pdf#page=11) put the reading halls on the same axis as the catalog room. The [landmark designation report](https://s-media.nyc.gov/agencies/lpc/lp/2592.pdf) supplied the scale, **297 feet long, 78 wide and 52 high**. The agent modeled 18 chandeliers and kept the sightline through the central opening clear. The [room notes](V2/Connected/Sources/nypl.md) explain which details, down to book colors and lamp spacing, were invented.
+The [1911 plans](https://www.usmodernist.org/NYA/NYA-1911-05.pdf#page=11) put the reading halls on the same axis as the catalog room. The [landmark designation report](https://s-media.nyc.gov/agencies/lpc/lp/2592.pdf) supplied the scale, **297 feet long, 78 wide and 52 high**. The agent modeled 18 chandeliers and kept the sightline through the central opening clear. The [room notes](V2/nypl/nypl.md) explain which details, down to book colors and lamp spacing, were invented.
+
+The comparison views above show the revised study files. The film and the original Connected release preserve the earlier geometry. [Rebuild the studies](V2/detail/README.md) or inspect the remaining [civic landmark](docs/audit/civic.md) and [tower](docs/audit/towers.md) discrepancies. Some street-level panoramas led inside the wrong building. The notes identify where published photographs or drawings supplied the evidence instead.
 
 ## A scan, a map and an accident report
 
