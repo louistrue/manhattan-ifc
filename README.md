@@ -2,7 +2,7 @@
 
 [![Midtown looking north to Central Park, rendered from the integrated model](docs/Midtown-review.png)](https://github.com/louistrue/manhattan-ifc/releases/tag/v2.0.0)
 
-**[▶ Manhattan · 57-second film · 1080p MP4](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Manhattan-Film.mp4)**　Start at Liberty Island, pass beneath the ribs of the Oculus and finish over both rivers. The final camera move pulls back from the Guggenheim skylight to the city around it.
+**[▶ Manhattan · 57-second film · 1080p MP4](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Manhattan-Stable.mp4)**　Start at Liberty Island, pass beneath the ribs of the Oculus and finish over both rivers. The final camera move pulls back from the Guggenheim skylight to the city around it.
 
 **[Download Manhattan · 1.67 GB](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Manhattan-Connected.ifc)**　·　[74 parts · 481 MB](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/manhattan-parts.zip)　·　[Try the Guggenheim · 8 MB](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/guggenheim.ifc)　·　[Open IFC-Lite](https://www.ifclite.com/)
 
