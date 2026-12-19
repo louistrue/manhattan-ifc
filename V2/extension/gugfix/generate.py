@@ -295,15 +295,24 @@ def skylight():
                 for t in np.linspace(a, b, 5)
             ))
         samples = np.concatenate([np.linspace(r, s, 4)[:-1] for r, s in zip(radii, radii[1:])] + [[radius]])
-        width = .031 if j % 2 else .097
+        width = .022 if j % 2 else .083
         for r, s in zip(samples, samples[1:]):
             bar('Oculus / radial steel glazing bars' if j % 2 else 'Oculus / twelve primary ribs',
                 '#4b4947' if j % 2 else '#625f5d', radial(a, r, z(r) - .08),
                 radial(a, s, z(s) - .08), width, width * 1.32)
-    for k, r in enumerate(radii):
-        height = z(r) - .05
-        cap_ring('Oculus / concentric glazing frame', '#474646', (0, 0),
-                 r - .023, r + .023, height + .10, .17 if k else .24)
+    for k,r in enumerate(radii):
+        # Straight bars meet at the radial stops. The inner rings are finer.
+        for i in range(24):
+            a=rib_phase+i*tau/24
+            b=a+tau/24
+            bar('Oculus / polygonal glazing frame','#393938',
+                radial(a,r,z(r)-.063),radial(b,r,z(r)-.063),.036 if k else .088,.092)
+    for i in range(12):
+        a=rib_phase+i*tau/12
+        b=a+tau/12
+        r=radii[2]
+        bar('Oculus / inner structural curb','#373638',
+            radial(a,r,z(r)-.205),radial(b,r,z(r)-.205),.125,.285)
     # Crown disk counts as the 169th panel.
     cylinder('Oculus / crown glass', '#fcfcfc', 0, 0, hub - .045,
              z(hub) + .035, apex, 48)
@@ -464,7 +473,7 @@ def monitor():
                 p = radial(a, 6.33, top - .12, center)
                 q = radial(a + .13, 6.33, top - .12, center)
                 bar(name + ' / ceiling tracks', BRONZE, p, q, .028)
-        else:
+        elif i > 1:
             arc(name + ' / low curved plinth', WHITE, center, -.16, 4.27,
                 [(7.22, z), (7.22, z + .29), (7.08, z + .29), (7.08, z)])
             arc(name + ' / faceted ribbon glazing', GLASS, center, -.16, 4.27,
@@ -712,7 +721,7 @@ def main():
     cameras = [
         ('Roof and tower junction', (63, -4, 69), (3, 12, 23), 61),
         ('East elevation and annex junction', (73, -7, 43), (3, 12, 23), 58),
-        ('Fifth Avenue and East 89th Street', (-35, 63, 1.68), (0, 23, 6.1), 88),
+        ('Fifth Avenue and East 89th Street', (-44.43, 60.63, 1.65), (-15.42, 33.09, 1.65), 82.42),
         ('Rotunda court', (-7.6, -3.7, 5.2), (-2.6, -1.7, 18.7), 56),
         ('Middle ramp toward the core', ramp_point(2.55, 1.13, 1.62), (1.1, 3.6, 13.9), 95),
         ('Fifth Avenue threshold', (-13.05, 16.58, 1.62), (-7.1, 8.4, 1.45), 95),

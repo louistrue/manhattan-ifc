@@ -17,7 +17,11 @@ def put(layer,key,name,color,v,t):
 def perspective(c,eye,fov,aspect):
  forward=-unit(eye);side=unit(np.cross(forward,[0,0,1]));up=np.cross(side,forward)
  rot=np.eye(4);rot[:3,:3]=[side,up,-forward];rot[:3,3]=-rot[:3,:3]@c
+ roll=np.radians(float(os.getenv("ROLL","0")))
+ rot[:2]=np.array([[np.cos(roll),np.sin(roll)],[-np.sin(roll),np.cos(roll)]])@rot[:2]
+ rot[:3,3]=-rot[:3,:3]@c
  t=1/np.tan(np.radians(fov)*.5);mat=np.array([[t,0,0,0],[0,t*aspect,0,0],[0,0,-1.0001,-.24],[0,0,-1,0]])
+ mat[0,2]=-float(os.getenv("SHIFT_X","0"))
  mat[1,2]=-float(os.getenv('SHIFT_UP','0'))
  return (mat@rot).T.astype('f4').tobytes()
 

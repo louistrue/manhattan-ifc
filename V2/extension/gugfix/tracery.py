@@ -29,12 +29,11 @@ def lantern(g):
                 [(*(p+s*w),h(np.linalg.norm(p))-offset) for w,offset in
                  [(-half,-z1),(half,-z1),(half,-z2),(-half,-z2),(-half,-z1)]]
                 for p,s in zip(xy,side)])
-        # Tie rods cross the larger outer lights in the alternate, open sectors.
+        # The crossed tension rods sit inside each hairpin, spanning three lights.
         for sign in [-1,1]:
-            for r,s in zip(np.linspace(5,8,13)[:-1],np.linspace(5,8,13)[1:]):
-                def pt(u):
-                    return g.radial(axis+pi/6+sign*(u-6.5)*pi/18,u,h(u)-.18)
-                g.bar('Oculus / cross ties',frame,pt(r),pt(s),.023)
+            p=g.radial(axis+sign*.238,4.59,h(4.59)-.205)
+            q=g.radial(axis-sign*.243,7.30,h(7.30)-.205)
+            g.bar('Oculus / cross ties',frame,p,q,.022)
     for j in range(12):
         a=phase+j*tau/12
         b=a+tau/12

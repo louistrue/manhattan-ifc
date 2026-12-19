@@ -45,7 +45,23 @@ for index, (_, eye, target, fov) in enumerate(cameras):
                         [(x-150, y-150, z-1.96), (x+150, y-150, z-1.96),
                          (x+150, y+150, z-1.96), (x-150, y+150, z-1.96)], [(0, 1, 2), (0, 2, 3)])
     import os
-    os.environ["SHIFT_UP"] = "-.56" if index == 2 else (".48" if index == 3 else "0")
+    os.environ["SHIFT_UP"] = "-.631" if index == 2 else (".48" if index == 3 else "0")
     render.sun = render.unit(np.array([-.8, .47, .94]) if index == 2 else np.array([.54, -.83, .83]))
     render.render(str(HERE / shots[index]), tuple(eye), np.subtract(eye, target),
-                  62, 1.48, 1500, fov, exclude=['grade'] if index >= 3 else [])
+                  62, 1.5, 1500, fov, exclude=['grade'] if index >= 3 else [])
+if 'contact' in sys.argv:
+    import os
+    from PIL import Image
+    sheet=Image.new('RGB',(1600,6*267))
+    os.environ.update(SHIFT_UP='.70',SHIFT_X='-.089')
+    for i in range(24):
+        angle=np.radians(47+60*(i//4)-28*(i%2))
+        dist=[7.85,8.35,7.35,8.55][i%4]
+        h=[1.65,1.65,3.8,1.65][i%4]
+        roll=[-52,-62,-40,-27][i%4]
+        os.environ['ROLL']=str(roll)
+        target=np.array([2840.435,181.496,32.44+28.956])
+        eye=target+[dist*np.cos(angle-.4965),dist*np.sin(angle-.4965),h-28.956]
+        render.render('test',eye,eye-target,62,1.5,400,68,exclude=['grade'])
+        sheet.paste(Image.open('test.png'),((i%4)*400,(i//4)*267))
+    sheet.save('contact.jpg',quality=94)

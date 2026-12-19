@@ -1,0 +1,29 @@
+name: Compare museum views
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  studies:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y libegl1-mesa-dev libgl1-mesa-dri libgl-dev
+          python -m pip install numpy shapely orjson mapbox-earcut pyproj moderngl pillow scipy
+          python V2/extension/gugfix/generate.py --published-control
+          python V2/extension/gugfix/verify.py 2 3 contact
+          mkdir images
+          cp contact.jpg V2/extension/gugfix/*review.png V2/extension/gugfix/cameras.json images/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: images
+          path: images/
