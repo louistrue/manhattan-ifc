@@ -17,10 +17,13 @@ jobs:
           merge-multiple: true
           github-token: ${{ github.token }}
       - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y libegl1-mesa-dev libgl1-mesa-dri libgl-dev
           python -m pip install numpy shapely orjson moderngl pillow
           curl -fsSL --retry 3 https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/manhattan-source-db.zip -o city.zip
           echo '6b77e34fc7f705d3eaa7f6acd50cb2bc8991048d8dd5088ee5896db168b52524  city.zip' | sha256sum -c -
           unzip city.zip city.sqlite
+          python V2/detail/exceptions.py
           python V2/detail/review.py
       - uses: actions/upload-artifact@v4
         with:
@@ -28,3 +31,4 @@ jobs:
           path: |
             pairs.jpg
             small.jpg
+            exceptions.csv
