@@ -55,13 +55,13 @@ if 'contact' in sys.argv:
     sheet=Image.new('RGB',(1600,6*267))
     os.environ.update(SHIFT_UP='.70',SHIFT_X='-.089')
     for i in range(24):
-        angle=np.radians(12+60*(i//4)+17*(i%4))
-        dist=[9.35,9.7,10.05,9.94][i%4]
+        angle=np.radians([94,104,111,118,127,174][i//4])
+        dist=[6.65,7.4,7.76,8.6][i%4]
         h=[1.65,1.65,1.65,1.65][i%4]
-        roll=[109,124,141,103][i%4]
+        roll=[118,119,121,123][i%4]
         os.environ['ROLL']=str(roll)
         target=np.array([2840.435,181.496,32.44+28.956])
         eye=target+[dist*np.cos(angle-.4965),dist*np.sin(angle-.4965),h-28.956]
-        render.render('test',eye,eye-target,62,1.5,400,70,exclude=['grade'])
+        render.render('test',eye,eye-target,62,1.5,400,71,exclude=['grade'])
         sheet.paste(Image.open('test.png'),((i%4)*400,(i//4)*267))
     sheet.save('contact.jpg',quality=94)

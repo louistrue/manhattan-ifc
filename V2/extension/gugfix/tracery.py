@@ -75,11 +75,20 @@ def finish(g):
         g.box('East 88th / stone sill','#c4bbaa',x-.60,-15.93,x+.60,-15.79,.28,.35)
     # Recessed north loading bay with slender mullions and a dark steel hood.
     for x in np.linspace(5.16,8.35,6):
-        g.box('East 89th / steel framing','#3b3836',x-.026,41.85,x+.026,42.01,.02,3.54)
-    g.box('East 89th / canopy','#44413c',4.52,41.76,10.96,43.27,3.54,3.76)
+        g.box('East 89th / steel framing','#3b3836',x-.026,43.33,x+.026,43.51,.02,3.54)
+    g.box('East 89th / canopy','#44413c',4.52,43.26,12.96,46.27,3.54,3.76)
     for x in [4.67,10.82]:
-        g.bar('East 89th / hung supports','#6e6356',(x,41.86,4.76),(x,43.21,3.68),.032)
+        g.bar('East 89th / hung supports','#6e6356',(x,43.35,4.76),(x,46.21,3.68),.032)
     for i in range(2):
-        g.box('Tower / rooftop fan housings','#a49b8b',6+i*4.28,16.12,9.60+i*4.28,19.05,47.26,48.32)
+        g.box('Tower / rooftop fan housings','#a49b8b',6+i*4.28,16.12,9.60+i*4.28,19.05,44.48,45.28)
         for j in range(6):
-            g.box('Tower / screen louvers','#514d47',6.2+i*4.28,16.08,9.40+i*4.28,16.145,47.45+j*.12,47.505+j*.12)
+            g.box('Tower / screen louvers','#514d47',6.2+i*4.28,16.08,9.40+i*4.28,16.145,44.55+j*.12,44.605+j*.12)
+
+    for x in np.linspace(4.59,12.79,9):
+        g.bar('East 89th / terrace guard',frame:='#575753',(x,46.2,3.74),(x,46.2,4.86),.054)
+        g.bar('East 89th / mullion',frame,(x,46.04,.02),(x,46.04,3.53),.085)
+    for z in (3.86,4.83):
+        g.bar('East 89th / rim',frame,(4.59,46.2,z),(12.79,46.2,z),.067)
+    g.box('East 89th / lobby glass','#46535c',4.6,45.89,12.8,45.96,.02,3.55)
+    g.box('East 89th / lobby east return','#59666d',12.74,43.34,12.82,45.94,.02,3.55)
+    g.box('East 89th / lobby west return','#59666d',4.59,43.34,4.65,45.94,.02,3.55)

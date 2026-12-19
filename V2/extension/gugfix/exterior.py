@@ -48,8 +48,8 @@ def rotunda(g):
         ))
     last = [g.spiral(t) for t in np.linspace(5, 6, 361)]
     g.strip('Rotunda exterior / upper crown fascia', CONCRETE, (
-        [g.radial(a, r + .58, z + 3.29), g.radial(a, 19.28, ROOF_Z),
-         g.radial(a, 19.28, ROOF_Z + .38), g.radial(a, 19.02, ROOF_Z + .38)]
+        [g.radial(a, r + .58, z + 3.29), g.radial(a, 19.24, z + 3.39), g.radial(a, 19.28, ROOF_Z),
+         g.radial(a, 19.28, ROOF_Z + .32)]
         for a, _, r, z in last
     ))
     # The two ends of a helical wall have a vertical step at the seam.
@@ -170,13 +170,14 @@ def monitor_and_link(g):
             g.bar('Monitor / vertical casings','#998f80',p(a,z1),p(a,z2),.060)
             for z in [z1+.06,z1+.37,z2-.08]:
                 g.bar('Monitor / horizontal sash','#a09888',p(a,z),p(b,z),.067)
+            if z1>10:continue
             for t,u in zip(np.linspace(0,1,11),np.linspace(0,1,11)[1:]):
                 def cable(f):
                     v=np.array(p(a,z2))*(1-f)+np.array(p(b,z2))*f
                     v[:2]+=(v[:2]-c)*.055
                     v[2]-=.14+2.42*f*(1-f)
                     return v
-                g.bar('Monitor / suspended scalloped trim',EDGE,cable(t),cable(u),.043)
+                g.bar('Monitor / suspended scalloped trim',EDGE,cable(t),cable(u),.054)
             g.bar('Monitor / bracket',FRAME,p(a,z2-.14),cable(0),.045)
     def rect(half,z):
         return [(c[0]+i*half,c[1]+j*half,z) for i,j in [(1,1),(-1,1),(-1,-1),(1,-1),(1,1)]]
@@ -186,13 +187,13 @@ def monitor_and_link(g):
         rect(9.325,9.61),rect(9.55,11.65),rect(9.53,11.67),rect(9.10,10.15)))
     g.strip('Monitor / folded coping','#bdb7ae',zip(rect(9.57,11.69),rect(9.52,11.69),rect(9.52,11.63)))
     g.cylinder('Monitor / ceiling deck',EDGE,*c,7.66,13.36,13.56,144)
-    g.arc('Monitor / dark metal frieze','#363738',c,0,tau,[(7.28,13.51),(7.91,13.51),(7.95,14.50),(7.33,14.50)],192)
+    g.arc('Monitor / dark metal frieze','#363738',c,0,tau,[(7.28,13.51),(8.22,13.51),(8.22,14.50),(7.33,14.50)],192)
     for n in range(60):
         a=n*tau/60
-        pts=[g.radial(t,7.96,z,c) for t,z in [(a,14.02),(a+pi/60,14.46),(a+tau/60,14.02),(a+pi/60,13.55),(a,14.02)]]
+        pts=[g.radial(t,8.24,z,c) for t,z in [(a,14.02),(a+pi/60,14.46),(a+tau/60,14.02),(a+pi/60,13.55),(a,14.02)]]
         for p,q in zip(pts,pts[1:]):
             g.bar('Monitor / lozenge relief','#69665f',p,q,.034)
-    g.cap_ring('Monitor / perimeter flashing','#393a3b',c,6.38,7.99,14.55,.087)
+    g.cap_ring('Monitor / perimeter flashing','#393a3b',c,6.38,8.26,14.55,.087)
     g.strip('Monitor / hexagonal aluminum lantern','#8d9494',
             [[g.radial(t,r,z,c) for r,z in [(7.48,14.53),(5.2,15.23),(2.53,15.60),(.01,15.74)]]
              for t in np.linspace(0,tau,7)])
