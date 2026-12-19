@@ -159,11 +159,11 @@ Open one IFC in the [IFC-Lite viewer](https://www.ifclite.com/). Start with a sm
 
 A blank rectangle can be a street façade, an exposed wall above a shorter neighbor or a party wall that should stay blank. We cut horizontal sections through neighboring buildings at different heights and checked for existing panels before fitting new bays. The [building profiles](V2/detail/typology.md) use dates, material descriptions and building names where available. Without those clues, height and color can only suggest a plausible rhythm.
 
-Of **45,130 building records**, 39,030 received window or door bays. Another 3,992 received cornices, sometimes with roof curbs, and 1,818 received roof curbs alone. **290 received no additions** under the geometric checks. A record can represent a wing or part of a building. These counts measure modeled geometry. They don’t tell us whether a particular window exists on the street.
+Of **45,130 building records**, 39,030 received window or door bays. Another 3,992 received cornices, sometimes with roof curbs, and 1,818 received roof curbs alone. The first pass skipped 290 records. A record can represent a wing or part of a building. These counts measure modeled geometry. They don’t tell us whether a particular window exists on the street.
 
 Load the [revised city](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Manhattan-Study.ifc) and open any selection of the following IFCs in the same scene. The eight archives run south to north by building bounds. Each contains a ledger mapping building keys to file numbers. With 28.25 million extra triangles across 64 files, start with one part.
 
-| Strip | ZIP | IFC files | Records with new bays |
+| Façade strip | ZIP | IFC files | Records with new bays |
 | --- | ---: | ---: | ---: |
 | [0](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Facades-0.zip) | 46.2 MB | 8 | 4,907 |
 | [1](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Facades-1.zip) | 36.4 MB | 7 | 4,773 |
@@ -175,6 +175,18 @@ Load the [revised city](https://github.com/louistrue/manhattan-ifc/releases/down
 | [7](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Facades-7.zip) | 51.9 MB | 9 | 4,855 |
 
 [Coverage and hashes](V2/detail/coverage.json) · [How to build different splits](V2/detail/README.md) · [IFC-Lite readback](https://github.com/louistrue/manhattan-ifc/actions/runs/50468164739)
+
+### Get closer to the storefronts
+
+The second pass adds sash returns, lintel edges, masonry joints and door hardware. It reaches **598,434 bays** and adds surface detail to 261 of the 290 missed records. [29 records still have no additions](V2/detail/unchanged.csv). Six already had panels, eight had no eligible exposed rectangle and fifteen had fragments that still couldn’t take a complete bay.
+
+[Compare eight isolated buildings before and after both passes](docs/audit/samples.md). The sixth example shows a limitation. A neighboring building can mask much of the elevation during generation, leaving large bare faces when viewed alone.
+
+For a close-up, load the corresponding **Finish** strip alongside the façade strip above. These 121 optional IFCs add 55.84 million triangles. Use the [lookup tool](V2/detail/README.md#close-up-details) to find the files that cover a particular address. Part numbers within each ZIP differ between passes.
+
+[Finish 0](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Finish-0.zip) · [Finish 1](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Finish-1.zip) · [Finish 2](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Finish-2.zip) · [Finish 3](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Finish-3.zip) · [Finish 4](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Finish-4.zip) · [Finish 5](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Finish-5.zip) · [Finish 6](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Finish-6.zip) · [Finish 7](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Finish-7.zip)
+
+[Finish counts and SHA-256 hashes](V2/detail/finish-coverage.json) · [IFC-Lite checks](https://github.com/louistrue/manhattan-ifc/actions/runs/50468754854)
 
 ## How we used IFC-Lite
 
