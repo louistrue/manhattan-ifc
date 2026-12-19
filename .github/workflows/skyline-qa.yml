@@ -1,0 +1,17 @@
+name: Verify Skyline release
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  readback:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          npm ci --prefix qa --ignore-scripts
+          IFC_WASM_DIR="$PWD/qa/node_modules/@ifc-lite/wasm/pkg" python3 qa/skyline.py

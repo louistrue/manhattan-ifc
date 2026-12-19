@@ -45,3 +45,7 @@ The resulting `all.txt` contains one absolute path per verified file. Pass this 
 Keep load time separate from steady-state interaction. Record the fixture hash, IFC-Lite commit, loader route, browser, GPU, viewport, cache state, camera path and geometry parity with any result. Follow the performance team's admission and comparison rules.
 
 [Manhattan rights and attribution](../NOTICE.md) · [Eiffel rights and attribution](https://github.com/louistrue/eiffel-tower-ifc/blob/main/NOTICE.md)
+
+## Skyline edition
+
+[Run the independent release check](https://github.com/louistrue/manhattan-ifc/actions/workflows/skyline-qa.yml) or use `python3 qa/skyline.py` with the same IFC_WASM_DIR as above. Allow 3 GB of temporary space. This suite downloads a new full city, 21 overlapping selections of that city and a separate copy of the museum. It verifies the release hashes, checks product IDs against the master, rejects overlap between the 21 selections, reopens them with IFC-Lite and compares the two museum files byte for byte. It leaves the original 99 benchmark inputs untouched.

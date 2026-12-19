@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="456" viewBox="0 0 1100 456">
+ <rect width="1100" height="456" rx="10" fill="#f3f1eb"/>
+ <g font-family="Helvetica,Arial,sans-serif" fill="#162f41">
+ <g font-size="25" font-weight="bold"><text x="50" y="49">3 World Trade Center</text><text x="599" y="49">4 World Trade Center</text></g>
+ <g font-size="16"><text x="50" y="77">Two opposite setbacks</text><text x="599" y="77">One wall pivots to make a terrace</text></g>
+ <path stroke="#ccd1ce" d="M550 31V425"/>
+ <g fill="#d68755" stroke="#153f50" stroke-width="3" stroke-linejoin="round">
+ <g transform="translate(85 111) scale(.355 .27)">
+ <path d="M75 0H928V240H1000V764H928V1000H75V764H0V240H75Z" vector-effect="non-scaling-stroke"/>
+ <path fill="#336875" d="M75 176H928V240H1000V764H928V828H75V764H0V240H75Z" vector-effect="non-scaling-stroke"/>
+ </g>
+ <g transform="translate(639 111) scale(.365 .27)">
+ <path d="M0 0H768V97L822 78L1000 1000H230V901L177 922Z" vector-effect="non-scaling-stroke"/>
+ <path fill="#336875" d="M411 0H768V97L822 78L1000 1000H230V901L177 922Z" vector-effect="non-scaling-stroke"/>
+ </g></g>
+ <g fill="white" text-anchor="middle" font-size="19"><text x="262" y="252">Upper floors</text><text x="841" y="252">Upper floors</text></g>
+ <g font-size="16" text-anchor="middle"><text x="262" y="140">North · 284.99 m</text><text x="262" y="364">South · 218.85 m</text><text x="702" y="144">Level 57</text></g>
+ <g font-size="15"><text x="50" y="426">Plan traces after RSHP</text><text x="599" y="426">Plan traces after Silver Suites and Newmark</text></g>
+ </g>
+</svg>
