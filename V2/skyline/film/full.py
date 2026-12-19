@@ -78,7 +78,7 @@ void main(){
  float glass=step(col.r+.04,col.b);
  rgb+=glass*vec3(.085,.115,.15)*(.32+.68*max(0.,n.z+0.6))*smoothstep(0.,220.,height);
  rgb*=.96+.04*smoothstep(0.,48.,height);
- if(abs(height)<.002&&abs(n.z)>.99){
+ if((abs(height)<.002 || (abs(height+.05)<.001 && abs(col.r-.18)<.0001))&&abs(n.z)>.99){
   vec2 w=p.xy+origin.xy;
   float footprint=max(length(dFdx(p.xy)),length(dFdy(p.xy)));
   float ripple=1.-smoothstep(.12,.8,footprint);
@@ -170,6 +170,13 @@ def build(shot,index,test):
   z=np.empty((len(v),6),dtype='f4');z[:,:3]=world-mid;z[:,3:]=np.array(list(bytes.fromhex(col[1:])))/255
   data.append(z);idx.append(faces+count);count+=len(v)
   if count>1000000:flush()
+ if name=='Harbor':
+  # Continue only the presentation water beyond the survey crop. Keep it
+  # 5 cm below the mapped surface, outside the island's visible shoreline.
+  pts=np.array([[-5500,-5500],[5500,-5500],[5500,5500],[-5500,5500]])
+  data.append(np.column_stack([pts,np.full(4,-mid[2]-.05),np.tile([.18,.34,.4],(4,1))]).astype('f4'))
+  idx.append(np.array([[0,1,2],[0,2,3]],dtype='i4')+count)
+  count+=4
  if count:flush()
  assert vaos,name
  shadow=ctx.depth_texture((4096,4096));shadow.repeat_x=shadow.repeat_y=False
@@ -197,6 +204,7 @@ def build(shot,index,test):
   if f>0:
    near={'Harbor':100.,'Cables':15.}.get(name,.4)
    far=max(180.,2.1*r+max(np.linalg.norm(A-B),np.linalg.norm(C-D)))
+   if name=="Harbor":far=5000.
    mvp=perspective(p,p-q,f,W/H,near,far)
    eye=unit(p-q)
   else:
@@ -240,6 +248,7 @@ shots=[
 ]
 for i,shot in enumerate(shots[:-1]):
  if os.getenv("STREET_ONLY") and shot[0] not in ("Broadway","Passers"):continue
+ if os.getenv('HARBOR_ONLY') and shot[0]!='Harbor':continue
  frames=[114,86,85,114,114,114,114,86,85,86,114,114,85,114][i]
  if not Path('stable',shot[0]+'.mp4').exists() or (os.getenv('REFRESH_STREET') and shot[0] in ('Broadway','Passers')):
   build(shot,i,False)
