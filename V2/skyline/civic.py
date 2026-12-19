@@ -1,6 +1,7 @@
 """Additional street relief. Local coordinates follow the source generators."""
 from snapshot import *
-from audit.civic.probe import frame
+import runpy
+frame=runpy.run_path('audit/civic/probe.py')['frame']
 from atelier.generate_atelier import RUNS,BASE,GROUND_HEAD,TOP
 from math import cos,sin,pi,tau,sqrt
 def batch(k,part,O,U):
