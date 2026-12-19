@@ -10,6 +10,8 @@ jobs:
         with:
           persist-credentials: false
       - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y libegl1-mesa-dev libgl1-mesa-dri libgl-dev
           python3 -m pip install numpy moderngl orjson pillow
           curl -fsSL --retry 3 https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Skyline-Delta.zip -o delta.zip
           echo '7718c2b73ee53ef0bc38e6913952fdee52d1398ded13af6110e6959d929c99c0  delta.zip' | sha256sum -c -
