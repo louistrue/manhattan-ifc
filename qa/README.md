@@ -49,3 +49,5 @@ Keep load time separate from steady-state interaction. Record the fixture hash, 
 ## Skyline edition
 
 [Run the independent release check](https://github.com/louistrue/manhattan-ifc/actions/workflows/skyline-qa.yml) or use `python3 qa/skyline.py` with the same IFC_WASM_DIR as above. Allow 3 GB of temporary space. This suite downloads a new full city, 21 overlapping selections of that city and a separate copy of the museum. It verifies the release hashes, checks product IDs against the master, rejects overlap between the 21 selections, reopens them with IFC-Lite and compares the two museum files byte for byte. It leaves the original 99 benchmark inputs untouched.
+
+The same check also downloads the 42nd Street ZIP and standalone Grand Central IFC. It decodes the terminal with IFC-Lite and checks that replacing the Skyline terminal IDs with the new set gives exactly the 42nd Street inventory. Stable IDs alone cannot detect a shape change. The city files are streamed for IDs, while the terminal and the other individual landmarks get geometry checks.

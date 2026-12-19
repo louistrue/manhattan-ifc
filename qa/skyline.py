@@ -1,4 +1,5 @@
 """Recheck the revised release independently of the original 99 files."""
+import shutil
 from corpus import ROOT, check, ensure, inventory, json, subprocess, zipfile, PRODUCT
 from tempfile import TemporaryDirectory
 from pathlib import Path
@@ -23,6 +24,8 @@ def run(folder):
             path.write_bytes(archive.read(name))
             ids=inventory(path,row)
             check(ids<=master and ids.isdisjoint(union),name+' registration')
+            if path.name=='gct.ifc':
+                old_terminal=ids
             union.update(ids)
             out=subprocess.check_output(['node',ROOT/'wasm.mjs',path],text=True)
             actual=json.loads(out.strip().splitlines()[-1])
@@ -30,6 +33,21 @@ def run(folder):
                 check(actual[key]==row[key],name+' '+key)
             print(name,actual['products'],actual['triangles'],flush=True)
     check((folder/'guggenheim.ifc').read_bytes()==(folder/'Guggenheim-Rotunda.ifc').read_bytes(),'museum edition mismatch')
+    # Only Grand Central should change between these city editions.
+    city.unlink()
+    terminal=folder/'Grand-Central-Clock.ifc'
+    with zipfile.ZipFile(folder/'Manhattan-42nd.zip') as archive:
+        report=json.loads(archive.read('clock-check.json').strip().splitlines()[-1])
+        with archive.open('Manhattan-42nd.ifc') as src, city.open('xb') as dst:
+            shutil.copyfileobj(src,dst)
+    result=json.loads(subprocess.check_output(['node',ROOT/'wasm.mjs',terminal],text=True).strip().splitlines()[-1])
+    for key in ('products','meshes','triangles','colors'):
+        check(result[key]==report[key],'42nd Street '+key)
+    new_terminal=inventory(terminal,report)
+    expected=(master-old_terminal)|new_terminal
+    check(new_terminal.isdisjoint(master-old_terminal),'terminal reuses another building ID')
+    check(inventory(city,{'products':len(expected)})==expected,'unexpected product change outside Grand Central')
+    print('42nd Street',len(expected),'terminal',result)
     print('City',len(master),'landmark products',len(union),'landmark triangles',sum(r['triangles'] for r in rows))
 
 if __name__=='__main__':

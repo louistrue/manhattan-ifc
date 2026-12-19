@@ -4,6 +4,8 @@
 
 **[▶ Manhattan · 57-second film · 1080p MP4](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Manhattan-Skyline.mp4)**　Start at Liberty Island, pass beneath the ribs of the Oculus and finish over both rivers. The final camera move pulls back from the Guggenheim skylight to the city around it.
 
+**[Latest city · 42nd Street edition · ZIP](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Manhattan-42nd.zip)**　The Skyline city with Grand Central’s revised clock and sculpture. [Open just the terminal](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Grand-Central-Clock.ifc).
+
 **[Skyline edition · 1.69 GB](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Manhattan-Skyline.ifc)**　252,414 products. Or download [21 separate landmarks · 79 MB](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Skyline-Landmarks.zip). Add [façade and roof files](#the-blank-walls) for street detail. Choose one city base to avoid overlapping surfaces.
 
 **[Original Manhattan · 1.67 GB](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Manhattan-Connected.ifc)**　·　[74 parts · 481 MB](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/manhattan-parts.zip)　·　[Try the revised Guggenheim](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Guggenheim-Rotunda.ifc)　·　[Open IFC-Lite](https://www.ifclite.com/)
@@ -111,6 +113,17 @@ Next door, [RSHP’s terrace heights](https://rshp.com/projects/office/3-world-t
 
 Each tower is framed separately. Look for the five open bands at 432 Park Avenue in the center, the slender shaft above the shorter villa at 220 Central Park South at top right, and the pair of World Trade Center towers at bottom right. The [uptown dimensions](docs/audit/uptown-controls.md) and [historic crown notes](docs/audit/crown-controls.md) explain where photographs and plans left gaps.
 
+## Six o’clock on 42nd Street
+
+A close view from across 42nd Street caught a piece of the old sculpture sticking through the bottom of the dial. We rebuilt the clock around its [13-foot diameter](https://culturenow.org/site/hercules-mercurius-and-minerva), laid out the glass, rays, hands and Roman numerals, then fitted the figures around the stone rim.
+
+| Glory of Commerce in 2014 | 42nd Street edition |
+| --- | --- |
+| ![Mercury above the clock, with Hercules and Minerva](docs/reality/architecture/commerce.jpg) | ![The reconstructed group and dial from the street](docs/Clock-review.png) |
+| [Acediscovery](https://commons.wikimedia.org/wiki/File:Glory-of-Commerce-statue-Grand-Central-New-York-2014.jpg) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [Grand Central IFC](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Grand-Central-Clock.ifc) · [How to rebuild it](V2/skyline#grand-central-on-42nd-street) |
+
+One photograph gave us the silhouette of Mercury’s wings and the stone shading. It left the backs of the figures hidden. We modeled the group as a shallow relief, estimated its depth and mirrored part of the cropped pediment. The film and the 21-landmark archive predate this exterior correction. The film goes inside the terminal.
+
 ## How long is a reading room?
 
 The first [library model](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/nypl.ifc) had nine high windows facing Bryant Park from inside and thirteen from outside. Two scripts had divided up the same wall independently. The [revised Schwarzman Building IFC](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/NYPL-Study.ifc) places the openings on nine matching axes. The end wall shows what the plan alone missed. Zoom in to see the stone courses, projecting keystone and dentils beneath the pediment.
@@ -161,7 +174,7 @@ Open one IFC in the [IFC-Lite viewer](https://www.ifclite.com/). Start with a sm
 | [Empire State Building](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/empire.ifc) | Make a vertical section through the setbacks, two basements, numbered levels and estimated mast landings. |
 | [Guggenheim](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Guggenheim-Rotunda.ifc) | Slice below the oculus to follow six turns of the spiral ramp. |
 | [New York Public Library](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/nypl.ifc) | Look along the reading tables in the Rose Main Reading Room. |
-| [Grand Central](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Grand-Central.ifc) · [Street to station](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Street-to-station.ifc) | Compare the concourse and the street entrances in two overlapping selections. |
+| [Grand Central](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Grand-Central-Clock.ifc) · [Street to station](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Street-to-station.ifc) | Compare the concourse and the street entrances in two overlapping selections. |
 | [Oculus to Fulton](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Oculus-Fulton.ifc) | Follow Dey Street east, then look west toward Brookfield Place. |
 | [Liberty Island](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/liberty.ifc) · [Flight 1549](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Hudson-1549.ifc) | Inspect Fort Wood and the replica-derived sculpture, or open the separate 2009 Hudson reconstruction. |
 

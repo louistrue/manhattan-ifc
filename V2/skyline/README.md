@@ -27,3 +27,17 @@ The script refuses to overwrite a database. The [IFC-Lite exporter](../../tools/
 On Apple silicon, use the dependencies, edit list and audio from [the film recipe](https://github.com/louistrue/manhattan-ifc/releases/download/v2.0.0/Manhattan-Film-Recipe.zip). Use a fresh directory with the rebuilt city.sqlite, the [current full.py](film/full.py) with the extended harbor backdrop and [mac.py](film/mac.py) and only edit.txt under stable. Set RENDER_DEADLINE to a future Unix timestamp. Run `STREET_ONLY=1 python full.py`, then `python full.py`, then `python mac.py`. The second invocation skips completed shots. Follow the recipe to concatenate and mux the original score.
 
 The camera origin is subtracted in double precision before conversion to GPU floats. The two street shots resolve a 7680 × 4320 color target to 1920 × 1080 using four bilinear samples per output pixel. Fine grating, fabric and paint can still shimmer in motion. The camera sequence selects layers by shot to keep the wide views practical.
+
+## Grand Central on 42nd Street
+
+To include the revised exterior, start from a fresh copy of the extracted Skyline directory **before** applying the delta. Install NumPy, SciPy, orjson, Pillow, Shapely 2 and pyproj. The [release workflow](../../.github/workflows/clock.yml) gives the full sequence.
+
+```sh
+export SKY_INPUT="$PWD/delta.sqlite" SKY_OUTPUT="$PWD/delta.sqlite" PYTHONPATH="$REPO:$REPO/V2"
+(cd "$REPO/V2" && python3 skyline/clock.py)
+python3 apply.py ../original/city.sqlite
+python3 "$REPO/tools/export.py" city.sqlite Manhattan-42nd.ifc
+python3 "$REPO/tools/export.py" delta.sqlite Grand-Central-Clock.ifc --layers gct
+```
+
+The script replaces the old figure group in the working delta. The clock hands, dial and Roman numerals are separate geometry from the surrounding stone. The [traced relief](relief.py) uses the photograph credited in [the source register](../../docs/reality/architecture/notes.md). The shape behind the figures and the cropped east edge are inferred. The front elevation is the best supported view.
